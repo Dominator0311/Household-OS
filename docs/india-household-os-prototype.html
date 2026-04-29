@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>India Household OS Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f2eb;
+      --bg-soft: #efe8db;
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-strong: rgba(255, 255, 255, 0.92);
+      --border: rgba(33, 34, 36, 0.08);
+      --ink: #18181a;
+      --muted: #6f706f;
+      --gold: #9b6b2b;
+      --gold-soft: rgba(155, 107, 43, 0.12);
+      --green: #1d6c50;
+      --green-soft: rgba(29, 108, 80, 0.12);
+      --blue: #315f93;
+      --blue-soft: rgba(49, 95, 147, 0.11);
+      --red: #b34a43;
+      --red-soft: rgba(179, 74, 67, 0.12);
+      --shadow: 0 18px 40px rgba(22, 24, 26, 0.08);
+      --radius-xl: 26px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at top left, rgba(155, 107, 43, 0.09), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(29, 108, 80, 0.08), transparent 26%),
+        linear-gradient(180deg, #f4f0e7 0%, #ece5d7 100%);
+      color: var(--ink);
+      font-family: "Manrope", sans-serif;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .phone {
+      width: 393px;
+      height: 852px;
+      border-radius: 42px;
+      overflow: hidden;
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.08)),
+        linear-gradient(180deg, #f9f5ee 0%, #f3ede0 100%);
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      box-shadow:
+        0 0 0 8px rgba(217, 209, 193, 0.9),
+        0 25px 80px rgba(16, 18, 22, 0.18);
+    }
+
+    .phone::before {
+      content: "";
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 128px;
+      height: 34px;
+      border-radius: 18px;
+      background: #17181b;
+      z-index: 10;
+    }
+
+    .statusbar {
+      height: 56px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0 24px 8px;
+      position: relative;
+      z-index: 11;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .status-icons {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      color: var(--ink);
+      opacity: 0.82;
+      font-size: 12px;
+    }
+
+    .app {
+      height: calc(100% - 56px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .viewport {
+      flex: 1;
+      overflow: auto;
+      padding: 6px 18px 118px;
+      scrollbar-width: none;
+    }
+
+    .viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    .screen {
+      display: none;
+      animation: fade-in 180ms ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero {
+      padding-top: 8px;
+      margin-bottom: 16px;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+    }
+
+    .hero h1,
+    .section-title {
+      font-family: "Fraunces", serif;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+    }
+
+    .hero h1 {
+      font-size: 31px;
+      max-width: 270px;
+    }
+
+    .hero p {
+      margin: 10px 0 0;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 310px;
+    }
+
+    .hero-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .home-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(155, 107, 43, 0.95), rgba(100, 70, 33, 0.92));
+      color: #fff8ee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      box-shadow: 0 12px 24px rgba(155, 107, 43, 0.25);
+      flex-shrink: 0;
+    }
+
+    .section {
+      margin-bottom: 14px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .section-link {
+      border: none;
+      background: none;
+      padding: 0;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+    }
+
+    .today-panel {
+      padding: 16px;
+      background:
+        linear-gradient(140deg, rgba(255, 255, 255, 0.82), rgba(255, 248, 241, 0.68)),
+        linear-gradient(180deg, rgba(155, 107, 43, 0.06), transparent 55%);
+    }
+
+    .today-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .today-heading strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .today-heading span {
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .pulse-pill {
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(33, 34, 36, 0.08);
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+      color: var(--green);
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .metric {
+      padding: 12px 10px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.7);
+      min-height: 90px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .metric-label {
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .metric-value {
+      font-family: "Fraunces", serif;
+      font-size: 24px;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      margin-top: 12px;
+    }
+
+    .metric-note {
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      overflow: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .chip-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-strong);
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--ink);
+      box-shadow: 0 6px 18px rgba(18, 20, 22, 0.04);
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .list-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 10px 22px rgba(18, 20, 22, 0.05);
+    }
+
+    .list-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 18px;
+      background: var(--bg-soft);
+    }
+
+    .list-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .list-title {
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 2px;
+    }
+
+    .list-meta {
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .list-side {
+      text-align: right;
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.35;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 800;
+      margin-top: 5px;
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .status-pill.green {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .status-pill.blue {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .status-pill.red {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .duo-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 8px;
+    }
+
+    .mini-panel {
+      padding: 14px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 22px rgba(18, 20, 22, 0.05);
+    }
+
+    .mini-panel h3 {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .money-breakdown {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .money-row {
+      display: grid;
+      grid-template-columns: 78px 1fr auto;
+      gap: 8px;
+      align-items: center;
+      font-size: 10px;
+    }
+
+    .bar {
+      height: 8px;
+      background: rgba(24, 24, 26, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #c1924a, #9b6b2b);
+    }
+
+    .stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stack-card {
+      padding: 14px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(33, 34, 36, 0.07);
+      box-shadow: 0 10px 22px rgba(18, 20, 22, 0.05);
+    }
+
+    .stack-card strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .stack-card p {
+      margin: 0;
+      font-size: 10px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .inline-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .inline-tag {
+      padding: 5px 8px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 800;
+      background: rgba(24, 24, 26, 0.05);
+      color: var(--ink);
+    }
+
+    .nav {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      padding: 8px 8px max(10px, env(safe-area-inset-bottom, 10px));
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(33, 34, 36, 0.08);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 45px rgba(18, 20, 22, 0.12);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+
+    .nav button {
+      border: none;
+      background: transparent;
+      border-radius: 18px;
+      padding: 10px 4px 8px;
+      color: #757677;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font: inherit;
+      font-size: 9px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .nav button.active {
+      background: rgba(24, 24, 26, 0.95);
+      color: #fcfaf6;
+    }
+
+    .nav-icon {
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .screen-header {
+      margin: 8px 0 14px;
+    }
+
+    .screen-header h2 {
+      font-family: "Fraunces", serif;
+      font-size: 28px;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      margin-bottom: 6px;
+    }
+
+    .screen-header p {
+      margin: 0;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow: auto;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .filter-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter {
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .summary-block {
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 22px rgba(18, 20, 22, 0.05);
+    }
+
+    .summary-block strong {
+      display: block;
+      font-family: "Fraunces", serif;
+      font-size: 22px;
+      letter-spacing: -0.04em;
+      margin-bottom: 4px;
+    }
+
+    .summary-block span {
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .task-card,
+    .record-card {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 22px rgba(18, 20, 22, 0.05);
+      margin-bottom: 8px;
+    }
+
+    .task-card strong,
+    .record-card strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .task-meta,
+    .record-meta {
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .task-footer,
+    .record-footer {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tiny-pill {
+      padding: 5px 8px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 800;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .tiny-pill.neutral {
+      background: rgba(24, 24, 26, 0.06);
+      color: var(--ink);
+    }
+
+    .money-hero {
+      padding: 18px;
+      border-radius: 24px;
+      background:
+        radial-gradient(circle at top right, rgba(255, 255, 255, 0.2), transparent 24%),
+        linear-gradient(160deg, #161719, #2c2d31);
+      color: #fcfaf6;
+      box-shadow: 0 18px 34px rgba(18, 20, 22, 0.15);
+      margin-bottom: 10px;
+    }
+
+    .money-hero h3 {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: rgba(252, 250, 246, 0.65);
+      margin-bottom: 10px;
+    }
+
+    .money-hero strong {
+      display: block;
+      font-family: "Fraunces", serif;
+      font-size: 34px;
+      line-height: 0.94;
+      letter-spacing: -0.05em;
+    }
+
+    .money-hero p {
+      margin: 8px 0 0;
+      color: rgba(252, 250, 246, 0.72);
+      font-size: 11px;
+      line-height: 1.5;
+      max-width: 240px;
+    }
+
+    .homebook-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .homebook-tile {
+      min-height: 108px;
+      padding: 14px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 22px rgba(18, 20, 22, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .homebook-tile strong {
+      font-size: 13px;
+      display: block;
+    }
+
+    .homebook-tile span {
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .search-shell {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 22px rgba(18, 20, 22, 0.05);
+    }
+
+    .search-shell span {
+      color: var(--muted);
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .search-shell input {
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 11px;
+      width: 100%;
+    }
+
+    .search-shell input::placeholder {
+      color: var(--muted);
+    }
+
+    .search-side {
+      border: none;
+      border-radius: 12px;
+      background: rgba(24, 24, 26, 0.05);
+      color: var(--ink);
+      font: inherit;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 8px 10px;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .summary-quad {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .summary-tile {
+      border: none;
+      text-align: center;
+      padding: 12px 6px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 22px rgba(18, 20, 22, 0.05);
+      cursor: pointer;
+      font: inherit;
+      color: var(--ink);
+    }
+
+    .summary-tile strong {
+      display: block;
+      font-family: "Fraunces", serif;
+      font-size: 26px;
+      line-height: 1;
+      letter-spacing: -0.05em;
+      margin-bottom: 5px;
+    }
+
+    .summary-tile span {
+      display: block;
+      font-size: 8px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .utility-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .utility-btn {
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      text-align: center;
+      font: inherit;
+      color: var(--ink);
+    }
+
+    .utility-ico {
+      width: 52px;
+      height: 52px;
+      margin: 0 auto 6px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 22px rgba(18, 20, 22, 0.05);
+      font-size: 20px;
+    }
+
+    .utility-name {
+      display: block;
+      font-size: 9px;
+      line-height: 1.3;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .accordion {
+      margin-bottom: 10px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 22px rgba(18, 20, 22, 0.05);
+      overflow: hidden;
+    }
+
+    .accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 14px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .accordion summary::after {
+      content: "+";
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: rgba(24, 24, 26, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      line-height: 1;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .accordion[open] summary::after {
+      content: "−";
+    }
+
+    .accordion-copy {
+      min-width: 0;
+    }
+
+    .accordion-copy strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .accordion-copy span {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .accordion-body {
+      padding: 0 14px 14px;
+    }
+
+    .compact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .compact-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 11px;
+      border-radius: 16px;
+      background: rgba(24, 24, 26, 0.035);
+    }
+
+    .compact-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.82);
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .compact-copy {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .compact-copy strong {
+      display: block;
+      font-size: 11px;
+      margin-bottom: 2px;
+    }
+
+    .compact-copy span {
+      display: block;
+      font-size: 9.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .jump-link {
+      border: none;
+      background: rgba(24, 24, 26, 0.06);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 7px 9px;
+      font: inherit;
+      font-size: 9px;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .mini-card {
+      padding: 11px;
+      border-radius: 16px;
+      background: rgba(24, 24, 26, 0.035);
+    }
+
+    .mini-card strong {
+      display: block;
+      font-family: "Fraunces", serif;
+      font-size: 20px;
+      letter-spacing: -0.04em;
+      margin-bottom: 4px;
+    }
+
+    .mini-card span {
+      display: block;
+      font-size: 9px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .screen-tools {
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 420px) {
+      body {
+        padding: 0;
+      }
+
+      .phone {
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+
+      .phone::before {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="statusbar">
+      <span>9:41</span>
+      <div class="status-icons">
+        <span>5G</span>
+        <span>◔◔◔</span>
+      </div>
+    </div>
+    <div class="app">
+      <div class="viewport">
+        <section class="screen active" data-screen="home">
+          <div class="hero">
+            <div class="eyebrow">Saturday, 28 March</div>
+            <div class="hero-row">
+              <div>
+                <h1>Household dashboard</h1>
+                <p>Attendance, spend, services, orders, and records in one place, with enough density to actually run the home.</p>
+              </div>
+              <div class="home-badge">⌂</div>
+            </div>
+          </div>
+
+          <div class="search-shell">
+            <span>⌕</span>
+            <input type="text" placeholder="Search staff, vendors, docs, expenses, groceries...">
+            <button class="search-side" type="button">Filters</button>
+          </div>
+
+          <div class="summary-quad">
+            <button class="summary-tile" type="button">
+              <strong style="color: var(--gold);">10</strong>
+              <span>Due</span>
+            </button>
+            <button class="summary-tile" type="button">
+              <strong style="color: var(--green);">6</strong>
+              <span>Done</span>
+            </button>
+            <button class="summary-tile" data-jump="staff" type="button">
+              <strong style="color: var(--blue);">4</strong>
+              <span>Staff</span>
+            </button>
+            <button class="summary-tile" data-jump="money" type="button">
+              <strong style="color: var(--green);">₹4.2K</strong>
+              <span>Fuel</span>
+            </button>
+          </div>
+
+          <div class="section">
+            <div class="section-head">
+              <h2 class="section-title">Quick services</h2>
+              <button class="section-link" data-jump="services" type="button">Open services</button>
+            </div>
+            <div class="utility-grid">
+              <button class="utility-btn" data-jump="services" type="button">
+                <span class="utility-ico">🩺</span>
+                <span class="utility-name">Doctors</span>
+              </button>
+              <button class="utility-btn" data-jump="services" type="button">
+                <span class="utility-ico">🛒</span>
+                <span class="utility-name">Groceries</span>
+              </button>
+              <button class="utility-btn" data-jump="services" type="button">
+                <span class="utility-ico">👩‍🍳</span>
+                <span class="utility-name">Hire Help</span>
+              </button>
+              <button class="utility-btn" type="button">
+                <span class="utility-ico" style="color: var(--red);">🆘</span>
+                <span class="utility-name">SOS</span>
+              </button>
+              <button class="utility-btn" data-jump="services" type="button">
+                <span class="utility-ico">💡</span>
+                <span class="utility-name">Electrician</span>
+              </button>
+              <button class="utility-btn" data-jump="services" type="button">
+                <span class="utility-ico">🐦</span>
+                <span class="utility-name">Pigeon Net</span>
+              </button>
+              <button class="utility-btn" data-jump="services" type="button">
+                <span class="utility-ico">❄️</span>
+                <span class="utility-name">AC Repair</span>
+              </button>
+              <button class="utility-btn" data-jump="services" type="button">
+                <span class="utility-ico">💊</span>
+                <span class="utility-name">Pharmacy</span>
+              </button>
+            </div>
+          </div>
+
+          <details class="accordion" open>
+            <summary>
+              <div class="accordion-copy">
+                <strong>Daily summary</strong>
+                <span>Ramu is missing, salary cycle closes in 2 days, and two records need action this week.</span>
+              </div>
+            </summary>
+            <div class="accordion-body">
+              <div class="compact-list">
+                <div class="compact-row">
+                  <div class="compact-icon" style="background: var(--green-soft);">🚗</div>
+                  <div class="compact-copy">
+                    <strong>Ramu Singh has not checked in</strong>
+                    <span>Expected by 9:00 AM · Driver schedule says school pickup at 2:30 PM.</span>
+                  </div>
+                  <button class="jump-link" data-jump="staff" type="button">Staff</button>
+                </div>
+                <div class="compact-row">
+                  <div class="compact-icon" style="background: var(--gold-soft);">₹</div>
+                  <div class="compact-copy">
+                    <strong>₹32,000 payroll due on 30 Mar</strong>
+                    <span>Driver, cook, maid, and cleaner cycle closes in 2 days.</span>
+                  </div>
+                  <button class="jump-link" data-jump="money" type="button">Money</button>
+                </div>
+                <div class="compact-row">
+                  <div class="compact-icon" style="background: var(--blue-soft);">📄</div>
+                  <div class="compact-copy">
+                    <strong>Licence and PUC expiry coming up</strong>
+                    <span>Ramu licence and Honda City PUC both need renewal this week.</span>
+                  </div>
+                  <button class="jump-link" data-jump="records" type="button">Records</button>
+                </div>
+              </div>
+              <div class="mini-grid">
+                <div class="mini-card">
+                  <strong>3</strong>
+                  <span>Staff tasks still open today</span>
+                </div>
+                <div class="mini-card">
+                  <strong>2</strong>
+                  <span>Suggested service actions</span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="accordion">
+            <summary>
+              <div class="accordion-copy">
+                <strong>Staff and household tasks</strong>
+                <span>Morning attendance, guest-room cleaning, dinner prep, pickup runs, and follow-ups.</span>
+              </div>
+            </summary>
+            <div class="accordion-body">
+              <div class="compact-list">
+                <div class="compact-row">
+                  <div class="compact-icon">👩</div>
+                  <div class="compact-copy">
+                    <strong>Sunita finished morning cleaning</strong>
+                    <span>Guest room done · Linen change done · Balcony still pending.</span>
+                  </div>
+                  <button class="jump-link" data-jump="staff" type="button">Open</button>
+                </div>
+                <div class="compact-row">
+                  <div class="compact-icon">👨‍🍳</div>
+                  <div class="compact-copy">
+                    <strong>Brijesh has one evening task due</strong>
+                    <span>Paneer, dal, and guest dessert prep starts at 5:30 PM.</span>
+                  </div>
+                  <button class="jump-link" data-jump="staff" type="button">Assign</button>
+                </div>
+                <div class="compact-row">
+                  <div class="compact-icon">👨‍👩‍👧</div>
+                  <div class="compact-copy">
+                    <strong>Family follow-up pending</strong>
+                    <span>Electricity bill and school pickup are still open on the household board.</span>
+                  </div>
+                  <button class="jump-link" data-jump="staff" type="button">Board</button>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="accordion">
+            <summary>
+              <div class="accordion-copy">
+                <strong>Orders and local services</strong>
+                <span>Fast access to groceries, dairy, doctors, AC repair, and the local vendors households actually use.</span>
+              </div>
+            </summary>
+            <div class="accordion-body">
+              <div class="compact-list">
+                <div class="compact-row">
+                  <div class="compact-icon">🛒</div>
+                  <div class="compact-copy">
+                    <strong>Sharma Store</strong>
+                    <span>Vegetables, staples, snacks · Last ordered yesterday · Usually delivers in 25 mins.</span>
+                  </div>
+                  <button class="jump-link" data-jump="services" type="button">Order</button>
+                </div>
+                <div class="compact-row">
+                  <div class="compact-icon">🥛</div>
+                  <div class="compact-copy">
+                    <strong>Fresh Dairy</strong>
+                    <span>Milk, paneer, curd, butter · Morning refill can be scheduled daily.</span>
+                  </div>
+                  <button class="jump-link" data-jump="services" type="button">Reorder</button>
+                </div>
+                <div class="compact-row">
+                  <div class="compact-icon">🩺</div>
+                  <div class="compact-copy">
+                    <strong>Doctors and urgent vendors</strong>
+                    <span>Dr. Priya Kapoor, CoolTech AC, Gupta Electrician, and Pigeon Net are already saved.</span>
+                  </div>
+                  <button class="jump-link" data-jump="services" type="button">Browse</button>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="accordion">
+            <summary>
+              <div class="accordion-copy">
+                <strong>Records and reminders</strong>
+                <span>Expiring IDs, appliance servicing, insurance renewal, and private household notes stay searchable here.</span>
+              </div>
+            </summary>
+            <div class="accordion-body">
+              <div class="compact-list">
+                <div class="compact-row">
+                  <div class="compact-icon">🪪</div>
+                  <div class="compact-copy">
+                    <strong>Staff documents on file</strong>
+                    <span>Driver licence, Aadhaar copy, emergency contact, and payment notes are saved.</span>
+                  </div>
+                  <button class="jump-link" data-jump="records" type="button">View</button>
+                </div>
+                <div class="compact-row">
+                  <div class="compact-icon">🚗</div>
+                  <div class="compact-copy">
+                    <strong>Vehicle records need review</strong>
+                    <span>Honda City PUC expires in 6 days and service is due next month.</span>
+                  </div>
+                  <button class="jump-link" data-jump="records" type="button">Open</button>
+                </div>
+                <div class="compact-row">
+                  <div class="compact-icon">🏠</div>
+                  <div class="compact-copy">
+                    <strong>Household notes and routines</strong>
+                    <span>Guest prep checklist, laundry preferences, staff timings, and school pickup rules.</span>
+                  </div>
+                  <button class="jump-link" data-jump="records" type="button">Notes</button>
+                </div>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <section class="screen" data-screen="staff">
+          <div class="screen-header">
+            <div class="eyebrow">Staff</div>
+            <h2>Manage people, attendance, salary, and trust records.</h2>
+            <p>This becomes the operational center for maids, cooks, drivers, nannies, cleaners, and anyone who is part of the running of the home.</p>
+          </div>
+
+          <div class="screen-tools">
+            <div class="search-shell">
+              <span>⌕</span>
+              <input type="text" placeholder="Search staff, attendance, salary, advances...">
+              <button class="search-side" type="button">Sort</button>
+            </div>
+          </div>
+
+          <div class="summary-strip">
+            <div class="summary-block">
+              <strong>4</strong>
+              <span>Active household staff profiles</span>
+            </div>
+            <div class="summary-block">
+              <strong>₹34K</strong>
+              <span>Total monthly payroll</span>
+            </div>
+            <div class="summary-block">
+              <strong>₹2K</strong>
+              <span>Open advance balance</span>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter">All staff</div>
+            <div class="filter">Due this week</div>
+            <div class="filter">Attendance issues</div>
+            <div class="filter">Documents</div>
+          </div>
+
+          <div class="list">
+            <div class="list-item">
+              <div class="list-icon" style="background: var(--green-soft);">🚗</div>
+              <div class="list-content">
+                <div class="list-title">Ramu Singh</div>
+                <div class="list-meta">Driver · ₹15,000 / month · Off-day on Sunday · Licence on file</div>
+                <div class="status-pill red">Licence expiry in 6 days</div>
+              </div>
+              <div class="list-side">
+                ₹3,000
+                <br>
+                last advance
+              </div>
+            </div>
+            <div class="list-item">
+              <div class="list-icon" style="background: var(--blue-soft);">👩</div>
+              <div class="list-content">
+                <div class="list-title">Sunita Devi</div>
+                <div class="list-meta">Maid · ₹5,000 / month · Daily 8 to 11 AM · Preferred deep-clean routine saved</div>
+                <div class="status-pill green">Attendance healthy</div>
+              </div>
+              <div class="list-side">
+                Paid
+                <br>
+                on 1 Mar
+              </div>
+            </div>
+            <div class="list-item">
+              <div class="list-icon" style="background: var(--gold-soft);">👨‍🍳</div>
+              <div class="list-content">
+                <div class="list-title">Brijesh Kumar</div>
+                <div class="list-meta">Cook · ₹12,000 / month · Morning + evening shift · Notes for guest meals saved</div>
+                <div class="status-pill blue">Advance outstanding ₹2,000</div>
+              </div>
+              <div class="list-side">
+                Bonus
+                <br>
+                due soon
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="services">
+          <div class="screen-header">
+            <div class="eyebrow">Services</div>
+            <h2>Trusted vendors, local ordering, doctors, and quick household help.</h2>
+            <p>This should feel broad and useful, like the original, but every category must be directly relevant to running the household.</p>
+          </div>
+
+          <div class="screen-tools">
+            <div class="search-shell">
+              <span>⌕</span>
+              <input type="text" placeholder="Search doctor, AC repair, grocery, plumber, tutor...">
+              <button class="search-side" type="button">Near me</button>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter">All</div>
+            <div class="filter">Doctors</div>
+            <div class="filter">Home repair</div>
+            <div class="filter">Orders</div>
+            <div class="filter">Hire help</div>
+            <div class="filter">Emergency</div>
+          </div>
+
+          <div class="utility-grid section">
+            <button class="utility-btn" type="button">
+              <span class="utility-ico">🩺</span>
+              <span class="utility-name">Doctors</span>
+            </button>
+            <button class="utility-btn" type="button">
+              <span class="utility-ico">💡</span>
+              <span class="utility-name">Electrician</span>
+            </button>
+            <button class="utility-btn" type="button">
+              <span class="utility-ico">🔧</span>
+              <span class="utility-name">Plumber</span>
+            </button>
+            <button class="utility-btn" type="button">
+              <span class="utility-ico">🛒</span>
+              <span class="utility-name">Order local</span>
+            </button>
+          </div>
+
+          <div class="list">
+            <div class="list-item">
+              <div class="list-icon" style="background: var(--green-soft);">🛒</div>
+              <div class="list-content">
+                <div class="list-title">Sharma Store</div>
+                <div class="list-meta">Grocery and vegetables · Last order yesterday · Accepts WhatsApp and call orders</div>
+                <div class="status-pill green">Fast reorder</div>
+              </div>
+              <div class="list-side">
+                25 mins
+                <br>
+                average
+              </div>
+            </div>
+            <div class="list-item">
+              <div class="list-icon" style="background: var(--blue-soft);">🩺</div>
+              <div class="list-content">
+                <div class="list-title">Dr. Priya Kapoor</div>
+                <div class="list-meta">General physician · Sector 43 clinic · Saved for family checkups and urgent consultation</div>
+                <div class="status-pill blue">Trusted doctor</div>
+              </div>
+              <div class="list-side">
+                1.2 km
+                <br>
+                away
+              </div>
+            </div>
+            <div class="list-item">
+              <div class="list-icon" style="background: var(--gold-soft);">❄️</div>
+              <div class="list-content">
+                <div class="list-title">CoolTech AC</div>
+                <div class="list-meta">Bedroom and study servicing history saved · AMC due in April · Reliable for same-day repair</div>
+                <div class="status-pill">Preferred vendor</div>
+              </div>
+              <div class="list-side">
+                4 jobs
+                <br>
+                saved
+              </div>
+            </div>
+            <div class="list-item">
+              <div class="list-icon" style="background: var(--red-soft);">👩‍🍳</div>
+              <div class="list-content">
+                <div class="list-title">Hire help</div>
+                <div class="list-meta">Shortlisted maids, drivers, cooks, and emergency temporary help can live here later if we expand.</div>
+                <div class="status-pill red">Optional later layer</div>
+              </div>
+              <div class="list-side">
+                Later
+                <br>
+                module
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="money">
+          <div class="screen-header">
+            <div class="eyebrow">Money</div>
+            <h2>Payroll, home spend, utilities, and petty cash in one ledger.</h2>
+            <p>The goal is clarity and memory, not finance complexity. The app should answer where the money goes and what is due next.</p>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter">All spend</div>
+            <div class="filter">Payroll</div>
+            <div class="filter">Fuel</div>
+            <div class="filter">Groceries</div>
+            <div class="filter">Utilities</div>
+          </div>
+
+          <div class="money-hero">
+            <h3>March Household Spend</h3>
+            <strong>₹76,400</strong>
+            <p>Payroll is the biggest line item this month. Grocery spend is running 19% above the previous 30-day average.</p>
+          </div>
+
+          <div class="summary-strip">
+            <div class="summary-block">
+              <strong>₹34K</strong>
+              <span>Payroll due this cycle</span>
+            </div>
+            <div class="summary-block">
+              <strong>₹18K</strong>
+              <span>Groceries and home supplies</span>
+            </div>
+            <div class="summary-block">
+              <strong>₹6K</strong>
+              <span>Utilities due this week</span>
+            </div>
+          </div>
+
+          <div class="record-card">
+            <strong>Pending payouts</strong>
+            <div class="record-meta">Driver salary ₹15,000 · Cook salary ₹12,000 · Maid salary ₹5,000 · Cleaner ₹2,000</div>
+            <div class="record-footer">
+              <span class="tiny-pill neutral">Pay on 30 Mar</span>
+              <span class="tiny-pill">Batch payment log</span>
+            </div>
+          </div>
+
+          <div class="record-card">
+            <strong>Signals to review</strong>
+            <div class="record-meta">Groceries above normal · Driver fuel entries missing 2 receipts · Apartment maintenance bill due tomorrow</div>
+            <div class="record-footer">
+              <span class="tiny-pill blue">Needs review</span>
+              <span class="tiny-pill neutral">Money intelligence</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="records">
+          <div class="screen-header">
+            <div class="eyebrow">Records</div>
+            <h2>Documents, appliances, warranties, vendors, and household memory.</h2>
+            <p>This replaces scattered folders, gallery photos, old bills, and random WhatsApp threads with one searchable household record.</p>
+          </div>
+
+          <div class="screen-tools">
+            <div class="search-shell">
+              <span>⌕</span>
+              <input type="text" placeholder="Search licence, insurance, appliance, vendor note...">
+              <button class="search-side" type="button">Expiring</button>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter">All records</div>
+            <div class="filter">Staff docs</div>
+            <div class="filter">Family docs</div>
+            <div class="filter">Appliances</div>
+            <div class="filter">Vendors</div>
+          </div>
+
+          <div class="homebook-grid">
+            <div class="homebook-tile">
+              <strong>Documents</strong>
+              <span>Family IDs, staff records, licences, insurance, bills, rent or property papers.</span>
+            </div>
+            <div class="homebook-tile">
+              <strong>Vendors</strong>
+              <span>Trusted electrician, AC repair, plumber, carpenter, tutor, car cleaner, and notes.</span>
+            </div>
+            <div class="homebook-tile">
+              <strong>Appliances</strong>
+              <span>Warranty dates, AMC details, manuals, last service, and purchase receipts.</span>
+            </div>
+            <div class="homebook-tile">
+              <strong>Household Notes</strong>
+              <span>Routines, preferences, do-not-forget details, and recurring service instructions.</span>
+            </div>
+          </div>
+
+          <div class="record-card">
+            <strong>Expiring this month</strong>
+            <div class="record-meta">Ramu licence · Honda City PUC · Family health policy renewal</div>
+            <div class="record-footer">
+              <span class="tiny-pill red">3 items need action</span>
+              <span class="tiny-pill neutral">Records</span>
+            </div>
+          </div>
+
+          <div class="record-card">
+            <strong>Preferred vendors</strong>
+            <div class="record-meta">CoolTech AC · Used 4 times · Reliable and on-time. Gupta Electrician · Good for urgent switchboard issues.</div>
+            <div class="record-footer">
+              <span class="tiny-pill">Trusted list</span>
+              <span class="tiny-pill neutral">Private notes only</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <nav class="nav">
+        <button class="active" data-target="home" type="button">
+          <span class="nav-icon">⌂</span>
+          <span>Home</span>
+        </button>
+        <button data-target="staff" type="button">
+          <span class="nav-icon">◔</span>
+          <span>Staff</span>
+        </button>
+        <button data-target="money" type="button">
+          <span class="nav-icon">₹</span>
+          <span>Money</span>
+        </button>
+        <button data-target="services" type="button">
+          <span class="nav-icon">⌕</span>
+          <span>Services</span>
+        </button>
+        <button data-target="records" type="button">
+          <span class="nav-icon">▣</span>
+          <span>Records</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <script>
+    const navButtons = document.querySelectorAll(".nav button");
+    const screens = document.querySelectorAll(".screen");
+    const jumpButtons = document.querySelectorAll("[data-jump]");
+
+    function activateScreen(target) {
+      navButtons.forEach((item) => item.classList.toggle("active", item.dataset.target === target));
+      screens.forEach((screen) => {
+        screen.classList.toggle("active", screen.dataset.screen === target);
+      });
+
+      const viewport = document.querySelector(".viewport");
+      viewport.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    navButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activateScreen(button.dataset.target);
+      });
+    });
+
+    jumpButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activateScreen(button.dataset.jump);
+      });
+    });
+  </script>
+</body>
+</html>

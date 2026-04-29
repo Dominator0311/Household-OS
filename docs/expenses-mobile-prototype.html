@@ -1,0 +1,2139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Household OS Expenses Mobile Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --page-bg: #edf3fb;
+      --page-bg-2: #dfe9f8;
+      --ink: #172133;
+      --ink-soft: #64728a;
+      --ink-faint: #8b98ab;
+      --line: rgba(23, 33, 51, 0.09);
+      --line-strong: rgba(23, 33, 51, 0.16);
+      --panel: rgba(255, 255, 255, 0.88);
+      --panel-soft: rgba(255, 255, 255, 0.7);
+      --canvas: #f7fafd;
+      --card: #ffffff;
+      --blue: #2458db;
+      --blue-deep: #173b93;
+      --blue-soft: #e8f0ff;
+      --teal: #187b78;
+      --teal-soft: #e1f6f2;
+      --amber: #af6d23;
+      --amber-soft: #fff1df;
+      --rose: #b24f68;
+      --rose-soft: #ffe8ef;
+      --shadow-xl: 0 30px 70px rgba(17, 28, 48, 0.16);
+      --shadow-lg: 0 18px 40px rgba(17, 28, 48, 0.1);
+      --shadow-md: 0 12px 24px rgba(17, 28, 48, 0.08);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 24px;
+      --space-6: 32px;
+      --space-7: 48px;
+      --space-fluid-1: clamp(16px, 2vw, 22px);
+      --space-fluid-2: clamp(24px, 3vw, 36px);
+      --font-ui: "Manrope", sans-serif;
+      --font-display: "Fraunces", serif;
+      --phone-w: min(100vw - 24px, 402px);
+      --phone-h: min(860px, calc(100vh - 24px));
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    *:focus-visible {
+      outline: 3px solid rgba(36, 88, 219, 0.8);
+      outline-offset: 3px;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: var(--font-ui);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(36, 88, 219, 0.18), transparent 26%),
+        radial-gradient(circle at bottom right, rgba(175, 109, 35, 0.14), transparent 22%),
+        linear-gradient(180deg, var(--page-bg), var(--page-bg-2));
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 12px;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .app-stage {
+      width: 100%;
+      display: grid;
+      place-items: center;
+    }
+
+    .phone-shell {
+      width: var(--phone-w);
+      height: var(--phone-h);
+      min-height: 700px;
+      border-radius: 42px;
+      padding: 12px;
+      background: linear-gradient(180deg, #182339, #101827);
+      box-shadow: var(--shadow-xl);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .phone-screen {
+      height: 100%;
+      border-radius: 30px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top right, rgba(36, 88, 219, 0.08), transparent 34%),
+        linear-gradient(180deg, #f8fbff 0%, #eef4fb 100%);
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      position: relative;
+    }
+
+    .statusbar {
+      padding: 12px 18px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #7b8799;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .topbar {
+      padding: 0 18px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-meta small {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--ink-faint);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .topbar-meta h1 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .topbar-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(23, 33, 51, 0.08);
+      box-shadow: var(--shadow-md);
+      font-size: 16px;
+      font-weight: 800;
+      color: #53617a;
+    }
+
+    .mode-switch {
+      margin: 0 18px 14px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(23, 33, 51, 0.08);
+      box-shadow: var(--shadow-md);
+    }
+
+    .mode-btn {
+      min-height: 46px;
+      padding: 10px 8px;
+      border-radius: 15px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #7a8697;
+      transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+    }
+
+    .mode-btn.active {
+      color: #fff;
+      background: linear-gradient(135deg, var(--blue), #4d7af0);
+      box-shadow: 0 12px 22px rgba(36, 88, 219, 0.2);
+    }
+
+    .screen-scroll {
+      padding: 0 18px 120px;
+      overflow-y: auto;
+      display: grid;
+      align-content: start;
+      gap: 14px;
+      scrollbar-width: none;
+    }
+
+    .screen-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(23, 33, 51, 0.07);
+      border-radius: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-card {
+      padding: 20px;
+      background:
+        radial-gradient(circle at top right, rgba(36, 88, 219, 0.12), transparent 36%),
+        linear-gradient(180deg, #ffffff, #f3f8ff);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(23, 33, 51, 0.08);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: #6c7890;
+    }
+
+    .hero-stack,
+    .stack,
+    .signal-list,
+    .quick-grid,
+    .stat-grid,
+    .transaction-list,
+    .detail-stack,
+    .insight-grid,
+    .breakdown-list,
+    .form-grid,
+    .mini-tags,
+    .people-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .hero-amount {
+      font-size: 40px;
+      line-height: 0.92;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+    }
+
+    .hero-note {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
+    .progress {
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #e7edf7;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: var(--value, 50%);
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--teal), #45b1a9);
+    }
+
+    .stat-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .stat-pill {
+      min-height: 86px;
+      padding: 14px 12px;
+      border-radius: 18px;
+      background: rgba(247, 250, 254, 0.9);
+      border: 1px solid rgba(23, 33, 51, 0.07);
+    }
+
+    .stat-pill strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 22px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .stat-pill span {
+      display: block;
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+
+    .section-card {
+      padding: 16px;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #738097;
+    }
+
+    .section-head button,
+    .section-head span {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .signal-item {
+      padding: 14px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fff8ef, #ffffff);
+      border: 1px solid rgba(175, 109, 35, 0.12);
+      display: grid;
+      gap: 8px;
+    }
+
+    .signal-item strong {
+      font-size: 14px;
+      line-height: 1.35;
+      color: #7a4e1a;
+    }
+
+    .signal-item p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #835d31;
+    }
+
+    .signal-link {
+      justify-self: start;
+      padding: 8px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(175, 109, 35, 0.16);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #9a631d;
+    }
+
+    .quick-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .quick-btn {
+      min-height: 82px;
+      padding: 14px;
+      border-radius: 18px;
+      background: #fff;
+      border: 1px solid rgba(23, 33, 51, 0.07);
+      box-shadow: var(--shadow-md);
+      text-align: left;
+    }
+
+    .quick-btn strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .quick-btn span {
+      display: block;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .search-shell {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    .search-shell input,
+    .field,
+    .textarea {
+      width: 100%;
+      min-height: 46px;
+      border-radius: 16px;
+      border: 1px solid rgba(23, 33, 51, 0.09);
+      background: rgba(255, 255, 255, 0.96);
+      padding: 12px 14px;
+      color: var(--ink);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    }
+
+    .textarea {
+      min-height: 90px;
+      resize: none;
+      font-family: inherit;
+    }
+
+    .search-filter {
+      min-width: 46px;
+      min-height: 46px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid rgba(23, 33, 51, 0.08);
+      box-shadow: var(--shadow-md);
+      font-size: 15px;
+      font-weight: 800;
+      color: #56647b;
+    }
+
+    .chip-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .chip-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      flex: 0 0 auto;
+      min-height: 40px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(23, 33, 51, 0.08);
+      color: #617087;
+      font-size: 12px;
+      font-weight: 800;
+      transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .chip.active {
+      background: var(--blue-soft);
+      border-color: rgba(36, 88, 219, 0.18);
+      color: var(--blue);
+    }
+
+    .transaction-section {
+      display: grid;
+      gap: 10px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7e8aa0;
+    }
+
+    .transaction {
+      width: 100%;
+      text-align: left;
+      padding: 14px;
+      border-radius: 22px;
+      background: #fff;
+      border: 1px solid rgba(23, 33, 51, 0.07);
+      box-shadow: var(--shadow-md);
+      display: grid;
+      gap: 10px;
+    }
+
+    .transaction-top {
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .icon-badge {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: #edf3fe;
+      color: var(--blue-deep);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .icon-badge.fuel { background: #fff1df; color: #9a631d; }
+    .icon-badge.grocery { background: #e1f6f2; color: #187b78; }
+    .icon-badge.household { background: #efeaff; color: #5d4db5; }
+    .icon-badge.utilities { background: #ffe8ef; color: #b24f68; }
+    .icon-badge.medical { background: #e9f1ff; color: #2655b9; }
+
+    .transaction-copy strong {
+      display: block;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .transaction-copy span {
+      display: block;
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+    }
+
+    .transaction-amount {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .mini-tags {
+      grid-auto-flow: column;
+      grid-auto-columns: max-content;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .mini-tags::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tag {
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      background: #f2f6fb;
+      border: 1px solid rgba(23, 33, 51, 0.07);
+      color: #637086;
+    }
+
+    .tag.pending { background: var(--amber-soft); color: #98611d; border-color: rgba(175, 109, 35, 0.12); }
+    .tag.verified { background: var(--teal-soft); color: var(--teal); border-color: rgba(24, 123, 120, 0.12); }
+    .tag.claimed { background: var(--blue-soft); color: var(--blue); border-color: rgba(36, 88, 219, 0.12); }
+
+    .empty-state {
+      padding: 28px 18px;
+      text-align: center;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px dashed rgba(23, 33, 51, 0.14);
+      color: var(--ink-soft);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .donut-card {
+      padding: 18px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .donut-shell {
+      display: grid;
+      grid-template-columns: 138px 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .donut {
+      width: 138px;
+      height: 138px;
+      border-radius: 50%;
+      background: var(--chart, conic-gradient(var(--blue) 0 45%, #8eb4ff 45% 68%, #58bba8 68% 83%, #f0b66d 83% 100%));
+      display: grid;
+      place-items: center;
+      position: relative;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+
+    .donut::after {
+      content: "";
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: inset 0 1px 0 rgba(23, 33, 51, 0.05);
+    }
+
+    .donut-center {
+      position: absolute;
+      text-align: center;
+      z-index: 1;
+      display: grid;
+      gap: 4px;
+    }
+
+    .donut-center strong {
+      font-size: 18px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .donut-center span {
+      font-size: 11px;
+      color: var(--ink-soft);
+      font-weight: 700;
+    }
+
+    .legend-list,
+    .people-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .legend-btn,
+    .person-row {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(247, 250, 254, 0.86);
+      border: 1px solid rgba(23, 33, 51, 0.07);
+    }
+
+    .legend-btn.active {
+      background: var(--blue-soft);
+      border-color: rgba(36, 88, 219, 0.14);
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--swatch, var(--blue));
+    }
+
+    .legend-copy strong,
+    .person-row strong {
+      display: block;
+      font-size: 13px;
+      line-height: 1.35;
+      text-align: left;
+    }
+
+    .legend-copy span,
+    .person-row span {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    .detail-bar {
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: #e7edf7;
+    }
+
+    .detail-bar span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      width: var(--bar, 50%);
+      background: linear-gradient(90deg, var(--blue), #75a0ff);
+    }
+
+    .insight-card {
+      padding: 16px;
+    }
+
+    .insight-card strong {
+      display: block;
+      font-size: 18px;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+
+    .insight-card p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+
+    .fab {
+      position: absolute;
+      right: 18px;
+      bottom: 84px;
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), #4d7af0);
+      color: #fff;
+      box-shadow: 0 18px 30px rgba(36, 88, 219, 0.28);
+      font-size: 30px;
+      font-weight: 700;
+      z-index: 4;
+    }
+
+    .tabbar {
+      position: relative;
+      margin: 0 16px 14px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(23, 33, 51, 0.08);
+      box-shadow: var(--shadow-lg);
+      z-index: 3;
+    }
+
+    .tab {
+      min-height: 54px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      gap: 2px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #7b8799;
+    }
+
+    .tab.active {
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .tab span:first-child {
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: end;
+      background: rgba(11, 19, 31, 0.34);
+      z-index: 5;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .sheet {
+      width: 100%;
+      max-height: 82%;
+      border-radius: 28px 28px 0 0;
+      background: linear-gradient(180deg, #ffffff, #f3f7fd);
+      box-shadow: 0 -12px 34px rgba(17, 28, 48, 0.14);
+      padding: 12px 18px 24px;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: 14px;
+    }
+
+    .sheet-handle {
+      width: 54px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(23, 33, 51, 0.16);
+      margin: 0 auto;
+    }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sheet-head h2 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .sheet-body {
+      overflow-y: auto;
+      display: grid;
+      align-content: start;
+      gap: 14px;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .sheet-body::-webkit-scrollbar {
+      display: none;
+    }
+
+    .detail-amount {
+      font-size: 34px;
+      line-height: 0.94;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+    }
+
+    .detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-badge {
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(247, 250, 254, 0.9);
+      border: 1px solid rgba(23, 33, 51, 0.08);
+      font-size: 11px;
+      font-weight: 800;
+      color: #64728a;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .detail-row {
+      display: grid;
+      grid-template-columns: 94px 1fr;
+      gap: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(23, 33, 51, 0.08);
+      align-items: start;
+    }
+
+    .detail-row:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .detail-row strong {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7c8798;
+    }
+
+    .detail-row div,
+    .detail-row p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+    }
+
+    .photo-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .photo {
+      flex: 1;
+      min-height: 88px;
+      border-radius: 16px;
+      background:
+        linear-gradient(135deg, rgba(36, 88, 219, 0.12), rgba(255, 255, 255, 0.8)),
+        linear-gradient(180deg, #f1f6ff, #ffffff);
+      border: 1px dashed rgba(36, 88, 219, 0.2);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--blue);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .sheet-actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .action-btn,
+    .primary-btn,
+    .secondary-btn {
+      min-height: 48px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-align: center;
+    }
+
+    .action-btn,
+    .secondary-btn {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(23, 33, 51, 0.09);
+      color: #5f6d84;
+      box-shadow: var(--shadow-md);
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, var(--blue), #4d7af0);
+      color: #fff;
+      box-shadow: 0 16px 28px rgba(36, 88, 219, 0.22);
+    }
+
+    .split-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid rgba(23, 33, 51, 0.08);
+      box-shadow: var(--shadow-md);
+      font-size: 13px;
+      font-weight: 700;
+      color: #536178;
+    }
+
+    .toggle {
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      background: #dce4f0;
+      position: relative;
+      transition: background 160ms ease;
+    }
+
+    .toggle::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(17, 28, 48, 0.12);
+      transition: transform 160ms ease;
+    }
+
+    .toggle.on {
+      background: rgba(24, 123, 120, 0.22);
+    }
+
+    .toggle.on::after {
+      transform: translateX(20px);
+    }
+
+    .toast {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 154px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(17, 27, 41, 0.92);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.5;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 180ms ease, transform 180ms ease;
+      z-index: 6;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .helper-note {
+      font-family: var(--font-display);
+      font-size: 16px;
+      line-height: 1.3;
+      color: #4b5b78;
+    }
+
+    @media (max-width: 420px) {
+      .phone-shell {
+        border-radius: 0;
+        width: 100vw;
+        height: 100vh;
+        max-height: none;
+        padding: 0;
+      }
+
+      .phone-screen {
+        border-radius: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-stage">
+    <section class="phone-shell" aria-label="Interactive expenses mobile prototype">
+      <div class="phone-screen">
+        <div class="statusbar">
+          <span>9:41</span>
+          <span>Household OS</span>
+          <span>5G</span>
+        </div>
+
+        <header class="topbar">
+          <div class="topbar-meta">
+            <small>April household spend</small>
+            <h1>Expenses</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-btn" type="button" id="headerSearchBtn" aria-label="Open transactions search">S</button>
+            <button class="icon-btn" type="button" id="headerQuickBtn" aria-label="Open quick add">+</button>
+          </div>
+        </header>
+
+        <nav class="mode-switch" aria-label="Expenses sections">
+          <button class="mode-btn active" type="button" data-mode="overview">Overview</button>
+          <button class="mode-btn" type="button" data-mode="transactions">Transactions</button>
+          <button class="mode-btn" type="button" data-mode="insights">Insights</button>
+        </nav>
+
+        <section class="screen-scroll" id="screenScroll" aria-live="polite"></section>
+
+        <button class="fab" type="button" id="fabBtn" aria-label="Add expense">+</button>
+
+        <nav class="tabbar" aria-label="App tabs">
+          <div class="tab"><span>H</span><span>Home</span></div>
+          <div class="tab"><span>O</span><span>Order</span></div>
+          <div class="tab"><span>T</span><span>Tasks</span></div>
+          <div class="tab active"><span>E</span><span>Expenses</span></div>
+          <div class="tab"><span>M</span><span>More</span></div>
+        </nav>
+
+        <div class="overlay" id="detailOverlay" aria-hidden="true">
+          <section class="sheet">
+            <div class="sheet-handle" aria-hidden="true"></div>
+            <div class="sheet-body" id="detailBody"></div>
+          </section>
+        </div>
+
+        <div class="overlay" id="addOverlay" aria-hidden="true">
+          <section class="sheet">
+            <div class="sheet-handle" aria-hidden="true"></div>
+            <div class="sheet-body" id="addBody"></div>
+          </section>
+        </div>
+
+        <div class="toast" id="toast"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const state = {
+      mode: "overview",
+      time: "month",
+      category: "all",
+      person: "all",
+      status: "all",
+      search: "",
+      insightCategory: "Fuel",
+      detailId: null,
+      addOpen: false,
+      toastTimer: null,
+      addDraft: {
+        quick: "",
+        amount: "",
+        category: "Fuel",
+        person: "Ramu",
+        receipts: 1,
+        location: true
+      }
+    };
+
+    const transactions = [
+      {
+        id: "exp-1",
+        title: "Fuel - HP Sector 62",
+        category: "Fuel",
+        spentBy: "Ramu",
+        amount: 3480,
+        date: "2026-04-09",
+        status: "pending",
+        note: "Driver fuel refill for school and market route.",
+        location: "Sector 62 pump",
+        vehicle: "Honda City",
+        litres: 34.5,
+        photos: 1
+      },
+      {
+        id: "exp-2",
+        title: "Fresh grocery refill",
+        category: "Grocery",
+        spentBy: "Priya",
+        amount: 1860,
+        date: "2026-04-09",
+        status: "verified",
+        note: "Vegetables, fruit, milk, and breakfast staples.",
+        location: "Modern Bazaar",
+        vehicle: null,
+        litres: null,
+        photos: 2
+      },
+      {
+        id: "exp-3",
+        title: "Electrician visit",
+        category: "Household",
+        spentBy: "Abhinav",
+        amount: 850,
+        date: "2026-04-08",
+        status: "pending",
+        note: "Kitchen switchboard repair and one spare socket.",
+        location: "Home visit",
+        vehicle: null,
+        litres: null,
+        photos: 0
+      },
+      {
+        id: "exp-4",
+        title: "Water can delivery",
+        category: "Utilities",
+        spentBy: "Sunita",
+        amount: 420,
+        date: "2026-04-08",
+        status: "claimed",
+        note: "Weekly utility refill for the house.",
+        location: "Service gate",
+        vehicle: null,
+        litres: null,
+        photos: 1
+      },
+      {
+        id: "exp-5",
+        title: "Chemist pickup",
+        category: "Medical",
+        spentBy: "Priya",
+        amount: 1290,
+        date: "2026-04-07",
+        status: "verified",
+        note: "Monthly recurring medicines and vitamins.",
+        location: "Apollo Pharmacy",
+        vehicle: null,
+        litres: null,
+        photos: 1
+      },
+      {
+        id: "exp-6",
+        title: "Second fuel top-up",
+        category: "Fuel",
+        spentBy: "Ramu",
+        amount: 2620,
+        date: "2026-04-06",
+        status: "pending",
+        note: "Airport pickup run and routine daily route.",
+        location: "HP Sector 15",
+        vehicle: "Honda City",
+        litres: 25.1,
+        photos: 0
+      },
+      {
+        id: "exp-7",
+        title: "Pantry staples",
+        category: "Grocery",
+        spentBy: "Sunita",
+        amount: 980,
+        date: "2026-04-05",
+        status: "verified",
+        note: "Flour, dal, oil, and household repeat staples.",
+        location: "Neighbourhood kirana",
+        vehicle: null,
+        litres: null,
+        photos: 1
+      },
+      {
+        id: "exp-8",
+        title: "Laundry repair part",
+        category: "Household",
+        spentBy: "Abhinav",
+        amount: 1540,
+        date: "2026-04-04",
+        status: "pending",
+        note: "Spare part for the utility room washing machine.",
+        location: "Repair market",
+        vehicle: null,
+        litres: null,
+        photos: 1
+      }
+    ];
+
+    const screenScroll = document.getElementById("screenScroll");
+    const detailOverlay = document.getElementById("detailOverlay");
+    const addOverlay = document.getElementById("addOverlay");
+    const detailBody = document.getElementById("detailBody");
+    const addBody = document.getElementById("addBody");
+    const toastEl = document.getElementById("toast");
+
+    function formatCurrency(value) {
+      return `Rs ${value.toLocaleString("en-IN")}`;
+    }
+
+    function formatDate(dateString) {
+      const date = new Date(`${dateString}T12:00:00`);
+      return date.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+    }
+
+    function iconLabel(category) {
+      const labels = {
+        Fuel: "FU",
+        Grocery: "GR",
+        Household: "HO",
+        Utilities: "UT",
+        Medical: "ME"
+      };
+      return labels[category] || "EX";
+    }
+
+    function categoryClass(category) {
+      return category.toLowerCase();
+    }
+
+    function groupedTransactions(items) {
+      const today = [];
+      const yesterday = [];
+      const earlier = [];
+
+      items.forEach((item) => {
+        if (item.date === "2026-04-09") today.push(item);
+        else if (item.date === "2026-04-08") yesterday.push(item);
+        else earlier.push(item);
+      });
+
+      return [
+        { title: "Today", items: today },
+        { title: "Yesterday", items: yesterday },
+        { title: "Earlier", items: earlier }
+      ].filter((group) => group.items.length > 0);
+    }
+
+    function getFilteredTransactions() {
+      return transactions.filter((item) => {
+        const search = state.search.trim().toLowerCase();
+        const matchesSearch = !search ||
+          item.title.toLowerCase().includes(search) ||
+          item.note.toLowerCase().includes(search) ||
+          item.spentBy.toLowerCase().includes(search);
+
+        const matchesCategory = state.category === "all" || item.category === state.category;
+        const matchesPerson = state.person === "all" || item.spentBy === state.person;
+        const matchesStatus =
+          state.status === "all" ||
+          (state.status === "review" && item.status === "pending") ||
+          (state.status === "receipts" && item.photos > 0) ||
+          (state.status === "claimed" && item.status === "claimed");
+
+        return matchesSearch && matchesCategory && matchesPerson && matchesStatus;
+      });
+    }
+
+    function computeOverview() {
+      const total = transactions.reduce((sum, item) => sum + item.amount, 0);
+      const previousMonth = 19840;
+      const delta = Math.round(((total - previousMonth) / previousMonth) * 100);
+      const pending = transactions.filter((item) => item.status === "pending").length;
+      const receiptsMissing = transactions.filter((item) => item.photos === 0).length;
+      const topCategory = Object.entries(categoryTotals())
+        .sort((a, b) => b[1] - a[1])[0];
+
+      return {
+        total,
+        delta,
+        pending,
+        receiptsMissing,
+        topCategory: topCategory ? topCategory[0] : "Fuel"
+      };
+    }
+
+    function categoryTotals() {
+      return transactions.reduce((acc, item) => {
+        acc[item.category] = (acc[item.category] || 0) + item.amount;
+        return acc;
+      }, {});
+    }
+
+    function personTotals() {
+      return transactions.reduce((acc, item) => {
+        acc[item.spentBy] = (acc[item.spentBy] || 0) + item.amount;
+        return acc;
+      }, {});
+    }
+
+    function categoryColor(category) {
+      const colors = {
+        Fuel: "#2458db",
+        Grocery: "#2aa495",
+        Household: "#7158d5",
+        Utilities: "#e08a2e",
+        Medical: "#b24f68"
+      };
+      return colors[category] || "#2458db";
+    }
+
+    function chartGradient() {
+      const entries = Object.entries(categoryTotals()).sort((a, b) => b[1] - a[1]);
+      const sum = entries.reduce((total, entry) => total + entry[1], 0);
+      let start = 0;
+      const slices = entries.map(([category, amount]) => {
+        const end = start + (amount / sum) * 100;
+        const color = categoryColor(category);
+        const slice = `${color} ${start.toFixed(2)}% ${end.toFixed(2)}%`;
+        start = end;
+        return slice;
+      });
+      return `conic-gradient(${slices.join(", ")})`;
+    }
+
+    function insightDetails(category) {
+      const items = transactions.filter((item) => item.category === category);
+      const total = items.reduce((sum, item) => sum + item.amount, 0);
+      const average = items.length ? Math.round(total / items.length) : 0;
+      const topPerson = Object.entries(items.reduce((acc, item) => {
+        acc[item.spentBy] = (acc[item.spentBy] || 0) + item.amount;
+        return acc;
+      }, {})).sort((a, b) => b[1] - a[1])[0];
+
+      return {
+        count: items.length,
+        total,
+        average,
+        topPerson: topPerson ? topPerson[0] : "N/A",
+        items
+      };
+    }
+
+    function renderOverview() {
+      const summary = computeOverview();
+      const recent = transactions.slice(0, 3);
+
+      return `
+        <section class="card hero-card hero-stack">
+          <div class="eyebrow">Operating month</div>
+          <div class="hero-amount">${formatCurrency(summary.total)}</div>
+          <div class="hero-note">
+            Spend is ${summary.delta >= 0 ? `${summary.delta}% above` : `${Math.abs(summary.delta)}% below`} last month.
+            ${summary.topCategory} is currently the largest live category.
+          </div>
+          <div class="progress" aria-label="Monthly spend momentum">
+            <span style="--value: 67%;"></span>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-pill">
+              <strong>${transactions.length}</strong>
+              <span>logged entries</span>
+            </div>
+            <div class="stat-pill">
+              <strong>${summary.pending}</strong>
+              <span>need review</span>
+            </div>
+            <div class="stat-pill">
+              <strong>${summary.receiptsMissing}</strong>
+              <span>missing proof</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card section-card">
+          <div class="section-head">
+            <h2>Signals</h2>
+            <span>tap to jump</span>
+          </div>
+          <div class="signal-list">
+            <article class="signal-item">
+              <strong>Fuel entries need receipt follow-up</strong>
+              <p>Two driver-led fuel expenses are still pending and at least one is missing proof.</p>
+              <button class="signal-link" type="button" data-jump="fuel-review">Review fuel</button>
+            </article>
+            <article class="signal-item">
+              <strong>Groceries are running hot this week</strong>
+              <p>Fresh produce and pantry refill together are 19% above the recent household baseline.</p>
+              <button class="signal-link" type="button" data-jump="insights-grocery">Open grocery insight</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="card section-card">
+          <div class="section-head">
+            <h2>Quick actions</h2>
+            <span>interactive</span>
+          </div>
+          <div class="quick-grid">
+            <button class="quick-btn" type="button" data-action="quick-add">
+              <strong>Quick add</strong>
+              <span>Open a lightweight entry flow with receipts and location.</span>
+            </button>
+            <button class="quick-btn" type="button" data-action="scan-receipt">
+              <strong>Scan receipt</strong>
+              <span>Jump into add-expense with proof capture already turned on.</span>
+            </button>
+            <button class="quick-btn" type="button" data-action="open-transactions">
+              <strong>Open ledger</strong>
+              <span>Go straight into the transaction list with current month filters.</span>
+            </button>
+            <button class="quick-btn" type="button" data-action="open-insights">
+              <strong>See insights</strong>
+              <span>Move into category breakdown and top-spend analysis.</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="card section-card">
+          <div class="section-head">
+            <h2>Recent activity</h2>
+            <button type="button" data-action="open-transactions">See all</button>
+          </div>
+          <div class="transaction-list">
+            ${recent.map(renderTransactionRow).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderTransactionRow(item) {
+      return `
+        <button class="transaction" type="button" data-transaction="${item.id}">
+          <div class="transaction-top">
+            <div class="icon-badge ${categoryClass(item.category)}">${iconLabel(item.category)}</div>
+            <div class="transaction-copy">
+              <strong>${item.title}</strong>
+              <span>${item.spentBy} · ${formatDate(item.date)} · ${item.note}</span>
+            </div>
+            <div class="transaction-amount">${formatCurrency(item.amount)}</div>
+          </div>
+          <div class="mini-tags">
+            <div class="tag">${item.category}</div>
+            <div class="tag ${item.status}">${item.status}</div>
+            <div class="tag">${item.photos} receipts</div>
+            ${item.location ? `<div class="tag">location</div>` : ""}
+          </div>
+        </button>
+      `;
+    }
+
+    function renderTransactions() {
+      const items = getFilteredTransactions();
+      const groups = groupedTransactions(items);
+
+      return `
+        <section class="stack">
+          <div class="search-shell">
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Search vendor, note, or person"
+              value="${escapeHtml(state.search)}"
+              aria-label="Search expenses"
+            >
+            <button class="search-filter" type="button" data-action="focus-review">!</button>
+          </div>
+
+          <div class="chip-row" aria-label="Time filter">
+            ${["week", "month", "custom"].map((value) => `
+              <button class="chip ${state.time === value ? "active" : ""}" type="button" data-time="${value}">
+                ${value === "week" ? "This week" : value === "month" ? "This month" : "Custom"}
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="chip-row" aria-label="Status filter">
+            ${[
+              ["all", "All"],
+              ["review", "Needs review"],
+              ["receipts", "With receipts"],
+              ["claimed", "Claimed"]
+            ].map(([value, label]) => `
+              <button class="chip ${state.status === value ? "active" : ""}" type="button" data-status="${value}">
+                ${label}
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="chip-row" aria-label="Category filter">
+            ${["all", "Fuel", "Grocery", "Household", "Utilities", "Medical"].map((value) => `
+              <button class="chip ${state.category === value ? "active" : ""}" type="button" data-category="${value}">
+                ${value}
+              </button>
+            `).join("")}
+          </div>
+
+          <div class="chip-row" aria-label="Person filter">
+            ${["all", "Ramu", "Priya", "Sunita", "Abhinav"].map((value) => `
+              <button class="chip ${state.person === value ? "active" : ""}" type="button" data-person="${value}">
+                ${value === "all" ? "Anyone" : value}
+              </button>
+            `).join("")}
+          </div>
+
+          ${groups.length ? groups.map((group) => `
+            <section class="transaction-section">
+              <div class="section-label">${group.title}</div>
+              <div class="transaction-list">
+                ${group.items.map(renderTransactionRow).join("")}
+              </div>
+            </section>
+          `).join("") : `
+            <div class="empty-state">
+              No transactions match this combination yet. Try clearing a filter or add a new expense.
+            </div>
+          `}
+        </section>
+      `;
+    }
+
+    function renderInsights() {
+      const categories = Object.entries(categoryTotals()).sort((a, b) => b[1] - a[1]);
+      if (!categories.length) {
+        return `<div class="empty-state">No spend yet. Add a few expenses to populate insights.</div>`;
+      }
+
+      if (!categories.some(([name]) => name === state.insightCategory)) {
+        state.insightCategory = categories[0][0];
+      }
+
+      const focused = insightDetails(state.insightCategory);
+      const personBreakdown = Object.entries(personTotals()).sort((a, b) => b[1] - a[1]);
+
+      return `
+        <section class="card donut-card">
+          <div class="section-head">
+            <h2>Category split</h2>
+            <span>live view</span>
+          </div>
+          <div class="donut-shell">
+            <div class="donut" style="--chart: ${chartGradient()};">
+              <div class="donut-center">
+                <strong>${formatCurrency(focused.total)}</strong>
+                <span>${state.insightCategory}</span>
+              </div>
+            </div>
+            <div class="legend-list">
+              ${categories.map(([category, total]) => `
+                <button class="legend-btn ${state.insightCategory === category ? "active" : ""}" type="button" data-insight-category="${category}">
+                  <span class="swatch" style="--swatch:${categoryColor(category)};"></span>
+                  <span class="legend-copy">
+                    <strong>${category}</strong>
+                    <span>${formatCurrency(total)} total</span>
+                  </span>
+                  <span>${Math.round((total / transactions.reduce((sum, item) => sum + item.amount, 0)) * 100)}%</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        </section>
+
+        <section class="insight-grid">
+          <article class="card insight-card">
+            <div class="section-head">
+              <h2>${state.insightCategory}</h2>
+              <span>${focused.count} entries</span>
+            </div>
+            <strong>${formatCurrency(focused.average)} average</strong>
+            <p>Top spender in this category is ${focused.topPerson}. This is where claim, receipt, and cost trend actions can surface.</p>
+            <div class="detail-bar" aria-label="Category concentration">
+              <span style="--bar:${Math.min(100, Math.round((focused.total / transactions.reduce((sum, item) => sum + item.amount, 0)) * 100))}%"></span>
+            </div>
+          </article>
+
+          <article class="card insight-card">
+            <div class="section-head">
+              <h2>Top expenses</h2>
+              <span>largest first</span>
+            </div>
+            <div class="transaction-list">
+              ${transactions
+                .slice()
+                .sort((a, b) => b.amount - a.amount)
+                .slice(0, 3)
+                .map(renderTransactionRow)
+                .join("")}
+            </div>
+          </article>
+
+          <article class="card insight-card">
+            <div class="section-head">
+              <h2>Spend by person</h2>
+              <span>household view</span>
+            </div>
+            <div class="people-list">
+              ${personBreakdown.map(([person, total]) => `
+                <div class="person-row">
+                  <strong>${person}</strong>
+                  <div class="detail-bar" aria-label="${person} spend share">
+                    <span style="--bar:${Math.round((total / Math.max(...personBreakdown.map((entry) => entry[1]))) * 100)}%"></span>
+                  </div>
+                  <span>${formatCurrency(total)}</span>
+                </div>
+              `).join("")}
+            </div>
+          </article>
+        </section>
+      `;
+    }
+
+    function renderDetailSheet() {
+      const item = transactions.find((entry) => entry.id === state.detailId);
+      if (!item) return "";
+
+      return `
+        <div class="sheet-head">
+          <h2>${item.title}</h2>
+          <button class="icon-btn" type="button" data-close="detail" aria-label="Close detail view">x</button>
+        </div>
+
+        <section class="card section-card detail-stack">
+          <div class="detail-amount">${formatCurrency(item.amount)}</div>
+          <div class="detail-meta">
+            <div class="meta-badge">${item.category}</div>
+            <div class="meta-badge">${item.status}</div>
+            <div class="meta-badge">${item.photos} receipts</div>
+          </div>
+        </section>
+
+        <section class="card section-card detail-stack">
+          <div class="detail-row">
+            <strong>Spent by</strong>
+            <div>${item.spentBy}</div>
+          </div>
+          <div class="detail-row">
+            <strong>Date</strong>
+            <div>${formatDate(item.date)}</div>
+          </div>
+          <div class="detail-row">
+            <strong>Notes</strong>
+            <p>${item.note}</p>
+          </div>
+          <div class="detail-row">
+            <strong>Location</strong>
+            <div>${item.location || "Not captured yet"}</div>
+          </div>
+          ${item.vehicle ? `
+            <div class="detail-row">
+              <strong>Fuel info</strong>
+              <div>${item.vehicle}${item.litres ? ` · ${item.litres} L` : ""}</div>
+            </div>
+          ` : ""}
+        </section>
+
+        <section class="card section-card detail-stack">
+          <div class="section-head">
+            <h2>Receipts</h2>
+            <span>${item.photos} attached</span>
+          </div>
+          <div class="photo-row">
+            ${Array.from({ length: Math.max(item.photos, 1) }).map((_, index) => `
+              <div class="photo">${item.photos ? `receipt ${index + 1}` : "add proof"}</div>
+            `).join("")}
+          </div>
+        </section>
+
+        <div class="sheet-actions">
+          <button class="action-btn" type="button" data-detail-action="receipt">Add receipt</button>
+          ${item.status === "pending"
+            ? `<button class="primary-btn" type="button" data-detail-action="verify">Mark verified</button>`
+            : item.status === "verified"
+              ? `<button class="primary-btn" type="button" data-detail-action="claim">Select for claim</button>`
+              : `<button class="primary-btn" type="button" data-detail-action="done">Claim ready</button>`
+          }
+        </div>
+      `;
+    }
+
+    function renderAddSheet() {
+      return `
+        <div class="sheet-head">
+          <h2>Add expense</h2>
+          <button class="icon-btn" type="button" data-close="add" aria-label="Close add expense">x</button>
+        </div>
+
+        <section class="card section-card stack">
+          <div class="eyebrow">Quick add</div>
+          <textarea
+            class="textarea"
+            id="quickAddInput"
+            placeholder="Try: 2800 HP fuel by Ramu"
+          >${escapeHtml(state.addDraft.quick)}</textarea>
+          <div class="helper-note">Type naturally, then adjust the structured fields below.</div>
+        </section>
+
+        <section class="card section-card form-grid">
+          <div class="split-row">
+            <input class="field" id="amountInput" type="number" inputmode="numeric" placeholder="Amount" value="${escapeHtml(state.addDraft.amount)}" aria-label="Expense amount">
+            <input class="field" type="text" value="9 Apr 2026" aria-label="Expense date">
+          </div>
+
+          <div class="stack">
+            <div class="section-label">Category</div>
+            <div class="chip-row">
+              ${["Fuel", "Grocery", "Household", "Utilities", "Medical"].map((value) => `
+                <button class="chip ${state.addDraft.category === value ? "active" : ""}" type="button" data-add-category="${value}">
+                  ${value}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="stack">
+            <div class="section-label">Spent by</div>
+            <div class="chip-row">
+              ${["Ramu", "Priya", "Sunita", "Abhinav"].map((value) => `
+                <button class="chip ${state.addDraft.person === value ? "active" : ""}" type="button" data-add-person="${value}">
+                  ${value}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <span>Attach receipt</span>
+            <button class="toggle ${state.addDraft.receipts > 0 ? "on" : ""}" type="button" data-toggle="receipts" aria-label="Toggle receipt attachment"></button>
+          </div>
+
+          <div class="toggle-row">
+            <span>Capture location</span>
+            <button class="toggle ${state.addDraft.location ? "on" : ""}" type="button" data-toggle="location" aria-label="Toggle location capture"></button>
+          </div>
+        </section>
+
+        <div class="sheet-actions">
+          <button class="secondary-btn" type="button" data-close="add">Cancel</button>
+          <button class="primary-btn" type="button" id="saveExpenseBtn">Save expense</button>
+        </div>
+      `;
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(state.toastTimer);
+      state.toastTimer = window.setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2200);
+    }
+
+    function openDetail(id) {
+      state.detailId = id;
+      detailBody.innerHTML = renderDetailSheet();
+      detailOverlay.classList.add("open");
+      detailOverlay.setAttribute("aria-hidden", "false");
+    }
+
+    function closeDetail() {
+      state.detailId = null;
+      detailOverlay.classList.remove("open");
+      detailOverlay.setAttribute("aria-hidden", "true");
+    }
+
+    function openAdd() {
+      state.addOpen = true;
+      addBody.innerHTML = renderAddSheet();
+      addOverlay.classList.add("open");
+      addOverlay.setAttribute("aria-hidden", "false");
+    }
+
+    function closeAdd() {
+      state.addOpen = false;
+      addOverlay.classList.remove("open");
+      addOverlay.setAttribute("aria-hidden", "true");
+    }
+
+    function focusTextControl(id, position) {
+      const control = document.getElementById(id);
+      if (!control || typeof control.focus !== "function") return;
+      control.focus();
+      if (typeof control.setSelectionRange === "function") {
+        const nextPos = typeof position === "number" ? position : control.value.length;
+        control.setSelectionRange(nextPos, nextPos);
+      }
+    }
+
+    function refreshAddSheet(preserveId, preservePos) {
+      if (!state.addOpen) return;
+      addBody.innerHTML = renderAddSheet();
+      if (preserveId) focusTextControl(preserveId, preservePos);
+    }
+
+    function renderMode() {
+      if (state.mode === "overview") return renderOverview();
+      if (state.mode === "transactions") return renderTransactions();
+      return renderInsights();
+    }
+
+    function render() {
+      screenScroll.innerHTML = renderMode();
+
+      document.querySelectorAll(".mode-btn").forEach((button) => {
+        button.classList.toggle("active", button.dataset.mode === state.mode);
+      });
+
+      if (state.detailId) {
+        detailBody.innerHTML = renderDetailSheet();
+      }
+      if (state.addOpen) {
+        addBody.innerHTML = renderAddSheet();
+      }
+    }
+
+    function handleJump(target) {
+      if (target === "fuel-review") {
+        state.mode = "transactions";
+        state.category = "Fuel";
+        state.status = "review";
+        state.person = "all";
+        state.search = "";
+        render();
+        showToast("Opened fuel entries needing review");
+      }
+
+      if (target === "insights-grocery") {
+        state.mode = "insights";
+        state.insightCategory = "Grocery";
+        render();
+        showToast("Opened grocery insight");
+      }
+    }
+
+    function quickParse(value) {
+      const amountMatch = value.match(/(\d{2,5})/);
+      if (amountMatch) state.addDraft.amount = amountMatch[1];
+
+      const lower = value.toLowerCase();
+      if (lower.includes("fuel") || lower.includes("hp")) state.addDraft.category = "Fuel";
+      if (lower.includes("grocery") || lower.includes("kirana") || lower.includes("vegetable")) state.addDraft.category = "Grocery";
+      if (lower.includes("electric") || lower.includes("repair") || lower.includes("laundry")) state.addDraft.category = "Household";
+      if (lower.includes("water") || lower.includes("utility")) state.addDraft.category = "Utilities";
+      if (lower.includes("chemist") || lower.includes("medicine")) state.addDraft.category = "Medical";
+
+      ["Ramu", "Priya", "Sunita", "Abhinav"].forEach((person) => {
+        if (lower.includes(person.toLowerCase())) state.addDraft.person = person;
+      });
+    }
+
+    document.addEventListener("click", (event) => {
+      const target = event.target.closest("button");
+      if (!target) return;
+
+      if (target.dataset.mode) {
+        state.mode = target.dataset.mode;
+        render();
+        return;
+      }
+
+      if (target.dataset.jump) {
+        handleJump(target.dataset.jump);
+        return;
+      }
+
+      if (target.dataset.action === "quick-add") {
+        openAdd();
+        return;
+      }
+
+      if (target.dataset.action === "scan-receipt") {
+        state.addDraft.receipts = 1;
+        openAdd();
+        showToast("Receipt capture is ready");
+        return;
+      }
+
+      if (target.dataset.action === "open-transactions") {
+        state.mode = "transactions";
+        render();
+        return;
+      }
+
+      if (target.dataset.action === "open-insights") {
+        state.mode = "insights";
+        render();
+        return;
+      }
+
+      if (target.dataset.action === "focus-review") {
+        state.status = "review";
+        render();
+        return;
+      }
+
+      if (target.dataset.transaction) {
+        openDetail(target.dataset.transaction);
+        return;
+      }
+
+      if (target.dataset.time) {
+        state.time = target.dataset.time;
+        render();
+        return;
+      }
+
+      if (target.dataset.status) {
+        state.status = target.dataset.status;
+        render();
+        return;
+      }
+
+      if (target.dataset.category) {
+        state.category = target.dataset.category;
+        render();
+        return;
+      }
+
+      if (target.dataset.person) {
+        state.person = target.dataset.person;
+        render();
+        return;
+      }
+
+      if (target.dataset.insightCategory) {
+        state.insightCategory = target.dataset.insightCategory;
+        render();
+        return;
+      }
+
+      if (target.dataset.close === "detail") {
+        closeDetail();
+        return;
+      }
+
+      if (target.dataset.close === "add") {
+        closeAdd();
+        render();
+        return;
+      }
+
+      if (target.dataset.detailAction && state.detailId) {
+        const item = transactions.find((entry) => entry.id === state.detailId);
+        if (!item) return;
+
+        if (target.dataset.detailAction === "receipt") {
+          item.photos += 1;
+          showToast("Receipt added to the expense");
+        } else if (target.dataset.detailAction === "verify") {
+          item.status = "verified";
+          showToast("Expense marked as verified");
+        } else if (target.dataset.detailAction === "claim") {
+          item.status = "claimed";
+          showToast("Expense moved into claim-ready state");
+        } else {
+          showToast("This entry is already claim-ready");
+        }
+
+        render();
+        return;
+      }
+
+      if (target.dataset.addCategory) {
+        state.addDraft.category = target.dataset.addCategory;
+        refreshAddSheet();
+        return;
+      }
+
+      if (target.dataset.addPerson) {
+        state.addDraft.person = target.dataset.addPerson;
+        refreshAddSheet();
+        return;
+      }
+
+      if (target.dataset.toggle === "receipts") {
+        state.addDraft.receipts = state.addDraft.receipts > 0 ? 0 : 1;
+        refreshAddSheet();
+        return;
+      }
+
+      if (target.dataset.toggle === "location") {
+        state.addDraft.location = !state.addDraft.location;
+        refreshAddSheet();
+        return;
+      }
+
+      if (target.id === "saveExpenseBtn") {
+        const amount = Number(state.addDraft.amount || 0);
+        const titleSeed = state.addDraft.quick.trim();
+        const nextTitle = titleSeed
+          ? titleSeed.split(" ").slice(0, 4).join(" ")
+          : `${state.addDraft.category} expense`;
+
+        if (!amount) {
+          showToast("Add an amount before saving");
+          return;
+        }
+
+        transactions.unshift({
+          id: `exp-${Date.now()}`,
+          title: nextTitle.charAt(0).toUpperCase() + nextTitle.slice(1),
+          category: state.addDraft.category,
+          spentBy: state.addDraft.person,
+          amount,
+          date: "2026-04-09",
+          status: "pending",
+          note: titleSeed || `New ${state.addDraft.category.toLowerCase()} entry`,
+          location: state.addDraft.location ? "Captured live location" : "",
+          vehicle: state.addDraft.category === "Fuel" ? "Honda City" : null,
+          litres: state.addDraft.category === "Fuel" ? 28.0 : null,
+          photos: state.addDraft.receipts
+        });
+
+        closeAdd();
+        state.mode = "transactions";
+        state.category = "all";
+        state.person = "all";
+        state.status = "all";
+        state.search = "";
+        state.addDraft = {
+          quick: "",
+          amount: "",
+          category: "Fuel",
+          person: "Ramu",
+          receipts: 1,
+          location: true
+        };
+        render();
+        showToast("New expense saved into the ledger");
+        return;
+      }
+
+      if (target.id === "fabBtn" || target.id === "headerQuickBtn") {
+        openAdd();
+        return;
+      }
+
+      if (target.id === "headerSearchBtn") {
+        state.mode = "transactions";
+        render();
+        const input = document.getElementById("searchInput");
+        if (input) input.focus();
+      }
+    });
+
+    document.addEventListener("input", (event) => {
+      const target = event.target;
+      if (!(target instanceof HTMLElement)) return;
+
+      if (target.id === "searchInput") {
+        state.search = target.value;
+        const nextPos = target.selectionStart ?? target.value.length;
+        render();
+        focusTextControl("searchInput", nextPos);
+        return;
+      }
+
+      if (target.id === "quickAddInput") {
+        state.addDraft.quick = target.value;
+        quickParse(target.value);
+        const nextPos = target.selectionStart ?? target.value.length;
+        refreshAddSheet("quickAddInput", nextPos);
+        return;
+      }
+
+      if (target.id === "amountInput") {
+        state.addDraft.amount = target.value;
+        return;
+      }
+    });
+
+    detailOverlay.addEventListener("click", (event) => {
+      if (event.target === detailOverlay) closeDetail();
+    });
+
+    addOverlay.addEventListener("click", (event) => {
+      if (event.target === addOverlay) closeAdd();
+    });
+
+    render();
+  </script>
+</body>
+</html>

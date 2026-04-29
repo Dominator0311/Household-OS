@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>Household OS</title>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#F7F4EE;--bg2:#F2EDE3;--bg3:#EAE3D8;--w:#FFF;--glass:rgba(255,255,255,.72);--glass2:rgba(255,255,255,.84);--k:#14192A;--k2:#303850;--k3:#5E667A;--k4:#959DAF;--au:#A07520;--au2:#C49530;--au3:rgba(160,117,32,.09);--au4:rgba(160,117,32,.18);--g:#177A4C;--g2:rgba(23,122,76,.09);--g3:rgba(23,122,76,.16);--b:#1E5FBE;--b2:rgba(30,95,190,.09);--r:#C42B33;--r2:rgba(196,43,51,.08);--r3:rgba(196,43,51,.16);--v:#5B32B0;--v2:rgba(91,50,176,.09);--a:#B86C10;--a2:rgba(184,108,16,.09);--t:#0B7A6E;--t2:rgba(11,122,110,.08);--bd:rgba(20,25,42,.08);--bd2:rgba(20,25,42,.12);--sh:0 10px 26px rgba(20,25,42,.07);--sh2:0 24px 48px rgba(20,25,42,.14);--R:12px;--R2:16px}
+html,body{font-family:'Manrope',sans-serif;background:radial-gradient(circle at top left,rgba(196,149,48,.16),transparent 26%),radial-gradient(circle at top right,rgba(91,50,176,.08),transparent 20%),radial-gradient(circle at bottom right,rgba(30,95,190,.11),transparent 24%),linear-gradient(180deg,#ECE6DA,#DED6C7);color:var(--k);overflow:hidden;height:100vh;height:100dvh;width:100vw;display:flex;justify-content:center;align-items:center}
+.P{width:393px;height:852px;background:linear-gradient(180deg,rgba(255,255,255,.58),rgba(255,255,255,.14)),linear-gradient(180deg,var(--bg),#F3EEE3);border-radius:48px;border:3px solid rgba(255,255,255,.6);overflow:hidden;position:relative;box-shadow:0 0 0 7px rgba(214,207,195,.85),var(--sh2)}
+.P:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at top left,rgba(255,255,255,.55),transparent 24%),radial-gradient(circle at 80% 12%,rgba(196,149,48,.12),transparent 18%);pointer-events:none;z-index:0}
+.P:after{content:'';position:absolute;right:-40px;bottom:72px;width:220px;height:220px;background:radial-gradient(circle,rgba(30,95,190,.18),transparent 68%);pointer-events:none;z-index:0;filter:blur(12px)}
+.DI{width:126px;height:34px;background:var(--k);border-radius:20px;position:absolute;top:12px;left:50%;transform:translateX(-50%);z-index:200}
+.SB{height:56px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 28px 8px;font-size:14px;font-weight:800;z-index:100;position:relative}
+.MN{height:calc(100% - 56px - 78px);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}.MN::-webkit-scrollbar{display:none}
+#circleBar::-webkit-scrollbar{display:none}
+.SC{display:none;padding-bottom:24px}.SC.on{display:block;animation:fi .2s ease}
+@keyframes fi{from{opacity:0;transform:translateY(3px)}to{opacity:1}}
+.BN{position:absolute;bottom:0;left:10px;right:10px;z-index:150;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.65);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:flex;align-items:center;padding:6px 4px max(14px,env(safe-area-inset-bottom,14px));height:auto;border-radius:24px;box-shadow:0 18px 34px rgba(20,25,42,.11)}
+.BN button{flex:1;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0px;font-family:'Manrope';font-size:7.5px;font-weight:700;color:var(--k4);transition:.2s;position:relative;padding:0}
+.BN button svg{width:18px;height:18px;stroke:var(--k4);fill:none;stroke-width:1.7;transition:.2s}
+.BN button.on{color:#fff;background:linear-gradient(135deg,#222635,#3B4157);border-radius:16px;padding:6px 0 4px}.BN button.on svg{stroke:#fff}
+.BN::after{display:none}
+.BN button.on::before{display:none}
+.H{padding:2px 18px 4px}.H h1{font-family:'Crimson Pro',serif;font-size:24px;font-weight:700}.H h1 em{color:var(--au);font-style:normal}.H p{color:var(--k3);font-size:11px;margin-top:1px}
+.sec{display:flex;justify-content:space-between;align-items:center;padding:0 18px;margin:4px 0 6px}.sec h2{font-family:'Crimson Pro',serif;font-size:16px;font-weight:700}.sec button{font-size:9.5px;color:var(--au);font-weight:700;border:none;background:none;cursor:pointer;font-family:'Manrope'}
+.PT{display:flex;gap:4px;padding:0 16px;margin-bottom:8px;overflow-x:auto;-webkit-overflow-scrolling:touch}.PT::-webkit-scrollbar{display:none}
+.ptb{padding:6px 12px;border-radius:16px;font-size:10.5px;font-weight:700;cursor:pointer;white-space:nowrap;border:1.5px solid var(--bd);background:var(--glass2);color:var(--k3);font-family:'Manrope';transition:.2s;box-shadow:var(--sh);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.ptb.on{background:var(--k);color:#fff;border-color:var(--k)}
+.SR{margin:0 16px 8px;position:relative}.SR input{width:100%;padding:10px 12px 10px 36px;background:var(--glass2);border:1.5px solid var(--bd);border-radius:var(--R);font-size:12.5px;font-family:'Manrope';color:var(--k);outline:none;box-shadow:var(--sh);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}.SR input:focus{border-color:var(--au)}.SR input::placeholder{color:var(--k4)}.SR .ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:13px}
+.catL{padding:0 18px;font-size:8.5px;text-transform:uppercase;letter-spacing:1.8px;color:var(--k4);font-weight:800;margin:10px 0 5px}
+/* Summary */
+.sumr{display:flex;gap:6px;padding:0 16px;margin-bottom:10px}
+.sumc{flex:1;background:var(--glass2);border:1.5px solid rgba(255,255,255,.62);border-radius:14px;padding:12px 4px;text-align:center;box-shadow:var(--sh);cursor:pointer;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);position:relative;overflow:hidden;isolation:isolate;transition:transform .18s ease,box-shadow .18s ease}
+.sumc .sv{font-family:'Crimson Pro',serif;font-size:22px;font-weight:700}.sumc .sl{font-size:7.5px;text-transform:uppercase;letter-spacing:.7px;color:var(--k3);font-weight:700;margin-top:1px}
+.sumc:before{content:'';position:absolute;inset:0 0 auto 0;height:60%;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0));pointer-events:none}
+.sumc > *{position:relative;z-index:1}
+.sumr .sumc:nth-child(1){background:linear-gradient(180deg,rgba(255,244,230,.88),rgba(255,255,255,.68))}
+.sumr .sumc:nth-child(2){background:linear-gradient(180deg,rgba(234,248,241,.9),rgba(255,255,255,.68))}
+.sumr .sumc:nth-child(3){background:linear-gradient(180deg,rgba(235,242,252,.9),rgba(255,255,255,.7))}
+.sumr .sumc:nth-child(4){background:linear-gradient(180deg,rgba(235,248,241,.88),rgba(255,255,255,.68))}
+.sumc:active{transform:scale(.98)}
+/* Quick grid */
+.qg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:0 16px;margin-bottom:10px}
+.qg button{display:flex;flex-direction:column;align-items:center;gap:3px;border:none;background:none;font-family:'Manrope';cursor:pointer}
+.qg button .qi{width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:19px;background:linear-gradient(180deg,rgba(255,255,255,.95),rgba(255,255,255,.72));border:1.5px solid rgba(255,255,255,.62);box-shadow:var(--sh);transition:.12s;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);position:relative;overflow:hidden}
+.qg button .qi:before{content:'';position:absolute;inset:0 0 auto 0;height:58%;background:linear-gradient(180deg,rgba(255,255,255,.65),rgba(255,255,255,0))}
+.qg button:nth-child(1) .qi,.qg button:nth-child(2) .qi{background:linear-gradient(180deg,#F4FFF8,#E8F5ED)}
+.qg button:nth-child(3) .qi,.qg button:nth-child(4) .qi{background:linear-gradient(180deg,#FFF6F6,#FBE8EA)}
+.qg button:nth-child(5) .qi,.qg button:nth-child(8) .qi{background:linear-gradient(180deg,#F4F8FF,#EAF0FA)}
+.qg button:nth-child(6) .qi,.qg button:nth-child(7) .qi{background:linear-gradient(180deg,#F9F6FF,#F1EAF9)}
+.qg button:active .qi{transform:scale(.9)}.qg button .ql{font-size:8px;color:var(--k3);font-weight:600}
+/* Widget */
+.wc{background:var(--glass2);border:1.5px solid rgba(255,255,255,.62);border-radius:18px;padding:14px 16px;margin:0 16px 8px;box-shadow:var(--sh);cursor:pointer;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);position:relative;overflow:hidden;isolation:isolate}
+.wc:before,.vhc:before,.shc:before,.stce:before,.ti2:before,.frc:before,.hire .hb:before,.fhero:before{content:'';position:absolute;inset:0 0 auto 0;height:58%;background:linear-gradient(180deg,rgba(255,255,255,.54),rgba(255,255,255,0));pointer-events:none}
+.wc > *,.vhc > *,.shc > *,.stce > *,.ti2 > *,.frc > *,.hire .hb > *,.fhero > *{position:relative;z-index:1}
+.wc .wh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.wc .wh h3{font-family:'Crimson Pro',serif;font-size:15px;font-weight:700}.wc .wh .wb{font-size:9.5px;color:var(--au);font-weight:700;background:rgba(255,255,255,.62);padding:4px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.55)}
+.dsw{margin:0 16px 12px;background:var(--glass2);border:1.5px solid rgba(49,111,255,.35);border-radius:18px;box-shadow:var(--sh);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden;position:relative}
+.dsw:before{content:'';position:absolute;inset:0 0 auto 0;height:56%;background:linear-gradient(180deg,rgba(255,255,255,.58),rgba(255,255,255,0));pointer-events:none}
+.dsw.min .dsb{display:none}
+.dsh{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:14px 14px 10px;position:relative;z-index:1}
+.dsh h3{font-size:15px;font-weight:800;line-height:1.2}
+.dsh p{font-size:10px;color:var(--k3);line-height:1.55;margin-top:5px}
+.dsm{width:32px;height:32px;border:none;border-radius:12px;background:rgba(255,255,255,.62);box-shadow:var(--sh);font-size:16px;color:var(--k3);cursor:pointer;flex-shrink:0}
+.dsb{padding:0 10px 12px;position:relative;z-index:1}
+.dsa{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.62);border-radius:16px;padding:10px 12px;margin-top:8px;cursor:pointer}
+.dsi{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--bg2);font-size:18px;flex-shrink:0}
+.dst{flex:1;min-width:0}
+.dst .ttl{font-size:12px;font-weight:800;line-height:1.25}
+.dst .sub{font-size:9.5px;color:var(--k3);line-height:1.45;margin-top:3px}
+.dsp{padding:7px 10px;border-radius:12px;background:rgba(255,255,255,.7);font-size:9.5px;font-weight:700;color:var(--k2);flex-shrink:0}
+.dsg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.dsg .box{background:rgba(255,255,255,.62);border-radius:16px;padding:12px 12px 10px}
+.dsg .num{font-family:'Crimson Pro',serif;font-size:34px;font-weight:700;line-height:.9}
+.dsg .cap{font-size:9.5px;color:var(--k3);line-height:1.45;margin-top:8px}
+.gli{display:flex;align-items:center;gap:9px;padding:6px 0;border-bottom:1px solid var(--bd)}.gli:last-child{border:none}
+.gli .gi{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.gli .gn{font-size:12px;font-weight:700}.gli .gd{font-size:9.5px;color:var(--k4)}.gli .gv{font-size:11px;font-weight:800;flex-shrink:0;cursor:pointer}
+/* Hire banner */
+.hire{display:flex;gap:6px;padding:0 16px;margin-bottom:10px}
+.hire .hb{flex:1;padding:14px 12px;border-radius:var(--R);cursor:pointer;text-align:center;transition:.15s;position:relative;overflow:hidden;box-shadow:0 14px 30px rgba(20,25,42,.08)}
+.hire .hb:active{transform:scale(.96)}
+.hire .hb .hi{font-size:24px;margin-bottom:4px}.hire .hb .hn{font-size:12px;font-weight:800}.hire .hb .hd{font-size:9px;margin-top:2px}
+/* Vehicle */
+.vhc{background:var(--glass2);border:1.5px solid rgba(255,255,255,.62);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;box-shadow:var(--sh);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);position:relative;overflow:hidden}
+.vhc .vi{font-size:22px}.vhc .vn{font-size:13px;font-weight:700}.vhc .vs{font-size:9.5px;color:var(--k4)}
+/* Service category 2-row grid */
+.scg{padding:0 16px;margin-bottom:6px;overflow-x:auto;-webkit-overflow-scrolling:touch}.scg::-webkit-scrollbar{display:none}
+.scg .scrow{display:flex;gap:6px;margin-bottom:6px}
+.scg .sci{display:flex;align-items:center;gap:8px;min-width:130px;max-width:148px;cursor:pointer;padding:10px 12px;border-radius:16px;border:1.5px solid rgba(255,255,255,.58);background:var(--glass2);transition:.2s;box-shadow:var(--sh);overflow:hidden;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.scg .sci:active{transform:scale(.95)}
+.scg .sci.on{border-color:var(--au);background:linear-gradient(135deg,var(--au3),rgba(160,117,32,.03));box-shadow:0 2px 8px rgba(160,117,32,.1)}
+.scg .sci .sii{width:44px;height:44px;border-radius:12px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.scg .sci.on .sii{background:var(--au4)}
+.scg .sci .sitxt{display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.scg .sci .sil{font-size:11.5px;color:var(--k);font-weight:800;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scg .sci .sid{font-size:8.5px;color:var(--k4);font-weight:500;margin-top:1px}
+.scg .sci.on .sil{color:var(--au)}
+/* Doctor sub-tabs bar */
+.docbar{background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.55);border-radius:var(--R);margin:0 16px 8px;padding:6px;display:flex;gap:4px;overflow-x:auto;-webkit-overflow-scrolling:touch;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:var(--sh);position:relative}
+.docbar::-webkit-scrollbar{display:none}
+.docbar .dtb{padding:7px 14px;border-radius:10px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap;border:none;background:transparent;color:var(--k3);font-family:'Manrope';transition:.2s}
+.docbar .dtb.on{background:var(--w);color:var(--k);box-shadow:var(--sh)}
+/* Service tile */
+.stl{display:flex;align-items:center;gap:12px;padding:12px 18px;cursor:pointer;border-bottom:1px solid var(--bd);transition:.08s}
+.stl:active{background:var(--bg2)}
+.stl .si{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;background:var(--bg2)}
+.stl .sn{font-size:14px;font-weight:700}.stl .sd{font-size:11px;color:var(--k4);margin-top:2px}
+.stl .sr{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex-shrink:0}
+.stl .sr .sl{font-size:9.5px;color:var(--t);font-weight:700}.stl .sr .cb{width:34px;height:34px;border-radius:10px;background:var(--g2);border:1px solid rgba(23,122,76,.08);display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer}
+/* Doctor card */
+.dce{background:var(--glass2);border:1.5px solid rgba(255,255,255,.62);border-radius:16px;margin:0 16px 6px;padding:14px;box-shadow:var(--sh);cursor:pointer;transition:.12s;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.dce:active{transform:scale(.985)}
+.dce .dtop{display:flex;align-items:center;gap:12px}
+.dce .da{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.dce .dinfo{flex:1;min-width:0}
+.dce .dn{font-size:15px;font-weight:800;color:var(--k)}
+.dce .ds{font-size:11.5px;color:var(--k3);margin-top:1px}
+.dce .dbot{display:flex;align-items:center;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)}
+.dce .dbot .dtags{display:flex;gap:5px;flex-wrap:wrap}
+.dce .dbot .dtag{font-size:9.5px;font-weight:700;padding:3px 9px;border-radius:8px;display:flex;align-items:center;gap:3px}
+.dce .dbot .dtag.km{background:var(--t2);color:var(--t)}
+.dce .dbot .dtag.fee{background:var(--au3);color:var(--au)}
+.dce .dbot .dtag.loc{background:var(--bg2);color:var(--k3)}
+.dce .dbot .dacts{display:flex;gap:5px;flex-shrink:0}
+.dce .dbot .dacts .cbtn{width:34px;height:34px;border-radius:10px;border:none;display:flex;align-items:center;justify-content:center;font-size:15px;cursor:pointer}
+.dce .dbot .dacts .cbtn.call{background:var(--g2);color:var(--g)}
+.dce .dbot .dacts .cbtn.wa{background:var(--t2);color:var(--t)}
+/* Shop card */
+.shc{background:var(--glass2);border:1.5px solid rgba(255,255,255,.62);border-radius:16px;margin:0 16px 8px;overflow:hidden;box-shadow:var(--sh);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);position:relative}
+.shc .sht{padding:12px 14px;display:flex;align-items:center;gap:10px}
+.shc .shi{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.shc .shn{font-size:13px;font-weight:700}.shc .shd{font-size:10px;color:var(--k3);margin-top:1px}
+.shc .sha{display:flex;gap:4px;padding:0 14px 12px}
+.shc .shb{padding:6px 12px;border-radius:7px;font-size:10px;font-weight:700;cursor:pointer;border:none;font-family:'Manrope'}
+.aic{margin:0 16px 12px;padding:14px 14px 12px;background:linear-gradient(135deg,rgba(20,25,42,.96),rgba(55,66,95,.92));border:1px solid rgba(255,255,255,.16);border-radius:18px;box-shadow:0 18px 34px rgba(20,25,42,.18);color:#fff;position:relative;overflow:hidden;cursor:pointer}
+.aic:before{content:'';position:absolute;right:-24px;top:-32px;width:120px;height:120px;background:radial-gradient(circle,rgba(255,255,255,.2),transparent 65%)}
+.aic:after{content:'';position:absolute;left:-20px;bottom:-36px;width:132px;height:132px;background:radial-gradient(circle,rgba(196,149,48,.24),transparent 68%)}
+.aic > *{position:relative;z-index:1}
+.aih{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.aik{font-size:8.5px;letter-spacing:1.6px;text-transform:uppercase;color:rgba(255,255,255,.7);font-weight:800}
+.ait{font-family:'Crimson Pro',serif;font-size:22px;font-weight:700;line-height:1.02;margin-top:2px}
+.aid{font-size:10px;line-height:1.55;color:rgba(255,255,255,.82);margin-top:6px}
+.aib{width:38px;height:38px;border:none;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.18);cursor:pointer;flex-shrink:0}
+.aip{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.aip span{padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);font-size:9px;font-weight:700;color:#fff;cursor:pointer}
+.qord{background:var(--glass2);border:1.5px solid rgba(255,255,255,.62);border-radius:18px;margin:0 16px 10px;box-shadow:var(--sh);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow:hidden}
+.qord .qrow{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--bd)}
+.qord .qrow:last-child{border:none}
+.qord .qico{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.qord .qnm{font-size:12px;font-weight:800}
+.qord .qds{font-size:9.5px;color:var(--k3);margin-top:2px}
+.qord .qbad{padding:5px 8px;border-radius:999px;background:var(--bg2);font-size:8px;font-weight:800;color:var(--k3);white-space:nowrap}
+.qord .qcta{width:30px;height:30px;border:none;border-radius:10px;font-size:13px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.ordHero{margin:0 16px 10px;padding:16px 16px 14px;border-radius:22px;background:linear-gradient(140deg,rgba(238,246,240,.95),rgba(252,248,239,.86) 45%,rgba(235,242,252,.88));border:1px solid rgba(255,255,255,.66);box-shadow:0 16px 34px rgba(20,25,42,.09);position:relative;overflow:hidden}
+.ordHero:before{content:'';position:absolute;right:-28px;top:-36px;width:140px;height:140px;background:radial-gradient(circle,rgba(23,122,76,.16),transparent 68%)}
+.ordHero:after{content:'';position:absolute;left:-18px;bottom:-40px;width:120px;height:120px;background:radial-gradient(circle,rgba(30,95,190,.12),transparent 70%)}
+.ordHero > *{position:relative;z-index:1}
+.ordK{font-size:8.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--g);font-weight:800}
+.ordT{font-family:'Crimson Pro',serif;font-size:23px;font-weight:700;line-height:1.02;margin-top:5px;max-width:250px}
+.ordD{font-size:10px;color:var(--k3);line-height:1.6;margin-top:7px;max-width:290px}
+.ordM{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ordM span{padding:6px 9px;border-radius:999px;background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.7);font-size:8.5px;font-weight:800;color:var(--k2)}
+.ordA{display:flex;gap:6px;margin-top:12px}
+.ordA button{flex:1;border:none;border-radius:13px;padding:10px 12px;font-size:10px;font-weight:800;font-family:'Manrope';cursor:pointer}
+.ordA .pri{background:var(--g);color:#fff}
+.ordA .sec{background:rgba(255,255,255,.7);color:var(--k2);border:1px solid rgba(255,255,255,.66)}
+.ordNeeds{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:0 16px;margin:0 0 12px}
+.ordN{background:var(--glass2);border:1.5px solid rgba(255,255,255,.62);border-radius:16px;padding:12px 8px 10px;text-align:center;box-shadow:var(--sh);cursor:pointer;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.ordN .ni{font-size:21px}
+.ordN .nn{font-size:9.5px;font-weight:800;margin-top:5px}
+.ordN .nd{font-size:7.5px;color:var(--k4);margin-top:2px}
+.ordSec{display:flex;justify-content:space-between;align-items:center;padding:0 18px;margin:8px 0 6px}
+.ordSec h3{font-family:'Crimson Pro',serif;font-size:16px;font-weight:700}
+.ordSec button{border:none;background:none;color:var(--au);font-size:9.5px;font-weight:800;cursor:pointer;font-family:'Manrope'}
+.ordRail{display:flex;gap:8px;padding:0 16px 10px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ordRail::-webkit-scrollbar{display:none}
+.ordMini{min-width:210px;background:var(--glass2);border:1.5px solid rgba(255,255,255,.62);border-radius:18px;padding:12px;box-shadow:var(--sh);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.ordMiniTop{display:flex;gap:10px;align-items:flex-start}
+.ordMiniIcon{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.ordMiniName{font-size:12.5px;font-weight:800}
+.ordMiniSub{font-size:9px;color:var(--k3);line-height:1.45;margin-top:2px}
+.ordTags{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.ordTags span{padding:4px 7px;border-radius:999px;font-size:8px;font-weight:800;background:var(--bg2);color:var(--k3)}
+.ordMiniActions{display:flex;gap:5px;margin-top:10px}
+.ordMiniActions button{flex:1;border:none;border-radius:10px;padding:8px 9px;font-size:9px;font-weight:800;font-family:'Manrope';cursor:pointer}
+.ordItems{display:flex;gap:8px;padding:0 16px 10px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ordItems::-webkit-scrollbar{display:none}
+.ordItem{min-width:144px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.72));border:1.5px solid rgba(255,255,255,.62);border-radius:18px;padding:12px;box-shadow:var(--sh)}
+.ordItemTop{display:flex;justify-content:space-between;align-items:center}
+.ordItemIco{width:34px;height:34px;border-radius:10px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:16px}
+.ordItemBadge{font-size:7px;font-weight:800;color:var(--g);background:var(--g2);padding:4px 6px;border-radius:999px}
+.ordItemName{font-size:12px;font-weight:800;margin-top:10px}
+.ordItemStore{font-size:8.5px;color:var(--k4);margin-top:3px}
+.ordItemPrice{font-family:'Crimson Pro',serif;font-size:21px;font-weight:700;margin-top:8px}
+.ordItemMeta{font-size:8px;color:var(--k3);line-height:1.45}
+.ordList{padding-bottom:8px}
+.ordStrip{display:flex;gap:6px;padding:0 16px 10px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ordStrip::-webkit-scrollbar{display:none}
+.ordStrip .pill{padding:8px 11px;border-radius:999px;background:var(--glass2);border:1.5px solid rgba(255,255,255,.62);font-size:9px;font-weight:800;color:var(--k3);white-space:nowrap;box-shadow:var(--sh)}
+.shc .shmeta{display:flex;gap:5px;flex-wrap:wrap;padding:0 14px 10px}
+.shc .shmeta span{padding:4px 7px;border-radius:999px;background:var(--bg2);font-size:8px;font-weight:800;color:var(--k3)}
+.shc .shnote{padding:0 14px 10px;font-size:9.5px;color:var(--k3);line-height:1.55}
+.fab-ai{position:absolute;right:18px;bottom:94px;z-index:220;border:none;border-radius:999px;padding:12px 14px;background:linear-gradient(135deg,#161C2D,#354060);color:#fff;font-size:11px;font-weight:800;font-family:'Manrope';display:flex;align-items:center;gap:7px;box-shadow:0 18px 30px rgba(20,25,42,.22);cursor:pointer}
+.fab-ai span{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.12);font-size:14px}
+.chatWrap{display:flex;flex-direction:column;gap:10px}
+.chatMsgs{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow:auto;padding-right:2px}
+.chatMsgs::-webkit-scrollbar{display:none}
+.chatMsg{max-width:86%;padding:10px 12px;border-radius:16px;box-shadow:var(--sh);font-size:10px;line-height:1.55}
+.chatMsg.ai{align-self:flex-start;background:var(--glass2);border:1.5px solid rgba(255,255,255,.62);color:var(--k2)}
+.chatMsg.user{align-self:flex-end;background:linear-gradient(135deg,#1C2233,#39405A);color:#fff}
+.chatMsg .who{font-size:7.5px;letter-spacing:1.2px;text-transform:uppercase;font-weight:800;opacity:.72;margin-bottom:4px}
+.chatActs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chatActs button{border:none;border-radius:10px;padding:8px 10px;font-size:9px;font-weight:800;font-family:'Manrope';cursor:pointer}
+.chatSug{display:flex;gap:6px;flex-wrap:wrap}
+.chatSug button{border:none;border-radius:999px;background:var(--glass2);border:1.5px solid rgba(255,255,255,.62);padding:8px 10px;font-size:9px;font-weight:800;color:var(--k3);cursor:pointer;box-shadow:var(--sh)}
+.chatInput{display:flex;gap:6px;align-items:flex-end}
+.chatInput textarea{flex:1;margin:0;min-height:48px;max-height:110px}
+.storeTop{padding:0 16px 10px}
+.storeCard{background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(245,239,228,.84));border:1.5px solid rgba(255,255,255,.72);border-radius:22px;padding:16px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.storeCard:before{content:'';position:absolute;right:-18px;top:-28px;width:120px;height:120px;background:radial-gradient(circle,rgba(23,122,76,.12),transparent 68%)}
+.storeBack{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.storeBack button{width:34px;height:34px;border:none;border-radius:11px;background:var(--glass2);box-shadow:var(--sh);cursor:pointer;font-size:14px}
+.storeMeta{display:flex;gap:10px;align-items:flex-start}
+.storeIco{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.storeName{font-family:'Crimson Pro',serif;font-size:25px;font-weight:700;line-height:1}
+.storeDesc{font-size:10px;color:var(--k3);line-height:1.6;margin-top:6px}
+.storeTags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.storeTags span{padding:5px 8px;border-radius:999px;background:var(--glass2);font-size:8px;font-weight:800;color:var(--k3)}
+.storeGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 96px}
+.prod{background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(255,255,255,.74));border:1.5px solid rgba(255,255,255,.68);border-radius:18px;padding:12px;box-shadow:var(--sh)}
+.prodTop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.prodIco{width:38px;height:38px;border-radius:12px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:18px}
+.prodUnit{font-size:7.5px;font-weight:800;color:var(--g);background:var(--g2);padding:4px 6px;border-radius:999px}
+.prodName{font-size:12px;font-weight:800;margin-top:10px}
+.prodMeta{font-size:8px;color:var(--k4);line-height:1.45;margin-top:4px;min-height:22px}
+.prodPrice{font-family:'Crimson Pro',serif;font-size:22px;font-weight:700;margin-top:8px}
+.prodAction{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.prodAction button{border:none;border-radius:10px;padding:8px 10px;font-size:9px;font-weight:800;font-family:'Manrope';cursor:pointer;background:var(--g);color:#fff}
+.cartBar{position:absolute;left:16px;right:16px;bottom:88px;background:linear-gradient(135deg,#161C2D,#354060);border-radius:18px;padding:12px 14px;display:none;align-items:center;justify-content:space-between;color:#fff;box-shadow:0 20px 34px rgba(20,25,42,.22);z-index:210}
+.cartBar.on{display:flex}
+.cartBar .cap{font-size:8px;letter-spacing:1.3px;text-transform:uppercase;color:rgba(255,255,255,.66);font-weight:800}
+.cartBar .amt{font-size:12px;font-weight:800;margin-top:3px}
+.cartBar button{border:none;border-radius:11px;background:rgba(255,255,255,.14);color:#fff;padding:10px 12px;font-size:10px;font-weight:800;font-family:'Manrope';cursor:pointer}
+/* Staff card */
+.stce{background:var(--glass2);border:1.5px solid rgba(255,255,255,.62);border-radius:18px;padding:12px 14px;margin:0 16px 8px;box-shadow:var(--sh);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);position:relative;overflow:hidden}
+.stce .stt{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.stce .sav{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.stce .snm{font-size:13px;font-weight:800}.stce .srl{font-size:10px;color:var(--k3)}.stce .stm{font-size:9px;color:var(--k4);margin-top:1px}
+.stce .stags{display:flex;gap:3px;flex-wrap:wrap;margin-bottom:6px}
+.stce .stag{padding:3px 8px;border-radius:8px;font-size:9px;font-weight:700}
+.stce .att{display:flex;gap:2px;margin-bottom:8px;flex-wrap:wrap}
+.stce .att .d{width:12px;height:12px;border-radius:3px;font-size:6px;display:flex;align-items:center;justify-content:center;font-weight:800}
+.stce .att .d.p{background:var(--g2);color:var(--g)}.stce .att .d.a{background:var(--r2);color:var(--r)}.stce .att .d.l{background:var(--a2);color:var(--a)}
+.stce .sacts{display:flex;gap:4px;flex-wrap:wrap}
+.stce .sb{padding:6px 8px;border-radius:6px;font-size:10px;font-weight:700;cursor:pointer;border:none;font-family:'Manrope';display:flex;align-items:center;gap:2px;flex:1;justify-content:center;min-width:0}
+/* Task item */
+.ti2{background:var(--glass2);border:1.5px solid rgba(255,255,255,.62);border-radius:14px;padding:10px 12px;margin:0 16px 6px;box-shadow:var(--sh);display:flex;align-items:flex-start;gap:8px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);position:relative;overflow:hidden}
+.ti2 .tc{width:22px;height:22px;border-radius:6px;border:2px solid var(--bd2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:10px;flex-shrink:0;margin-top:1px}
+.ti2 .tc.done{background:var(--g3);border-color:var(--g);color:var(--g)}.ti2 .tc.dropped{background:var(--r3);border-color:var(--r);color:var(--r)}
+.ti2 .tt{font-size:12.5px;font-weight:600}.ti2 .tt.x{text-decoration:line-through;color:var(--k4)}.ti2 .tm{font-size:9px;color:var(--k4);margin-top:2px}
+.ti2 .tp{font-size:7.5px;padding:2px 6px;border-radius:5px;font-weight:700;flex-shrink:0}
+.ti2 .tp.urg{background:var(--r2);color:var(--r)}.ti2 .tp.imp{background:var(--a2);color:var(--a)}.ti2 .tp.nor{background:var(--g2);color:var(--g)}
+.ti2 .tacts{display:flex;gap:3px;margin-top:4px}.ti2 .tacts button{padding:4px 8px;border-radius:5px;font-size:9px;font-weight:700;cursor:pointer;border:none;font-family:'Manrope'}
+/* Fuel */
+.fhero{background:linear-gradient(135deg,rgba(238,246,240,.95),rgba(226,240,229,.82));border:1.5px solid rgba(23,122,76,.1);border-radius:var(--R2);padding:16px;margin:0 16px 10px;box-shadow:0 16px 30px rgba(23,122,76,.09);position:relative;overflow:hidden}
+.fhero .ft{font-size:9px;color:var(--g);text-transform:uppercase;letter-spacing:1.8px;font-weight:700}
+.fhero .fa{font-family:'Crimson Pro',serif;font-size:28px;font-weight:700;margin-top:2px}.fhero .fa small{font-size:13px;color:var(--k3)}
+.frc{background:var(--glass2);border:1.5px solid rgba(255,255,255,.62);border-radius:12px;padding:10px 12px;margin:0 16px 6px;box-shadow:var(--sh);display:flex;align-items:center;gap:10px;position:relative;overflow:hidden;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.frc .fri{width:44px;height:44px;border-radius:10px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:18px;border:1.5px dashed var(--bd2);flex-shrink:0}
+.frc .frn{font-size:12px;font-weight:700}.frc .frd{font-size:9.5px;color:var(--k3);margin-top:1px}
+.frc .frs{font-size:8px;padding:2px 6px;border-radius:5px;font-weight:700;margin-top:3px;display:inline-block}
+.frc .fra{font-size:14px;font-weight:800;color:var(--g);flex-shrink:0}
+.frc .fsel{width:20px;height:20px;border-radius:5px;border:2px solid var(--bd2);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px}
+.frc .fsel.on{background:var(--g3);border-color:var(--g);color:var(--g)}
+/* MIS bar */
+.mis-bar{display:flex;gap:6px;padding:0 16px;margin-bottom:10px;overflow-x:auto}.mis-bar::-webkit-scrollbar{display:none}
+.mis-b{background:var(--glass2);border:1.5px solid rgba(255,255,255,.62);border-radius:10px;padding:10px 14px;min-width:90px;text-align:center;box-shadow:var(--sh);flex-shrink:0;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.mis-b .mv{font-family:'Crimson Pro',serif;font-size:20px;font-weight:700}.mis-b .ml{font-size:8px;color:var(--k3);text-transform:uppercase;letter-spacing:.5px;font-weight:600;margin-top:1px}
+/* Modals */
+.MOD{display:none;position:absolute;inset:0;background:rgba(20,25,42,.22);z-index:300;align-items:flex-end;backdrop-filter:blur(8px)}.MOD.on{display:flex}
+.MSH{width:100%;max-height:85%;background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(243,238,227,.9));border:1px solid rgba(255,255,255,.55);border-bottom:none;border-radius:24px 24px 0 0;overflow-y:auto;animation:su .2s ease;padding-bottom:28px;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+@keyframes su{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.MHD{width:36px;height:4px;border-radius:2px;background:var(--bd2);margin:10px auto 0}
+.MHR{padding:10px 18px 4px;display:flex;justify-content:space-between;align-items:center}.MHR h3{font-family:'Crimson Pro',serif;font-size:17px;font-weight:700}
+.MHR .mx{width:26px;height:26px;border-radius:50%;background:var(--bg2);border:none;color:var(--k3);font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.MB{padding:0 18px}
+.inp{width:100%;padding:10px 12px;background:var(--w);border:1.5px solid var(--bd);border-radius:9px;font-size:12.5px;font-family:'Manrope';color:var(--k);outline:none;margin-bottom:7px}.inp:focus{border-color:var(--au)}.inp::placeholder{color:var(--k4)}
+textarea.inp{min-height:55px;resize:vertical}select.inp{-webkit-appearance:none;appearance:none}
+.lb{font-size:8.5px;color:var(--k4);text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:3px}
+.btn{width:100%;padding:12px;border-radius:11px;font-size:12.5px;font-weight:800;border:none;cursor:pointer;font-family:'Manrope';margin-top:3px;box-shadow:var(--sh)}
+.btn.pri{background:var(--au);color:#fff}.btn.sec{background:var(--bg2);color:var(--k3);margin-top:5px}.btn.grn{background:var(--g);color:#fff}
+.qo{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.qo span{padding:5px 10px;background:var(--w);border:1.5px solid var(--bd);border-radius:12px;font-size:10.5px;font-weight:600;color:var(--k3);cursor:pointer;transition:.12s}
+.qo span.sel{background:var(--au3);border-color:var(--au);color:var(--au)}
+.REC{background:var(--w);border:1.5px solid rgba(91,50,176,.1);border-radius:10px;padding:12px;margin-bottom:8px;text-align:center}
+.REC .rb{width:46px;height:46px;border-radius:50%;border:none;font-size:18px;cursor:pointer;margin:0 auto 4px;display:flex;align-items:center;justify-content:center}
+.REC .rb.idle{background:var(--v2);color:var(--v)}.REC .rb.rec{background:var(--r);color:#fff;animation:pu 1s infinite}
+@keyframes pu{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.REC .rl{font-size:10px;color:var(--k3);font-weight:600}
+.toast{position:absolute;bottom:90px;left:50%;transform:translateX(-50%) translateY(10px);background:var(--k);color:#fff;border-radius:10px;padding:9px 16px;font-size:11.5px;font-weight:600;z-index:400;opacity:0;pointer-events:none;transition:.3s;white-space:nowrap;box-shadow:var(--sh2)}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:420px){.P{width:100vw;height:100vh;height:100dvh;border-radius:0;border:none;box-shadow:none}.DI{display:none}.SB{height:44px}.BN{padding:6px 0 max(20px,env(safe-area-inset-bottom,20px))}.MN{height:calc(100% - 44px - 82px)}}
+</style>
+</head>
+<body>
+<div class="P"><div class="DI"></div>
+<div class="SB"><span id="clk">9:41</span><div style="display:flex;gap:5px;align-items:center"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3a4.24 4.24 0 00-6 0zm-4-4l2 2a7.07 7.07 0 0110 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg><button style="width:26px;height:26px;border-radius:7px;background:linear-gradient(135deg,#C49530,#A07520);border:none;color:#fff;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(160,117,32,.25);margin-left:4px" onclick="T('Settings coming soon')">⚙</button></div></div>
+<div class="MN" id="scr">
+
+<!-- ══ HOME ══ -->
+<div class="SC on" id="s-home">
+<div class="H"><h1>Household <em>OS</em></h1><p style="font-size:10px;margin-top:0">Staff, services, money, records, and everyday household actions</p></div>
+
+<!-- My Circle -->
+<div style="display:flex;justify-content:space-between;align-items:center;padding:0 18px 2px"><div style="font-size:9px;color:var(--k4);text-transform:uppercase;letter-spacing:1.5px;font-weight:700">My Circle</div><button style="font-size:9.5px;color:var(--au);font-weight:700;border:none;background:none;cursor:pointer;font-family:'Manrope'" onclick="openM('conn-m')">Manage ›</button></div>
+<div style="display:flex;gap:6px;padding:0 16px;margin-bottom:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none" id="circleBar"></div>
+
+<div class="sumr">
+<div class="sumc" onclick="go('s-tasks')"><div class="sv" style="color:var(--a)" id="cD">3</div><div class="sl">Due</div></div>
+<div class="sumc" onclick="go('s-tasks')"><div class="sv" style="color:var(--g)" id="cDn">2</div><div class="sl">Done</div></div>
+<div class="sumc" onclick="go('s-staff')"><div class="sv" style="color:var(--b)">4</div><div class="sl">Staff</div></div>
+<div class="sumc" onclick="go('s-fuel')"><div class="sv" style="color:var(--g)">₹4.2K</div><div class="sl">Fuel</div></div>
+</div>
+
+<div class="dsw" id="dailyCard">
+<div class="dsh">
+<div>
+<h3>Daily summary</h3>
+<p>Ramu is missing, salary cycle closes in 2 days, and two records need action this week.</p>
+</div>
+<button class="dsm" onclick="toggleDaily()">−</button>
+</div>
+<div class="dsb">
+<div class="dsa" onclick="go('s-staff')">
+<div class="dsi">🚗</div>
+<div class="dst"><div class="ttl">Ramu Singh has not checked in</div><div class="sub">Expected by 9:00 AM. Driver schedule says school pickup at 2:30 PM.</div></div>
+<div class="dsp">Staff</div>
+</div>
+<div class="dsa" onclick="go('s-fuel')">
+<div class="dsi">₹</div>
+<div class="dst"><div class="ttl">₹32,000 payroll due on 30 Mar</div><div class="sub">Driver, cook, maid, and cleaner cycle closes in 2 days.</div></div>
+<div class="dsp">Money</div>
+</div>
+<div class="dsa" onclick="go('s-svc');sSv('vehicle')">
+<div class="dsi">📄</div>
+<div class="dst"><div class="ttl">Licence and PUC expiry coming up</div><div class="sub">Ramu licence and Honda City PUC both need renewal this week.</div></div>
+<div class="dsp">Records</div>
+</div>
+<div class="dsg">
+<div class="box" onclick="go('s-tasks')"><div class="num">3</div><div class="cap">Staff tasks still open today</div></div>
+<div class="box" onclick="go('s-svc');sSv('home')"><div class="num">2</div><div class="cap">Suggested service actions</div></div>
+</div>
+</div>
+</div>
+
+<!-- Quick Services 2-row grid -->
+<div class="sec"><h2>Quick Services</h2></div>
+<div class="qg">
+<button onclick="go('s-order');sOrd('grocery')"><div class="qi">🛒</div><span class="ql">Groceries</span></button>
+<button onclick="go('s-order');sOrd('dairy')"><div class="qi">🥛</div><span class="ql">Dairy</span></button>
+<button onclick="go('s-order');sOrd('food')"><div class="qi">🍕</div><span class="ql">Food</span></button>
+<button onclick="T('🚨 Calling SOS...')"><div class="qi" style="border-color:rgba(196,43,51,.1)">🆘</div><span class="ql">SOS</span></button>
+<button onclick="go('s-svc');sSv('docs')"><div class="qi">🩺</div><span class="ql">Doctors</span></button>
+<button onclick="go('s-svc');sSv('pest')"><div class="qi">🐦</div><span class="ql">Pigeon Net</span></button>
+<button onclick="go('s-svc');sSv('home')"><div class="qi">❄️</div><span class="ql">AC Repair</span></button>
+<button onclick="go('s-order');sOrd('pharma')"><div class="qi">💊</div><span class="ql">Pharmacy</span></button>
+</div>
+
+<!-- Fuel widget compact -->
+<div class="wc" onclick="go('s-fuel')">
+<div class="wh"><h3>⛽ Fuel This Month</h3><div class="wb">Details ›</div></div>
+<div style="display:flex;gap:8px"><div style="flex:1;text-align:center;padding:6px;border-radius:8px;background:var(--bg2)"><div style="font-size:16px;font-weight:800;color:var(--g)">₹4,200</div><div style="font-size:7.5px;color:var(--k4);text-transform:uppercase;font-weight:600">Total</div></div><div style="flex:1;text-align:center;padding:6px;border-radius:8px;background:var(--bg2)"><div style="font-size:16px;font-weight:800">14</div><div style="font-size:7.5px;color:var(--k4);text-transform:uppercase;font-weight:600">Fills</div></div><div style="flex:1;text-align:center;padding:6px;border-radius:8px;background:var(--bg2)"><div style="font-size:16px;font-weight:800">₹300</div><div style="font-size:7.5px;color:var(--k4);text-transform:uppercase;font-weight:600">Avg</div></div></div>
+</div>
+
+<!-- Hire Maids / Drivers -->
+<div class="hire">
+<div class="hb" style="background:linear-gradient(135deg,#F0E8F8,#E6DAF2);border:1.5px solid rgba(91,50,176,.1)" onclick="openM('maids-m')">
+<div class="hi">👩‍🍳</div><div class="hn" style="color:var(--v)">Hire Maids</div><div class="hd" style="color:var(--k3)">Free maids looking for work</div>
+</div>
+<div class="hb" style="background:linear-gradient(135deg,#E8F6F0,#DAF0E2);border:1.5px solid rgba(23,122,76,.1)" onclick="openM('drivers-m')">
+<div class="hi">🚗</div><div class="hn" style="color:var(--g)">Hire Drivers</div><div class="hd" style="color:var(--k3)">Drivers available for home roles</div>
+</div>
+</div>
+
+<!-- Quick Dial -->
+<div class="sec"><h2>Quick Order</h2><button onclick="openAi('Find the best local grocery and mandi options for today')">Ask AI ›</button></div>
+<div class="qord">
+<div class="qrow" onclick="openStore('Sharma Store')">
+<div class="qico" style="background:var(--g2)">🏪</div>
+<div style="flex:1">
+<div class="qnm">Sharma Store</div>
+<div class="qds">Kirana staples, snacks, eggs, and home supplies you already reorder</div>
+</div>
+<div class="qbad">18 min</div>
+<button class="qcta" style="background:var(--g2);color:var(--g)" onclick="event.stopPropagation();quickOrder('Sharma Store','Atta, dal, eggs, kitchen towels')">💬</button>
+</div>
+<div class="qrow" onclick="openStore('Rafiq Fresh Mandi')">
+<div class="qico" style="background:var(--a2)">🥬</div>
+<div style="flex:1">
+<div class="qnm">Rafiq Fresh Mandi</div>
+<div class="qds">Morning mandi lot for fruits and sabzi with better quality and more flexible substitutions</div>
+</div>
+<div class="qbad">Fresh today</div>
+<button class="qcta" style="background:var(--a2);color:var(--a)" onclick="event.stopPropagation();quickOrder('Rafiq Fresh Mandi','Tomatoes, dhania, bhindi, bananas')">💬</button>
+</div>
+<div class="qrow" onclick="openStore('Fresh Dairy')">
+<div class="qico" style="background:var(--b2)">🥛</div>
+<div style="flex:1">
+<div class="qnm">Fresh Dairy</div>
+<div class="qds">Milk, paneer, dahi, and bread with early morning home drops</div>
+</div>
+<div class="qbad">6 AM route</div>
+<button class="qcta" style="background:var(--b2);color:var(--b)" onclick="event.stopPropagation();quickOrder('Fresh Dairy','2 milk, paneer 500g, curd 1kg')">💬</button>
+</div>
+<div class="qrow" onclick="openStore('Seema Flower Corner')">
+<div class="qico" style="background:var(--r2)">💐</div>
+<div style="flex:1">
+<div class="qnm">Seema Flower Corner</div>
+<div class="qds">Temple flowers, bouquets, and last-minute decor from a known local vendor</div>
+</div>
+<div class="qbad">Morning only</div>
+<button class="qcta" style="background:var(--r2);color:var(--r)" onclick="event.stopPropagation();quickOrder('Seema Flower Corner','Temple flowers for tomorrow morning')">💬</button>
+</div>
+</div>
+
+<!-- My Staff (at bottom) -->
+<div class="sec"><h2>👤 My Staff</h2><button onclick="go('s-staff')">All 4 ›</button></div>
+<div style="display:flex;gap:6px;padding:0 16px;margin-bottom:10px">
+<div class="vhc" style="flex:1;cursor:pointer" onclick="go('s-staff')"><div class="vi">🚗</div><div><div class="vn">Ramu</div><div class="vs">Driver · <span style="color:var(--a);font-weight:700">2 due</span></div></div></div>
+<div class="vhc" style="flex:1;cursor:pointer" onclick="go('s-staff')"><div class="vi" style="font-size:18px">👩</div><div><div class="vn">Sunita</div><div class="vs">Maid</div></div></div>
+</div>
+
+<!-- My Vehicles (at bottom) -->
+<div class="sec"><h2>My Vehicles</h2></div>
+<div style="display:flex;gap:6px;padding:0 16px;margin-bottom:10px">
+<div class="vhc" style="flex:1"><div class="vi">🚗</div><div><div class="vn">Honda City</div><div class="vs">DL 4C AB 1234 · PUC: <span style="color:var(--r);font-weight:700">Expired!</span></div></div></div>
+<div class="vhc" style="flex:1"><div class="vi">🛵</div><div><div class="vn">Activa 6G</div><div class="vs">DL 4C CD 5678 · All OK</div></div></div>
+</div>
+
+</div>
+
+<!-- ══ SERVICES ══ -->
+<div class="SC" id="s-svc">
+<div class="H"><h1>All <em>Services</em></h1></div>
+<div class="SR" style="display:flex;gap:6px;align-items:center;margin-right:16px"><div style="flex:1;position:relative"><span class="ic">🔍</span><input placeholder="Search any service, doctor, shop..." oninput="fSv(this.value)" id="svcSearch" style="width:100%"></div><button style="width:40px;height:40px;border-radius:10px;background:var(--v2);border:1.5px solid rgba(91,50,176,.1);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;flex-shrink:0" onclick="T('🎙️ Listening... say a service name')">🎙️</button></div>
+<!-- 2-row scrollable category grid -->
+<div class="scg" id="scgEl"></div>
+<!-- Sub-menu bar (shows for docs, prof, home, kids, shops) -->
+<div class="docbar" id="docP" style="display:none"></div>
+<div id="svL"></div>
+</div>
+
+<!-- ══ STAFF ══ -->
+<div class="SC" id="s-staff">
+<div class="H" style="display:flex;justify-content:space-between;align-items:center;padding-right:18px"><div><h1>My <em>Staff</em></h1></div><button class="btn pri" style="width:auto;margin:0;padding:8px 14px;font-size:11px" onclick="openM('addst-m')">➕ Add Staff</button></div>
+<div style="padding:4px 16px 0;margin-bottom:6px;display:flex;gap:6px;align-items:center"><button class="btn sec" style="width:auto;margin:0;padding:6px 12px;font-size:10px" onclick="openM('bcast-m')">📢 Broadcast</button></div>
+<div class="PT" id="stP"><button class="ptb on" data-st="people" onclick="sSt('people')">👤 People</button><button class="ptb" data-st="tasks" onclick="sSt('tasks')">📋 Tasks</button><button class="ptb" data-st="report" onclick="sSt('report')">📊 Report</button></div>
+<div id="stL"></div>
+</div>
+
+<!-- ══ EXPENSE & FUEL ══ -->
+<div class="SC" id="s-fuel">
+<div class="H"><h1>Expense <em>Manager</em></h1><p>Fuel, groceries, household & all spending</p></div>
+<!-- Category filter -->
+<div class="PT" id="expCat"></div>
+<!-- Who filter -->
+<div class="PT" id="expWho" style="margin-top:-4px"></div>
+<!-- Stats -->
+<div id="fHero"></div>
+<div style="display:flex;gap:4px;padding:0 16px;margin-bottom:8px">
+<button class="btn pri" style="margin:0;flex:1;font-size:11px" onclick="openM('fuel-m')">+ Add Expense</button>
+<button class="btn grn" style="margin:0;flex:1;font-size:11px" onclick="openM('claim-m')">📧 Claim</button>
+<button class="btn sec" style="margin:0;flex:none;width:42px;font-size:16px;padding:0;display:flex;align-items:center;justify-content:center" onclick="openM('exprpt-m')">📊</button>
+</div>
+<div class="sec"><h2>Expense Log</h2><button onclick="T('📥 Exporting...')">Export</button></div>
+<div id="fuelL"></div>
+</div>
+
+<!-- ══ TASKS ══ -->
+<div class="SC" id="s-tasks">
+<div class="H"><h1>Task <em>Manager</em></h1></div>
+<!-- My Tasks vs Staff Tasks vs Family toggle -->
+<div style="display:flex;gap:0;padding:0 16px;margin-bottom:8px">
+<button id="tgMe" style="flex:1;padding:8px 4px;border:1.5px solid var(--bd2);border-radius:10px 0 0 10px;font-size:10px;font-weight:800;cursor:pointer;font-family:'Manrope';background:var(--k);color:#fff;border-right:none;position:relative" onclick="tType='me';rTasks()">📋 My Tasks <span id="tgMeB" style="background:var(--r);color:#fff;font-size:8px;padding:1px 5px;border-radius:8px;margin-left:2px">3</span></button>
+<button id="tgOth" style="flex:1;padding:8px 4px;border:1.5px solid var(--bd2);font-size:10px;font-weight:800;cursor:pointer;font-family:'Manrope';background:var(--w);color:var(--k3);border-right:none" onclick="tType='staff';rTasks()">👤 Staff <span id="tgOthB" style="background:var(--a);color:#fff;font-size:8px;padding:1px 5px;border-radius:8px;margin-left:2px">3</span></button>
+<button id="tgFam" style="flex:1;padding:8px 4px;border:1.5px solid var(--bd2);border-radius:0 10px 10px 0;font-size:10px;font-weight:800;cursor:pointer;font-family:'Manrope';background:var(--w);color:var(--k3)" onclick="tType='family';rTasks()">👨‍👩‍👧 Circle <span id="tgFamB" style="background:var(--b);color:#fff;font-size:8px;padding:1px 5px;border-radius:8px;margin-left:2px">2</span></button>
+</div>
+<!-- Status filters -->
+<div class="PT" id="tkF"></div>
+<!-- Time filters -->
+<div class="PT" id="tkT" style="margin-top:-4px"></div>
+<div style="padding:0 16px;margin-bottom:8px"><button class="btn pri" style="margin:0" onclick="openM(tType==='me'?'mytask-m':tType==='staff'?'task-m':'famtask-m')">+ New Task</button></div>
+<!-- Summary -->
+<div class="sumr" id="tkSum"></div>
+<div id="tkL"></div>
+</div>
+
+<!-- ══ ORDER ══ -->
+<div class="SC" id="s-order">
+<div class="H"><h1>Order <em>Local</em></h1><p>Trusted kiranas, mandi sellers, flowers, dairy, food, and neighborhood delivery</p></div>
+<div class="ordStrip"><div class="pill">6 trusted sellers near you</div><div class="pill">Morning mandi route live</div><div class="pill">Best value on repeat baskets</div><div class="pill">Tap any store to browse items</div></div>
+<div class="SR" style="display:flex;gap:6px;align-items:center;margin-right:16px"><div style="flex:1;position:relative"><span class="ic">🔍</span><input placeholder="Search kirana, mandi seller, florist, dairy, pharmacy..." oninput="rOrd(this.value)" id="ordSearch" style="width:100%"></div><button style="width:40px;height:40px;border-radius:10px;background:var(--v2);border:1.5px solid rgba(91,50,176,.14);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;flex-shrink:0" onclick="openAi('Help me find the best local order option')">✨</button></div>
+<div class="PT" id="ordP"></div>
+<div class="ordNeeds" id="ordNeed"></div>
+<div id="ordHi"></div>
+<div id="ordMandi"></div>
+<div class="ordList" id="ordL"></div>
+</div>
+
+<!-- ══ STORE DETAIL ══ -->
+<div class="SC" id="s-store">
+<div class="storeTop" id="storeTop"></div>
+<div class="SR" style="display:flex;gap:6px;align-items:center;margin-right:16px"><div style="flex:1;position:relative"><span class="ic">🔍</span><input placeholder="Search items in this store..." oninput="rStore(this.value)" id="storeSearch" style="width:100%"></div><button style="width:40px;height:40px;border-radius:10px;background:var(--au3);border:1.5px solid var(--au4);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;flex-shrink:0" onclick="quickOrder(currentStore,'Send your regular order')">💬</button></div>
+<div class="PT" id="storeCats"></div>
+<div class="storeGrid" id="storeGrid"></div>
+</div>
+
+</div>
+
+<!-- MODALS -->
+<div class="MOD" id="bcast-m" onclick="if(event.target===this)clD('bcast-m')"><div class="MSH" onclick="event.stopPropagation()"><div class="MHD"></div><div class="MHR"><h3>📢 Broadcast</h3><button class="mx" onclick="clD('bcast-m')">✕</button></div><div class="MB"><div class="qo" id="bR"></div><div class="REC"><button class="rb idle" onclick="tR(this)">🎙️</button><div class="rl">Record voice</div></div><textarea class="inp" placeholder="Type message..."></textarea><button class="btn pri" onclick="clD('bcast-m');T('📢 Sent!')">📢 Send</button></div></div></div>
+<div class="MOD" id="voice-m" onclick="if(event.target===this)clD('voice-m')"><div class="MSH" onclick="event.stopPropagation()"><div class="MHD"></div><div class="MHR"><h3 id="vTi">🎙️ Instruct</h3><button class="mx" onclick="clD('voice-m')">✕</button></div><div class="MB"><div class="REC"><button class="rb idle" onclick="tR(this)">🎙️</button><div class="rl">Record</div></div><textarea class="inp" placeholder="Type instruction..."></textarea><button class="btn pri" onclick="clD('voice-m');T('✅ Sent!')">Send</button></div></div></div>
+<div class="MOD" id="task-m" onclick="if(event.target===this)clD('task-m')"><div class="MSH" onclick="event.stopPropagation()"><div class="MHD"></div><div class="MHR"><h3>📋 New Task</h3><button class="mx" onclick="clD('task-m')">✕</button></div><div class="MB"><div class="lb">Assign to</div><select class="inp" id="tTo"></select><div class="lb">Task description</div><textarea class="inp" id="tDe" placeholder="What needs doing?"></textarea><div class="lb">Priority</div><div class="qo"><span class="sel" onclick="selO(this)">🟢 Normal</span><span onclick="selO(this)">🟡 Important</span><span onclick="selO(this)">🔴 Urgent</span></div><div class="lb">Date & Time</div><div style="display:flex;gap:4px;margin-bottom:8px"><input class="inp" type="date" id="tDt" style="flex:1;margin:0"><input class="inp" type="time" id="tTm" style="flex:1;margin:0"></div><button class="btn pri" onclick="addTk()">Create Task</button></div></div></div>
+<div class="MOD" id="addst-m" onclick="if(event.target===this)clD('addst-m')"><div class="MSH" onclick="event.stopPropagation()"><div class="MHD"></div><div class="MHR"><h3>➕ Add Staff</h3><button class="mx" onclick="clD('addst-m')">✕</button></div><div class="MB"><div class="lb">Name</div><input class="inp" id="an" placeholder="Ramesh Kumar"><div class="lb">Role</div><select class="inp" id="ar"><option value="">Select</option><option>Driver</option><option>Maid</option><option>Cook</option><option>Cleaner</option><option>Nanny</option><option>Tutor</option><option>Other</option></select><div class="lb">Phone</div><input class="inp" id="ap" type="tel" placeholder="+91"><div class="lb">Salary ₹/mo</div><input class="inp" id="asal" type="number" placeholder="15000"><button class="btn pri" onclick="addSf()">Add Staff</button></div></div></div>
+<div class="MOD" id="fuel-m" onclick="if(event.target===this)clD('fuel-m')"><div class="MSH" onclick="event.stopPropagation()"><div class="MHD"></div><div class="MHR"><h3>💰 Add Expense</h3><button class="mx" onclick="clD('fuel-m')">✕</button></div><div class="MB">
+<div class="lb">Category</div>
+<div class="qo" id="exCatSel"><span class="sel" onclick="selO(this);togFuelFields()">⛽ Fuel</span><span onclick="selO(this);togFuelFields()">🛒 Grocery</span><span onclick="selO(this);togFuelFields()">🏠 Household</span><span onclick="selO(this);togFuelFields()">🏥 Medical</span><span onclick="selO(this);togFuelFields()">📚 Education</span><span onclick="selO(this);togFuelFields()">🔧 Repair</span><span onclick="selO(this);togFuelFields()">🏢 Maintenance</span><span onclick="selO(this);togFuelFields()">⚡ Utility</span><span onclick="selO(this);togFuelFields()">📦 Other</span></div>
+<div class="lb">Spent By</div>
+<select class="inp" id="exBy"><option value="self">👤 Myself (Rahul)</option><option value="driver">🚗 Ramu (Driver)</option><option value="maid">👩 Sunita (Maid)</option><option value="cook">👨‍🍳 Brijesh (Cook)</option><option value="family">👨‍👩‍👧 Family Member</option></select>
+<div class="lb">Amount ₹</div><input class="inp" type="number" value="500" id="fA">
+<div class="qo"><span onclick="document.getElementById('fA').value='100'">₹100</span><span onclick="document.getElementById('fA').value='300'">₹300</span><span onclick="document.getElementById('fA').value='500'">₹500</span><span onclick="document.getElementById('fA').value='1000'">₹1K</span><span onclick="document.getElementById('fA').value='2000'">₹2K</span><span onclick="document.getElementById('fA').value='5000'">₹5K</span></div>
+<div class="lb">Description</div><input class="inp" id="exDesc" placeholder="e.g., Monthly vegetables from Sharma Store">
+<!-- Fuel-specific fields -->
+<div id="fuelFields">
+<div style="display:flex;gap:5px"><div style="flex:1"><div class="lb">Vehicle</div><select class="inp" id="fVe" style="margin:0"></select></div><div style="flex:1"><div class="lb">Odometer</div><input class="inp" type="number" placeholder="42890" id="fOdo" style="margin:0"></div></div>
+<div style="display:flex;gap:5px;margin-top:6px"><div style="flex:1"><div class="lb">Litres</div><input class="inp" type="number" placeholder="25" id="fLtr" style="margin:0"></div><div style="flex:1"><div class="lb">Pump Name</div><input class="inp" value="HP Petrol Pump" id="fPmp" style="margin:0"></div></div>
+</div>
+<div class="lb" style="margin-top:8px">📸 Attach Photos (tap each to capture)</div>
+<div style="display:flex;gap:5px;margin-bottom:8px">
+<div id="fPhoto1" style="flex:1;background:var(--bg2);border:2px dashed var(--bd2);border-radius:10px;padding:12px 4px;text-align:center;cursor:pointer" onclick="simPhoto('fPhoto1','📸','Receipt')"><div style="font-size:20px">📸</div><div style="font-size:8.5px;color:var(--k3);font-weight:700">Receipt/Bill</div></div>
+<div id="fPhoto2" style="flex:1;background:var(--bg2);border:2px dashed var(--bd2);border-radius:10px;padding:12px 4px;text-align:center;cursor:pointer" onclick="simPhoto('fPhoto2','📷','Photo')"><div style="font-size:20px">📷</div><div style="font-size:8.5px;color:var(--k3);font-weight:700">Item Photo</div></div>
+<div id="fPhoto3" style="flex:1;background:var(--bg2);border:2px dashed var(--bd2);border-radius:10px;padding:12px 4px;text-align:center;cursor:pointer" onclick="simPhoto('fPhoto3','🧾','Extra')"><div style="font-size:20px">🧾</div><div style="font-size:8.5px;color:var(--k3);font-weight:700">Extra</div></div>
+</div>
+<div id="fLoc" style="background:var(--w);border:1.5px solid var(--bd);border-radius:10px;padding:8px 12px;margin-bottom:8px;display:flex;align-items:center;gap:8px;cursor:pointer" onclick="captureLoc()">
+<div style="font-size:16px">📍</div>
+<div style="flex:1"><div id="fLocTxt" style="font-size:10px;font-weight:600;color:var(--k3)">Tap to capture location</div><div id="fLocCoord" style="font-size:8px;color:var(--k4)">GPS · timestamp</div></div>
+<div id="fLocStatus" style="font-size:14px">🔘</div>
+</div>
+<button class="btn pri" onclick="addFuelEntry()">💾 Save Expense</button>
+</div></div></div>
+<div class="MOD" id="addveh-m" onclick="if(event.target===this)clD('addveh-m')"><div class="MSH" onclick="event.stopPropagation()"><div class="MHD"></div><div class="MHR"><h3>🚗 Add Vehicle</h3><button class="mx" onclick="clD('addveh-m')">✕</button></div><div class="MB">
+<div class="lb">Vehicle Name</div><input class="inp" id="vhNm" placeholder="e.g., Hyundai Creta">
+<div class="lb">Registration No.</div><input class="inp" id="vhReg" placeholder="DL 4C XX 9999">
+<div class="lb">Type</div>
+<div class="qo"><span class="sel" onclick="selO(this)">🚗 Car</span><span onclick="selO(this)">🛵 Scooter</span><span onclick="selO(this)">🏍️ Bike</span><span onclick="selO(this)">🚐 SUV</span></div>
+<div class="lb">Fuel Type</div>
+<div class="qo"><span class="sel" onclick="selO(this)">⛽ Petrol</span><span onclick="selO(this)">🛢️ Diesel</span><span onclick="selO(this)">⚡ EV</span><span onclick="selO(this)">🔥 CNG</span></div>
+<button class="btn pri" onclick="addVehicle()">🚗 Add Vehicle</button>
+</div></div></div>
+<div class="MOD" id="exprpt-m" onclick="if(event.target===this)clD('exprpt-m')"><div class="MSH" onclick="event.stopPropagation()"><div class="MHD"></div><div class="MHR"><h3>📊 Expense Report</h3><button class="mx" onclick="clD('exprpt-m')">✕</button></div><div class="MB" id="expRptBody"></div></div></div>
+
+<div class="MOD" id="claim-m" onclick="if(event.target===this)clD('claim-m')"><div class="MSH" onclick="event.stopPropagation()"><div class="MHD"></div><div class="MHR"><h3>📧 Expense Report</h3><button class="mx" onclick="clD('claim-m')">✕</button></div><div class="MB">
+<!-- PDF-style report -->
+<div style="background:#fff;border:2px solid var(--k);border-radius:4px;padding:20px 16px;margin-bottom:10px;box-shadow:0 4px 20px rgba(0,0,0,.1)">
+<div style="border-bottom:2px solid var(--k);padding-bottom:10px;margin-bottom:12px">
+<div style="font-size:10px;color:var(--k3);text-transform:uppercase;letter-spacing:2px">Petrol Reimbursement Claim</div>
+<input style="font-family:'Crimson Pro',serif;font-size:20px;font-weight:700;border:none;outline:none;width:100%;color:var(--k);background:transparent;padding:0;margin-top:2px" id="clCo" value="Acme Corp Pvt. Ltd.">
+<div style="display:flex;align-items:center;gap:4px;margin-top:4px"><span style="font-size:9px;color:var(--k4)">Claim For:</span><input style="border:none;border-bottom:1px dashed var(--bd2);outline:none;font-size:10px;font-weight:600;font-family:Manrope;background:transparent;flex:1" value="Office Travel & School Commute"></div>
+<div style="font-size:9px;color:var(--k4);margin-top:2px">Ref: EXP/2026/MAR/001 · Date: 25-Mar-2026</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:10.5px;margin-bottom:12px">
+<div><span style="color:var(--k4)">Employee:</span> <input style="border:none;outline:none;font-weight:700;font-size:10.5px;font-family:Manrope;background:transparent;width:100px" value="Rahul Khanna"></div>
+<div><span style="color:var(--k4)">Emp ID:</span> <input style="border:none;outline:none;font-weight:700;font-size:10.5px;font-family:Manrope;background:transparent;width:70px" value="EMP-4521"></div>
+<div><span style="color:var(--k4)">Address:</span> <input style="border:none;outline:none;font-size:10.5px;font-family:Manrope;background:transparent;width:110px" value="B-402, Lotus Heights"></div>
+<div><span style="color:var(--k4)">Vehicle:</span> <input style="border:none;outline:none;font-size:10.5px;font-family:Manrope;background:transparent;width:80px" value="Honda City"></div>
+<div><span style="color:var(--k4)">Period:</span> <input style="border:none;outline:none;font-size:10.5px;font-family:Manrope;background:transparent;width:120px" value="01-Mar to 25-Mar 2026"></div>
+<div><span style="color:var(--k4)">Driver:</span> <input style="border:none;outline:none;font-size:10.5px;font-family:Manrope;background:transparent;width:80px" value="Ramu Singh"></div>
+</div>
+<div style="border:1px solid var(--bd2);border-radius:4px;overflow:hidden;margin-bottom:10px">
+<div style="display:flex;padding:6px 8px;background:var(--k);color:#fff;font-size:8.5px;font-weight:700;text-transform:uppercase;letter-spacing:.5px"><div style="width:36px">#</div><div style="width:42px">ID</div><div style="flex:1">Description</div><div style="width:70px">Date</div><div style="width:50px;text-align:right">₹ Amt</div><div style="width:24px;text-align:center">📸</div></div>
+<div id="claimRows"></div>
+<div style="display:flex;padding:8px;border-top:2px solid var(--k);background:var(--au3)"><div style="flex:1;font-size:11px;font-weight:800;text-transform:uppercase">Grand Total</div><div style="font-size:14px;font-weight:800;color:var(--au)">₹<span id="claimTotal">0</span></div></div>
+</div>
+<div style="display:flex;justify-content:space-between;margin-top:14px;padding-top:10px;border-top:1px dashed var(--bd2)">
+<div style="text-align:center"><div style="width:80px;border-top:1px solid var(--k);padding-top:4px;font-size:8px;color:var(--k4)">Employee Sign</div></div>
+<div style="text-align:center"><div style="width:80px;border-top:1px solid var(--k);padding-top:4px;font-size:8px;color:var(--k4)">Manager Sign</div></div>
+<div style="text-align:center"><div style="width:80px;border-top:1px solid var(--k);padding-top:4px;font-size:8px;color:var(--k4)">Finance Sign</div></div>
+</div>
+</div>
+<div style="display:flex;gap:5px"><button class="btn pri" style="margin:0;flex:1" onclick="clD('claim-m');T('📧 Report emailed!')">📧 Email Report</button><button class="btn sec" style="margin:0;flex:1" onclick="T('📥 PDF saved!')">📥 Save PDF</button></div>
+<div style="text-align:center;font-size:9px;color:var(--k4);margin-top:6px">Select receipts on Fuel page before generating</div>
+</div></div></div>
+<div class="MOD" id="ai-m" onclick="if(event.target===this)clD('ai-m')"><div class="MSH" onclick="event.stopPropagation()"><div class="MHD"></div><div class="MHR"><h3>✨ Household Assistant</h3><button class="mx" onclick="clD('ai-m')">✕</button></div><div class="MB"><div class="chatWrap"><div class="chatMsgs" id="aiMsgs"></div><div class="chatSug" id="aiSug"><button onclick="aiQuick('Best sabzi seller for today')">Best sabzi today</button><button onclick="aiQuick('Compare my dairy options')">Compare dairies</button><button onclick="aiQuick('Need flowers for tomorrow morning')">Need flowers</button><button onclick="aiQuick('Show grocery spending this month')">Show spending</button><button onclick="aiQuick('Create a task for Ramu')">Create task</button></div><div class="chatInput"><textarea class="inp" id="aiTx" placeholder="Ask for a vendor, price check, task, or household action..."></textarea><button class="btn pri" style="width:110px;margin:0" onclick="runAi()">Send</button></div></div></div></div></div>
+<div class="MOD" id="msg-m" onclick="if(event.target===this)clD('msg-m')"><div class="MSH" onclick="event.stopPropagation()"><div class="MHD"></div><div class="MHR"><h3 id="msgTi">💬 Order</h3><button class="mx" onclick="clD('msg-m')">✕</button></div><div class="MB"><div class="qo"><span onclick="aQ(this)">🥛 Milk</span><span onclick="aQ(this)">🍞 Bread</span><span onclick="aQ(this)">🥚 Eggs</span><span onclick="aQ(this)">🧅 Onion</span><span onclick="aQ(this)">🥬 Tomato</span><span onclick="aQ(this)">💐 Flowers</span></div><textarea class="inp" id="mTx" placeholder="Type order, delivery time, or special instructions..."></textarea><button class="btn pri" onclick="clD('msg-m');T('✅ Sent!')">📩 Send</button></div></div></div>
+<div class="MOD" id="maids-m" onclick="if(event.target===this)clD('maids-m')"><div class="MSH" onclick="event.stopPropagation()"><div class="MHD"></div><div class="MHR"><h3>👩‍🍳 Maids Looking for Work</h3><button class="mx" onclick="clD('maids-m')">✕</button></div><div class="MB">
+<div style="font-size:10px;color:var(--k4);margin-bottom:8px">These maids are available nearby and looking for household work</div>
+<div class="stl" style="border:1.5px solid var(--bd);border-radius:10px;margin-bottom:6px;padding:12px"><div class="si" style="background:var(--v2)">👩</div><div style="flex:1"><div class="sn">Kamla Devi</div><div class="sd">Cooking & Cleaning · 7AM–12PM</div><div style="display:flex;gap:4px;margin-top:4px"><span style="font-size:8px;padding:2px 6px;background:var(--g2);color:var(--g);border-radius:4px;font-weight:700">Available Now</span><span style="font-size:8px;padding:2px 6px;background:var(--bg2);color:var(--k3);border-radius:4px;font-weight:600">₹6K/mo</span></div></div><div class="sr"><div class="cb" onclick="T('📞 Calling Kamla...')">📞</div></div></div>
+<div class="stl" style="border:1.5px solid var(--bd);border-radius:10px;margin-bottom:6px;padding:12px"><div class="si" style="background:var(--a2)">👩</div><div style="flex:1"><div class="sn">Sunita Bai</div><div class="sd">Full-time Maid · Cooking + Jhaadu</div><div style="display:flex;gap:4px;margin-top:4px"><span style="font-size:8px;padding:2px 6px;background:var(--g2);color:var(--g);border-radius:4px;font-weight:700">Available Now</span><span style="font-size:8px;padding:2px 6px;background:var(--bg2);color:var(--k3);border-radius:4px;font-weight:600">₹8K/mo</span></div></div><div class="sr"><div class="cb" onclick="T('📞 Calling Sunita...')">📞</div></div></div>
+<div class="stl" style="border:1.5px solid var(--bd);border-radius:10px;margin-bottom:6px;padding:12px"><div class="si" style="background:var(--b2)">👩</div><div style="flex:1"><div class="sn">Rani</div><div class="sd">Part-time · Utensils & Mopping · 9–11AM</div><div style="display:flex;gap:4px;margin-top:4px"><span style="font-size:8px;padding:2px 6px;background:var(--a2);color:var(--a);border-radius:4px;font-weight:700">From April 1</span><span style="font-size:8px;padding:2px 6px;background:var(--bg2);color:var(--k3);border-radius:4px;font-weight:600">₹3K/mo</span></div></div><div class="sr"><div class="cb" onclick="T('📞 Calling Rani...')">📞</div></div></div>
+<div class="stl" style="border:1.5px solid var(--bd);border-radius:10px;margin-bottom:6px;padding:12px"><div class="si" style="background:var(--g2)">👩</div><div style="flex:1"><div class="sn">Meena Kumari</div><div class="sd">Cook only · North Indian · 6–9PM</div><div style="display:flex;gap:4px;margin-top:4px"><span style="font-size:8px;padding:2px 6px;background:var(--g2);color:var(--g);border-radius:4px;font-weight:700">Available Now</span><span style="font-size:8px;padding:2px 6px;background:var(--bg2);color:var(--k3);border-radius:4px;font-weight:600">₹5K/mo</span></div></div><div class="sr"><div class="cb" onclick="T('📞 Calling Meena...')">📞</div></div></div>
+<div class="stl" style="border:1.5px solid var(--bd);border-radius:10px;margin-bottom:6px;padding:12px"><div class="si" style="background:var(--r2)">👩</div><div style="flex:1"><div class="sn">Laxmi Bai</div><div class="sd">Baby care + Cooking · Full day</div><div style="display:flex;gap:4px;margin-top:4px"><span style="font-size:8px;padding:2px 6px;background:var(--g2);color:var(--g);border-radius:4px;font-weight:700">Available Now</span><span style="font-size:8px;padding:2px 6px;background:var(--bg2);color:var(--k3);border-radius:4px;font-weight:600">₹12K/mo</span></div></div><div class="sr"><div class="cb" onclick="T('📞 Calling Laxmi...')">📞</div></div></div>
+</div></div></div>
+
+<div class="MOD" id="drivers-m" onclick="if(event.target===this)clD('drivers-m')"><div class="MSH" onclick="event.stopPropagation()"><div class="MHD"></div><div class="MHR"><h3>🚗 Drivers Seeking Work</h3><button class="mx" onclick="clD('drivers-m')">✕</button></div><div class="MB">
+<div style="font-size:10px;color:var(--k4);margin-bottom:8px">Experienced drivers available nearby for full/part-time positions</div>
+<div class="stl" style="border:1.5px solid var(--bd);border-radius:10px;margin-bottom:6px;padding:12px"><div class="si" style="background:var(--g2)">🚗</div><div style="flex:1"><div class="sn">Ajay Kumar</div><div class="sd">10yr exp · Car & SUV · Full-time</div><div style="display:flex;gap:4px;margin-top:4px"><span style="font-size:8px;padding:2px 6px;background:var(--g2);color:var(--g);border-radius:4px;font-weight:700">Available Now</span><span style="font-size:8px;padding:2px 6px;background:var(--bg2);color:var(--k3);border-radius:4px;font-weight:600">₹15K/mo</span></div></div><div class="sr"><div class="cb" onclick="T('📞 Calling Ajay...')">📞</div></div></div>
+<div class="stl" style="border:1.5px solid var(--bd);border-radius:10px;margin-bottom:6px;padding:12px"><div class="si" style="background:var(--b2)">🚗</div><div style="flex:1"><div class="sn">Manoj Singh</div><div class="sd">8yr exp · School drops · Part-time 7–10AM, 1–4PM</div><div style="display:flex;gap:4px;margin-top:4px"><span style="font-size:8px;padding:2px 6px;background:var(--g2);color:var(--g);border-radius:4px;font-weight:700">Available Now</span><span style="font-size:8px;padding:2px 6px;background:var(--bg2);color:var(--k3);border-radius:4px;font-weight:600">₹8K/mo</span></div></div><div class="sr"><div class="cb" onclick="T('📞 Calling Manoj...')">📞</div></div></div>
+<div class="stl" style="border:1.5px solid var(--bd);border-radius:10px;margin-bottom:6px;padding:12px"><div class="si" style="background:var(--a2)">🚗</div><div style="flex:1"><div class="sn">Deepak Yadav</div><div class="sd">15yr exp · Luxury cars · Full-time</div><div style="display:flex;gap:4px;margin-top:4px"><span style="font-size:8px;padding:2px 6px;background:var(--a2);color:var(--a);border-radius:4px;font-weight:700">From April 5</span><span style="font-size:8px;padding:2px 6px;background:var(--bg2);color:var(--k3);border-radius:4px;font-weight:600">₹18K/mo</span></div></div><div class="sr"><div class="cb" onclick="T('📞 Calling Deepak...')">📞</div></div></div>
+<div class="stl" style="border:1.5px solid var(--bd);border-radius:10px;margin-bottom:6px;padding:12px"><div class="si" style="background:var(--v2)">🚗</div><div style="flex:1"><div class="sn">Vijay Chauhan</div><div class="sd">5yr exp · Automatic & manual · Weekend/outstation</div><div style="display:flex;gap:4px;margin-top:4px"><span style="font-size:8px;padding:2px 6px;background:var(--g2);color:var(--g);border-radius:4px;font-weight:700">Available Now</span><span style="font-size:8px;padding:2px 6px;background:var(--bg2);color:var(--k3);border-radius:4px;font-weight:600">₹12K/mo</span></div></div><div class="sr"><div class="cb" onclick="T('📞 Calling Vijay...')">📞</div></div></div>
+</div></div></div>
+
+<div class="MOD" id="mytask-m" onclick="if(event.target===this)clD('mytask-m')"><div class="MSH" onclick="event.stopPropagation()"><div class="MHD"></div><div class="MHR"><h3>📋 My Task</h3><button class="mx" onclick="clD('mytask-m')">✕</button></div><div class="MB"><div class="lb">Task description</div><textarea class="inp" id="mtDe" placeholder="What do you need to do?"></textarea><div class="lb">Priority</div><div class="qo"><span class="sel" onclick="selO(this)">🟢 Normal</span><span onclick="selO(this)">🟡 Important</span><span onclick="selO(this)">🔴 Urgent</span></div><div class="lb">Date & Time</div><div style="display:flex;gap:4px;margin-bottom:8px"><input class="inp" type="date" id="mtDt" style="flex:1;margin:0" value="2026-03-25"><input class="inp" type="time" id="mtTm" style="flex:1;margin:0" value="09:00"></div><button class="btn pri" onclick="addMyTk()">Create My Task</button></div></div></div>
+
+<div class="MOD" id="edit-m" onclick="if(event.target===this)clD('edit-m')"><div class="MSH" onclick="event.stopPropagation()"><div class="MHD"></div><div class="MHR"><h3>✏️ Edit Task</h3><button class="mx" onclick="clD('edit-m')">✕</button></div><div class="MB"><div class="lb">Description</div><textarea class="inp" id="edDe"></textarea><div class="lb">Assign to</div><select class="inp" id="edTo"></select><div class="lb">Priority</div><select class="inp" id="edPri"><option value="nor">🟢 Normal</option><option value="imp">🟡 Important</option><option value="urg">🔴 Urgent</option></select><div class="lb">Date</div><input class="inp" type="date" id="edDt"><div class="lb">Status</div><select class="inp" id="edSt"><option value="due">Due</option><option value="done">Done</option><option value="dropped">Dropped</option><option value="cancelled">Cancelled</option></select><button class="btn pri" onclick="saveEdit()">💾 Save Changes</button><button class="btn sec" style="background:var(--r2);color:var(--r)" onclick="delTask()">🗑️ Delete Task</button></div></div></div>
+
+<!-- Connection Manager -->
+<div class="MOD" id="conn-m" onclick="if(event.target===this)clD('conn-m')"><div class="MSH" onclick="event.stopPropagation()"><div class="MHD"></div><div class="MHR"><h3>🔗 My Circle · Connections</h3><button class="mx" onclick="clD('conn-m')">✕</button></div><div class="MB">
+<div style="margin-bottom:8px"><button class="btn pri" style="margin:0" onclick="clD('conn-m');openM('addconn-m')">+ Add New Connection</button></div>
+<div id="pendingConn"></div>
+<div id="connList"></div>
+</div></div></div>
+
+<!-- Add Connection -->
+<div class="MOD" id="addconn-m" onclick="if(event.target===this)clD('addconn-m')"><div class="MSH" onclick="event.stopPropagation()"><div class="MHD"></div><div class="MHR"><h3>🔗 Connect with Someone</h3><button class="mx" onclick="clD('addconn-m')">✕</button></div><div class="MB">
+<div class="lb">Their Phone Number</div><input class="inp" id="cnPh" type="tel" placeholder="+91 98XXX XXXXX">
+<div class="lb">Their Name</div><input class="inp" id="cnNm" placeholder="e.g., Priya Khanna">
+<div class="lb">Relationship</div>
+<div class="qo" id="cnRel"><span class="sel" onclick="selO(this)">👨‍👩‍👧 Family</span><span onclick="selO(this)">🚗 Driver</span><span onclick="selO(this)">👩 Maid</span><span onclick="selO(this)">👨‍🍳 Cook</span><span onclick="selO(this)">👥 Friend</span><span onclick="selO(this)">🏢 Colleague</span></div>
+<div style="background:var(--au3);border:1.5px solid var(--au4);border-radius:8px;padding:10px;margin-bottom:8px;font-size:10px;color:var(--au)">⚠️ A connection request will be sent. The person must <b>approve</b> it from their app before you can exchange tasks & messages.</div>
+<button class="btn pri" onclick="sendConn()">📩 Send Connection Request</button>
+</div></div></div>
+
+<!-- Disconnect Warning -->
+<div class="MOD" id="disc-m" onclick="if(event.target===this)clD('disc-m')"><div class="MSH" onclick="event.stopPropagation()"><div class="MHD"></div><div class="MHR"><h3>⚠️ Remove Connection</h3><button class="mx" onclick="clD('disc-m')">✕</button></div><div class="MB">
+<div style="background:var(--r2);border:1.5px solid var(--r3);border-radius:10px;padding:14px;margin-bottom:10px">
+<div style="font-size:13px;font-weight:800;color:var(--r);margin-bottom:6px">Are you sure?</div>
+<div style="font-size:11px;color:var(--k3);line-height:1.5">Removing <b id="discName">this person</b> will:
+<br>• End all task sharing immediately
+<br>• Stop message/instruction exchange
+<br>• Remove them from your circle
+<br>• They will become dormant
+<br>• You'll need a fresh request to reconnect</div>
+</div>
+<button class="btn sec" style="background:var(--r);color:#fff;margin:0" onclick="confirmDisc()">🔗 Yes, Remove Connection</button>
+<button class="btn sec" onclick="clD('disc-m')" style="margin-top:6px">Cancel · Keep Connected</button>
+</div></div></div>
+
+<!-- Family/Circle Task -->
+<div class="MOD" id="famtask-m" onclick="if(event.target===this)clD('famtask-m')"><div class="MSH" onclick="event.stopPropagation()"><div class="MHD"></div><div class="MHR"><h3>👨‍👩‍👧 Circle Task</h3><button class="mx" onclick="clD('famtask-m')">✕</button></div><div class="MB">
+<div class="lb">Assign to</div><select class="inp" id="ftTo"></select>
+<div class="lb">Task description</div><textarea class="inp" id="ftDe" placeholder="What needs doing?"></textarea>
+<div class="lb">Priority</div>
+<div class="qo"><span class="sel" onclick="selO(this)">🟢 Normal</span><span onclick="selO(this)">🟡 Important</span><span onclick="selO(this)">🔴 Urgent</span></div>
+<div class="lb">Date</div><input class="inp" type="date" id="ftDt" value="2026-03-25">
+<button class="btn pri" onclick="addFamTk()">Create Task</button>
+</div></div></div>
+
+<div class="cartBar" id="cartBar"></div>
+<div class="toast" id="tst"></div>
+<button class="fab-ai" onclick="openAi()"><span>✨</span>Ask AI</button>
+<div class="BN">
+<button class="on" data-s="s-home" onclick="go('s-home')"><svg viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0v-4a1 1 0 011-1h2a1 1 0 011 1v4m-4 0h4"/></svg>Home</button>
+<button data-s="s-svc" onclick="go('s-svc')"><svg viewBox="0 0 24 24"><path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>Services</button>
+<button data-s="s-staff" onclick="go('s-staff')"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 7a4 4 0 100 8 4 4 0 000-8z"/></svg>Staff</button>
+<button data-s="s-tasks" onclick="go('s-tasks')"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>Tasks</button>
+<button data-s="s-fuel" onclick="go('s-fuel')"><svg viewBox="0 0 24 24"><path d="M3 22V6a2 2 0 012-2h6a2 2 0 012 2v16m0-10h2.5a1.5 1.5 0 011.5 1.5V17a2 2 0 004 0v-5.5L17.5 8M7 10h2"/></svg>Expense</button>
+<button data-s="s-order" onclick="go('s-order')"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.4 7.03a2 2 0 01-1.96 1.57H9.24a2 2 0 01-1.96-1.61L5 3H2m7 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm8 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg>Order</button>
+</div>
+</div>
+<script>
+var MY={lat:28.5355,lng:77.3910};function dist(a,b){var R=6371,d1=(a-MY.lat)*Math.PI/180,d2=(b-MY.lng)*Math.PI/180,x=Math.sin(d1/2)*Math.sin(d1/2)+Math.cos(MY.lat*Math.PI/180)*Math.cos(a*Math.PI/180)*Math.sin(d2/2)*Math.sin(d2/2);return(R*2*Math.atan2(Math.sqrt(x),Math.sqrt(1-x))).toFixed(1);}
+var DOCS=[{n:"Dr. Priya Kapoor",s:"General",c:"gp",q:"MBBS, MD",l:"Tower A GF",p:"+91 98110XX",lt:28.536,ln:77.3915,f:"₹500",i:"👨‍⚕️",b:"var(--g2)"},{n:"Dr. Neha Arora",s:"Dentist",c:"dental",q:"BDS",l:"Sector 18",p:"+91 99110XX",lt:28.540,ln:77.387,f:"₹600",i:"🦷",b:"var(--b2)"},{n:"Dr. H.S. Singh",s:"ENT",c:"ent",q:"MS",l:"Sector 18",p:"+91 99120XX",lt:28.538,ln:77.388,f:"₹700",i:"👂",b:"var(--v2)"},{n:"Dr. S. Malhotra",s:"Eye",c:"eye",q:"MS Ophth",l:"Sec 15",p:"+91 98130XX",lt:28.531,ln:77.384,f:"₹600",i:"👁️",b:"var(--t2)"},{n:"Dr. Ankit Jain",s:"Cardio",c:"cardio",q:"DM",l:"Max Hospital",p:"+91 98140XX",lt:28.515,ln:77.391,f:"₹1200",i:"❤️",b:"var(--r2)"},{n:"Dr. R.K. Batra",s:"Ortho",c:"ortho",q:"MS",l:"Fortis",p:"+91 97100XX",lt:28.528,ln:77.385,f:"₹1000",i:"🦴",b:"var(--a2)"},{n:"Dr. Meena",s:"Pediatrician",c:"pedia",q:"MD",l:"Sector 15",p:"+91 98150XX",lt:28.5345,ln:77.3925,f:"₹500",i:"🧒",b:"var(--a2)"},{n:"Dr. Pawan",s:"Gastro",c:"gastro",q:"DM",l:"Apollo",p:"+91 97110XX",lt:28.520,ln:77.380,f:"₹1500",i:"🫁",b:"var(--g2)"},{n:"Dr. Sunita",s:"Derma",c:"derma",q:"MD",l:"Sec 18",p:"+91 99130XX",lt:28.539,ln:77.386,f:"₹800",i:"🧴",b:"var(--v2)"},{n:"Dr. Pallavi",s:"Gynae",c:"gynae",q:"MS",l:"Motherhood",p:"+91 98160XX",lt:28.530,ln:77.383,f:"₹1000",i:"🤰",b:"var(--r2)"}];
+var SVCS={home:[{n:"Vikram Kumar",t:"Electrician",d:"★ 4.4 · Wiring & repairs",i:"💡",sc:"elec"},{n:"Deepak Electric",t:"Electrician",d:"★ 4.2 · MCB, switchboard",i:"💡",sc:"elec"},{n:"Suresh Yadav",t:"Plumber",d:"★ 4.5 · Pipes & taps",i:"🔧",sc:"plumb"},{n:"Sanjay Plumbing",t:"Plumber",d:"★ 4.3 · Bathroom fitting",i:"🔧",sc:"plumb"},{n:"Rajesh Sahu",t:"Carpenter",d:"★ 4.3 · Furniture & doors",i:"🪚",sc:"carp"},{n:"Mohan Woodcraft",t:"Carpenter",d:"★ 4.5 · Modular work",i:"🪚",sc:"carp"},{n:"CoolTech",t:"AC Repair & AMC",d:"★ 4.7 · All brands",i:"❄️",sc:"ac"},{n:"Frosty AC",t:"AC Installation",d:"★ 4.3 · Split & window",i:"❄️",sc:"ac"},{n:"Mohan Painters",t:"Painter",d:"★ 4.6 · Interior & exterior",i:"🎨",sc:"paint"},{n:"ColorKraft",t:"Wall Painter",d:"★ 4.4 · Texture, POP",i:"🎨",sc:"paint"},{n:"Samsung Svc",t:"Appliance Repair",d:"TV, Fridge, Washer",i:"📺",sc:"app"},{n:"Chimney Pro",t:"Kitchen Chimney",d:"★ 4.5 · Deep clean",i:"🍳",sc:"app"},{n:"RO Service",t:"Water Purifier",d:"★ 4.3 · Kent, Aquaguard",i:"💧",sc:"app"},{n:"BuildRight",t:"Civil Contractor",d:"★ 4.5 · Renovation, tiling",i:"🏗️",sc:"contr"},{n:"RK Constructions",t:"Contractor",d:"★ 4.2 · Kitchen, bathroom",i:"🏗️",sc:"contr"},{n:"FalseCeiling Pro",t:"Ceiling & POP",d:"★ 4.4 · Gypsum, POP",i:"🏠",sc:"contr"}],pest:[{n:"NetGuard Pro",t:"Pigeon Net",d:"★ 4.6 · Balcony & window",i:"🐦",sc:"net"},{n:"SafeNet India",t:"Pigeon Net",d:"★ 4.3 · Invisible nets",i:"🐦",sc:"net"},{n:"PestFree India",t:"Pest Control",d:"★ 4.5 · Cockroach, termite",i:"🪲",sc:"pest"},{n:"HygienePro",t:"Pest Control",d:"★ 4.4 · Bedbugs, ants",i:"🪲",sc:"pest"},{n:"SafeHome Nets",t:"Mosquito Net",d:"★ 4.2 · Windows & doors",i:"🦟",sc:"net"},{n:"GlassFix Pro",t:"Glass & Window",d:"★ 4.4 · All types",i:"🪟",sc:"glass"},{n:"ClearView Glass",t:"Glass Repair",d:"★ 4.3 · Shower, balcony",i:"🪟",sc:"glass"},{n:"WaterProof Plus",t:"Waterproofing",d:"★ 4.3 · Terrace, walls",i:"🏗️",sc:"wp"}],road:[{n:"Raju Mochi",t:"Shoe Repair",d:"Near gate · Quick fixes",i:"👟"},{n:"Pappu Chabi",t:"Key Maker",d:"Market · Duplicates",i:"🔑"},{n:"Renu Tailors",t:"Tailor & Alteration",d:"★ 4.3 · Stitching",i:"🧵"},{n:"Master Stitch",t:"Tailor",d:"★ 4.5 · Men & women",i:"🧵"},{n:"QuickPress",t:"Laundry & Iron",d:"Same day pickup",i:"👔"},{n:"UClean",t:"Dry Cleaning",d:"★ 4.6 · Premium care",i:"👔"},{n:"Cycle Bhaiya",t:"Bicycle Repair",d:"Near Gate 2 · Puncture",i:"🚲"},{n:"FlowerMart",t:"Florist",d:"Fresh flowers · Delivery",i:"💐"},{n:"FrameIt",t:"Photo Framing",d:"Custom frames · Lamination",i:"🖼️"}],vehicle:[{n:"SparkleWash",t:"Car Wash & Detail",d:"★ 4.5 · Monthly plans",i:"🚗"},{n:"Guru Auto",t:"Mechanic",d:"★ 4.4 · All brands",i:"🔩"},{n:"Tyre Zone",t:"Tyre & Alignment",d:"★ 4.3 · Wheel balance",i:"🛞"},{n:"HP Pump",t:"Petrol · 0.8 km",d:"Sector 15",i:"⛽"},{n:"Indian Oil",t:"Petrol · 1.2 km",d:"Sector 22",i:"⛽"},{n:"BPCL",t:"Petrol · 1.8 km",d:"Expressway",i:"⛽"},{n:"Denting Painting",t:"Body Shop",d:"★ 4.2 · Scratches, dents",i:"🚗"}],kids:[{n:"Prof. Sharma",t:"Maths Tuition",d:"Class 9-12 · IIT exp · ₹3K",i:"📐",sc:"tuition"},{n:"Kavita Ma'am",t:"Science Tuition",d:"Class 6-10 · ₹2.5K",i:"🔬",sc:"tuition"},{n:"English Pro",t:"English Tuition",d:"Class 1-12 · IELTS · ₹2K",i:"📖",sc:"tuition"},{n:"CoderKids",t:"Coding Classes",d:"Python, Scratch · ₹3K",i:"💻",sc:"tuition"},{n:"Ananya Music",t:"Piano & Keyboard",d:"Trinity certified · ₹2.5K",i:"🎹",sc:"arts"},{n:"Guitar Guru",t:"Guitar Classes",d:"Acoustic & electric · ₹2K",i:"🎸",sc:"arts"},{n:"ArtStudio",t:"Drawing & Painting",d:"Ages 5-15 · ₹1.5K",i:"🎨",sc:"arts"},{n:"DanceMoves",t:"Dance Academy",d:"Bharatnatyam, Hip-hop",i:"💃",sc:"arts"},{n:"AquaSplash",t:"Swimming",d:"Kids 4-14 · ₹2K",i:"🏊",sc:"sports"},{n:"CricketPro",t:"Cricket Coaching",d:"Weekends · ₹1.5K",i:"🏏",sc:"sports"},{n:"Badminton Ace",t:"Badminton",d:"Indoor courts · ₹1.5K",i:"🏸",sc:"sports"},{n:"KarateKids",t:"Karate & Self-defense",d:"Ages 5-16 · ₹1.5K",i:"🥋",sc:"sports"},{n:"YogaKids",t:"Kids Yoga",d:"Mindfulness · ₹1K",i:"🧘",sc:"sports"}],prof:[{n:"CA Anil Mehta",t:"Chartered Accountant",d:"ITR, GST, Audit · 20yr",i:"📊",sc:"ca"},{n:"CA Priya Singh",t:"CA & Tax",d:"ITR, TDS, Company",i:"📊",sc:"ca"},{n:"Adv. Ravi Kapoor",t:"Lawyer",d:"Property, civil, family",i:"⚖️",sc:"legal"},{n:"Adv. Meera Shah",t:"Lawyer",d:"Criminal, consumer",i:"⚖️",sc:"legal"},{n:"LIC Pradeep",t:"Insurance Agent",d:"Life, health, vehicle",i:"🛡️",sc:"ins"},{n:"Star Health Agent",t:"Health Insurance",d:"Mediclaim, family floater",i:"🛡️",sc:"ins"},{n:"TechFix",t:"Laptop/Mobile Repair",d:"Home visit · All brands",i:"💻",sc:"tech"},{n:"iCare",t:"Apple Repair",d:"iPhone, Mac, iPad",i:"📱",sc:"tech"},{n:"Nisha Interiors",t:"Interior Designer",d:"★ 4.6 · Modular kitchen",i:"🏠",sc:"design"},{n:"DesignCraft",t:"Architect",d:"★ 4.5 · Home renovation",i:"📐",sc:"design"},{n:"PackersPro",t:"Packers & Movers",d:"Local & outstation",i:"📦",sc:"move"},{n:"Agarwal Packers",t:"Movers",d:"Pan-India · Insured",i:"📦",sc:"move"},{n:"PhotoStudio Raj",t:"Photographer",d:"Events, portraits",i:"📷",sc:"other"},{n:"FinanceGuru",t:"Financial Planner",d:"Mutual fund, SIP",i:"💰",sc:"ca"},{n:"Vastu Expert",t:"Vastu Consultant",d:"Home & office",i:"🧭",sc:"other"}]};
+var SHOPS=[
+{n:"Sharma Store",d:"Kirana staples, snacks, eggs, home supplies",l:"Gate 1 market",r:"4.8",i:"🏪",bg:"#EEF6F0",sc:"grocery",who:"Sharma ji",eta:"18 min",min:"₹250 min",price:"Monthly basket saver",trust:"Used by 12 homes nearby",note:"Knows your preferred brands and sends alternatives before billing.",fav:true,reorder:"Atta, dal, oil, eggs, kitchen towels"},
+{n:"Rafiq Fresh Mandi",d:"Fruits, vegetables, herbs, salad greens",l:"Morning mandi route",r:"4.9",i:"🥬",bg:"#FDF8E8",sc:"mandi",who:"Rafiq bhai",eta:"Arrives by 8:30 AM",min:"No strict min",price:"Usually cheaper than apps",trust:"Best for fresh sabzi",note:"Shares fresh lot photos in the morning and will customize by ripeness.",fav:true,reorder:"Tomato, bhindi, dhania, bananas"},
+{n:"Fresh Dairy",d:"Milk, paneer, curd, bread, butter",l:"Gate 2 route",r:"4.8",i:"🥛",bg:"#EBF1FA",sc:"dairy",who:"Anand Dairy",eta:"6:00-7:00 AM",min:"Daily drop",price:"Good paneer quality",trust:"Reliable morning delivery",note:"Best for regular milk runs and last-minute paneer additions.",fav:true,reorder:"2 milk, paneer 500g, curd 1kg"},
+{n:"Seema Flower Corner",d:"Temple flowers, bouquets, loose marigold",l:"Temple lane",r:"4.7",i:"💐",bg:"#FBEDEE",sc:"flowers",who:"Seema ji",eta:"Before 9 AM",min:"₹150 min",price:"Festival-friendly pricing",trust:"Popular for puja orders",note:"Can pack temple flowers separately and deliver early in the day.",fav:false,reorder:"Temple flowers for tomorrow morning"},
+{n:"Medico Plus",d:"Pharmacy, baby meds, essentials",l:"Gate market",r:"4.7",i:"💊",bg:"#FDF3E8",sc:"pharma",who:"Dr. Arora's counter",eta:"22 min",min:"On-call delivery",price:"Neighborhood pricing",trust:"Useful for repeat prescriptions",note:"Fastest for fever meds, baby essentials, and urgent refills.",fav:false,reorder:"Paracetamol, ORS, kids cold medicine"},
+{n:"Sweet Treats",d:"Bakery, cakes, breads, tea snacks",l:"Central market",r:"4.6",i:"🍰",bg:"#FDF8E8",sc:"bakery",who:"Sweet Treats",eta:"28 min",min:"₹300 min",price:"Custom cakes available",trust:"Good for hosted evenings",note:"Best for breads, puffs, tea cakes, and small celebration cakes.",fav:false,reorder:"Sourdough, tea cake, veg puffs"},
+{n:"Pizza Point",d:"Pizza, burgers, garlic bread",l:"Sector 18",r:"4.2",i:"🍕",bg:"#FBEDEE",sc:"food",who:"Pizza Point",eta:"32 min",min:"Free above ₹399",price:"Family combos",trust:"Reliable for quick dinner",note:"Good backup when the house needs a fast meal for everyone.",fav:false,reorder:"2 pizzas, garlic bread"},
+{n:"Dragon Chinese",d:"Chinese, momos, bowls",l:"Market lane",r:"4.4",i:"🥡",bg:"#FBEDEE",sc:"food",who:"Dragon Chinese",eta:"26 min",min:"₹299 min",price:"Combo offers",trust:"Late-evening favorite",note:"Works well for snacky dinners and one-tap repeat orders.",fav:false,reorder:"Momos, noodles, Manchurian"},
+{n:"Meat & More",d:"Chicken, mutton, fish, marinades",l:"Sector 15",r:"4.3",i:"🥩",bg:"#FBEDEE",sc:"meat",who:"Irfan Meat Shop",eta:"35 min",min:"₹400 min",price:"Better cut quality",trust:"Best for cleaned portions",note:"Can portion, clean, and prep cuts exactly how your cook needs.",fav:false,reorder:"Chicken curry cut 1kg"},
+{n:"Veggie Fresh",d:"Backup fruit and vegetable seller",l:"Gate 1",r:"4.4",i:"🥭",bg:"#EEF6F0",sc:"mandi",who:"Veggie Fresh",eta:"20 min",min:"₹200 min",price:"Backup when mandi slot is missed",trust:"Good second option",note:"Useful later in the day once the main mandi lot is gone.",fav:false,reorder:"Apples, oranges, spinach"},
+{n:"Style Studio",d:"Salon · Unisex",l:"Market",r:"4.3",i:"💇",bg:"#F3EDF8",sc:"salon",who:"Style Studio",eta:"Walk-in",min:"",price:"",trust:"",note:""},
+{n:"Royal Cuts",d:"Men's Salon",l:"Gate 1",r:"4.1",i:"💈",bg:"#F3EDF8",sc:"salon",who:"Royal Cuts",eta:"Walk-in",min:"",price:"",trust:"",note:""},
+{n:"QuickPress",d:"Laundry · Dry Clean",l:"Gate 2",r:"4.3",i:"👔",bg:"#EBF1FA",sc:"service",who:"QuickPress",eta:"Pickup by 5 PM",min:"",price:"",trust:"",note:""}
+];
+var ORDER_ITEMS=[
+{n:"Tomato",p:"₹28/kg",store:"Rafiq Fresh Mandi",sc:"mandi",i:"🍅",badge:"today",meta:"Firm lot · softer ones available if you ask"},
+{n:"Bhindi",p:"₹52/kg",store:"Rafiq Fresh Mandi",sc:"mandi",i:"🥬",badge:"fresh",meta:"Morning-cut stock · good for same-day cooking"},
+{n:"Banana",p:"₹58/dozen",store:"Rafiq Fresh Mandi",sc:"mandi",i:"🍌",badge:"family",meta:"Can send mixed-ripe bunches for the week"},
+{n:"Dhaniya + Mirchi",p:"₹25 combo",store:"Rafiq Fresh Mandi",sc:"mandi",i:"🌿",badge:"extra",meta:"Common add-on to any sabzi order"},
+{n:"Cow Milk",p:"₹68/ltr",store:"Fresh Dairy",sc:"dairy",i:"🥛",badge:"am",meta:"Delivered on the 6 AM route"},
+{n:"Paneer",p:"₹220/500g",store:"Fresh Dairy",sc:"dairy",i:"🧀",badge:"soft",meta:"Popular for weekend meal prep"},
+{n:"Temple Flowers",p:"₹180 pack",store:"Seema Flower Corner",sc:"flowers",i:"💐",badge:"puja",meta:"Loose marigold plus rose petals"},
+{n:"Bouquet",p:"₹350 up",store:"Seema Flower Corner",sc:"flowers",i:"🌸",badge:"gift",meta:"Can be made to order with a note"},
+{n:"Household Basket",p:"₹1.8K avg",store:"Sharma Store",sc:"grocery",i:"🧺",badge:"repeat",meta:"Atta, dals, oil, snacks, eggs, cleaning"},
+{n:"Chicken Curry Cut",p:"₹320/kg",store:"Meat & More",sc:"meat",i:"🍗",badge:"cleaned",meta:"Cut-size can match your cook's preference"}
+];
+var STORE_ITEMS=[
+{store:"Sharma Store",cat:"Staples",n:"Aashirvaad Atta",p:"₹362",unit:"10 kg",i:"🌾",meta:"Popular repeat item for monthly restock"},
+{store:"Sharma Store",cat:"Staples",n:"Toor Dal",p:"₹162",unit:"1 kg",i:"🫘",meta:"Good value vs app basket"},
+{store:"Sharma Store",cat:"Dairy",n:"Eggs",p:"₹78",unit:"12 pcs",i:"🥚",meta:"Packed same-day from the nearby supplier"},
+{store:"Sharma Store",cat:"Home",n:"Kitchen Towels",p:"₹95",unit:"2 rolls",i:"🧻",meta:"Often added to your repeat order"},
+{store:"Sharma Store",cat:"Snacks",n:"Marie Gold",p:"₹42",unit:"1 pack",i:"🍪",meta:"Useful add-on for tea shelf restocks"},
+{store:"Sharma Store",cat:"Cleaning",n:"Lizol",p:"₹188",unit:"1 ltr",i:"🧴",meta:"Household cleaning staple"},
+{store:"Rafiq Fresh Mandi",cat:"Vegetables",n:"Tomato",p:"₹28",unit:"1 kg",i:"🍅",meta:"Today’s firm lot from the morning mandi"},
+{store:"Rafiq Fresh Mandi",cat:"Vegetables",n:"Bhindi",p:"₹52",unit:"1 kg",i:"🥬",meta:"Best same-day cooking quality"},
+{store:"Rafiq Fresh Mandi",cat:"Vegetables",n:"Aloo",p:"₹32",unit:"1 kg",i:"🥔",meta:"Regular kitchen stock item"},
+{store:"Rafiq Fresh Mandi",cat:"Fruits",n:"Banana",p:"₹58",unit:"12 pcs",i:"🍌",meta:"Can send mixed-ripe bunches"},
+{store:"Rafiq Fresh Mandi",cat:"Greens",n:"Dhaniya + Mirchi",p:"₹25",unit:"combo",i:"🌿",meta:"Easy add-on to any sabzi order"},
+{store:"Rafiq Fresh Mandi",cat:"Fruits",n:"Papaya",p:"₹72",unit:"1 pc",i:"🍈",meta:"Can pick ripe or semi-ripe on request"},
+{store:"Fresh Dairy",cat:"Milk",n:"Cow Milk",p:"₹68",unit:"1 ltr",i:"🥛",meta:"Delivered on the early route"},
+{store:"Fresh Dairy",cat:"Milk",n:"Toned Milk",p:"₹64",unit:"1 ltr",i:"🥛",meta:"Good for everyday household use"},
+{store:"Fresh Dairy",cat:"Fresh",n:"Paneer",p:"₹220",unit:"500 g",i:"🧀",meta:"Popular for weekend prep"},
+{store:"Fresh Dairy",cat:"Fresh",n:"Curd",p:"₹92",unit:"1 kg",i:"🥣",meta:"Consistent quality and easy repeat"},
+{store:"Fresh Dairy",cat:"Bakery",n:"Bread",p:"₹42",unit:"1 loaf",i:"🍞",meta:"Added to morning milk runs"},
+{store:"Fresh Dairy",cat:"Fresh",n:"White Butter",p:"₹110",unit:"250 g",i:"🧈",meta:"Small batch local dairy item"},
+{store:"Seema Flower Corner",cat:"Puja",n:"Temple Flowers Pack",p:"₹180",unit:"1 pack",i:"💐",meta:"Loose marigold, rose petals, leaves"},
+{store:"Seema Flower Corner",cat:"Puja",n:"Genda Mala",p:"₹90",unit:"1 pc",i:"🌼",meta:"Morning-only stock"},
+{store:"Seema Flower Corner",cat:"Bouquets",n:"Mixed Bouquet",p:"₹350",unit:"1 pc",i:"🌸",meta:"Can add a note card"},
+{store:"Seema Flower Corner",cat:"Decor",n:"Loose Rose Petals",p:"₹120",unit:"1 bowl",i:"🌹",meta:"Useful for puja and events"},
+{store:"Medico Plus",cat:"Essentials",n:"Paracetamol",p:"₹32",unit:"15 tabs",i:"💊",meta:"Fastest repeat item"},
+{store:"Medico Plus",cat:"Essentials",n:"ORS",p:"₹24",unit:"1 sachet",i:"🧃",meta:"Same-day gate drop"},
+{store:"Medico Plus",cat:"Baby",n:"Baby Wipes",p:"₹95",unit:"1 pack",i:"🧴",meta:"Common emergency order"},
+{store:"Medico Plus",cat:"Essentials",n:"Bandages",p:"₹38",unit:"1 box",i:"🩹",meta:"Small first-aid staple"},
+{store:"Sweet Treats",cat:"Bakery",n:"Tea Cake",p:"₹220",unit:"1 pc",i:"🍰",meta:"Popular evening add-on"},
+{store:"Sweet Treats",cat:"Bakery",n:"Veg Puff",p:"₹32",unit:"1 pc",i:"🥐",meta:"Good for quick guest snacks"},
+{store:"Sweet Treats",cat:"Bakery",n:"Sourdough",p:"₹180",unit:"1 loaf",i:"🍞",meta:"Fresh afternoon batch"},
+{store:"Meat & More",cat:"Chicken",n:"Chicken Curry Cut",p:"₹320",unit:"1 kg",i:"🍗",meta:"Cut style can be customized"},
+{store:"Meat & More",cat:"Fish",n:"Rohu Slices",p:"₹290",unit:"1 kg",i:"🐟",meta:"Cleaned and packed for home delivery"},
+{store:"Meat & More",cat:"Mutton",n:"Mutton Curry Cut",p:"₹860",unit:"1 kg",i:"🥩",meta:"Premium but better cut quality"}
+];
+var stf=[{n:"Ramu Singh",r:"Driver",cat:"personal",p:"+91 98XXX 11",sal:"₹15,000",hrs:"8AM–8PM",sch:"Full-time",i:"🚗",b:"var(--g2)",att:[1,1,1,0,1,1,2,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,0,0,1]},{n:"Sunita Devi",r:"Maid",cat:"personal",p:"+91 98XXX 22",sal:"₹5,000",hrs:"8–11AM",sch:"Daily",i:"👩",b:"var(--v2)",att:[1,1,1,1,0,1,1,1,1,0,1,1,1,1,1,1,0,1,1,1,1,1,1,0,1]},{n:"Brijesh Kumar",r:"Cook",cat:"personal",p:"+91 98XXX 33",sal:"₹12,000",hrs:"7–10,5–8",sch:"2x daily",i:"👨‍🍳",b:"var(--a2)",att:[1,1,1,1,1,1,0,1,1,1,1,1,1,0,1,1,1,1,1,1,0,1,1,1,1]},{n:"Lakshmi",r:"Cleaner",cat:"personal",p:"+91 98XXX 44",sal:"₹2,000",hrs:"Sat",sch:"Weekly",i:"🧹",b:"var(--b2)",att:[0,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,0,1,0,0,0,0,1,0]}];
+var tasks=[{id:1,to:"Ramu Singh",desc:"School pickup 2:30 PM",pri:"urg",when:"Today",dt:"2026-03-25",status:"due",type:"staff"},{id:2,to:"Sunita Devi",desc:"Deep clean guest room",pri:"imp",when:"Today",dt:"2026-03-25",status:"done",type:"staff"},{id:3,to:"Brijesh Kumar",desc:"Paneer + dal for guests",pri:"urg",when:"Today",dt:"2026-03-25",status:"due",type:"staff"},{id:4,to:"Ramu Singh",desc:"Get car PUC renewed",pri:"imp",when:"This Week",dt:"2026-03-28",status:"due",type:"staff"},{id:5,to:"Sunita Devi",desc:"Iron curtains",pri:"nor",when:"Tomorrow",dt:"2026-03-26",status:"done",type:"staff"},{id:6,to:"Lakshmi",desc:"Balcony pigeon mess",pri:"nor",when:"Saturday",dt:"2026-03-29",status:"dropped",type:"staff"},{id:7,to:"Ramu Singh",desc:"Office drop 9AM",pri:"nor",when:"Yesterday",dt:"2026-03-24",status:"done",type:"staff"},{id:8,to:"Brijesh Kumar",desc:"Buy groceries list",pri:"imp",when:"Yesterday",dt:"2026-03-24",status:"cancelled",type:"staff"},{id:9,to:"Me",desc:"Call CA for ITR filing",pri:"urg",when:"Today",dt:"2026-03-25",status:"due",type:"me"},{id:10,to:"Me",desc:"Review kids school fees",pri:"imp",when:"This Week",dt:"2026-03-27",status:"due",type:"me"},{id:11,to:"Me",desc:"Renew health insurance",pri:"urg",when:"This Week",dt:"2026-03-28",status:"due",type:"me"},{id:12,to:"Me",desc:"Pay building maintenance",pri:"nor",when:"Yesterday",dt:"2026-03-24",status:"done",type:"me"},{id:13,to:"Me",desc:"Book dentist for Arjun",pri:"nor",when:"Today",dt:"2026-03-25",status:"done",type:"me"},{id:14,to:"Me",desc:"Submit travel reimbursement",pri:"imp",when:"Last Week",dt:"2026-03-20",status:"dropped",type:"me"},{id:15,to:"Priya",desc:"Pick up Arjun from school",pri:"imp",when:"Today",dt:"2026-03-25",status:"due",type:"family"},{id:16,to:"Priya",desc:"Book Anya's dance class",pri:"nor",when:"Tomorrow",dt:"2026-03-26",status:"due",type:"family"},{id:17,to:"Papa",desc:"Check BP at Fortis",pri:"urg",when:"This Week",dt:"2026-03-27",status:"due",type:"family"},{id:18,to:"Rohan (Friend)",desc:"Return borrowed drill machine",pri:"nor",when:"This Week",dt:"2026-03-28",status:"done",type:"family"},{id:19,to:"Amit (Colleague)",desc:"Share Q4 presentation",pri:"imp",when:"Today",dt:"2026-03-25",status:"due",type:"family"}];
+var connections=[
+{id:'c1',name:'Priya Khanna',phone:'+91 98XXX 55',role:'👨‍👩‍👧 Family',rel:'Wife',status:'active',ico:'👩',bg:'var(--r2)',c:'var(--r)'},
+{id:'c2',name:'Papa',phone:'+91 98XXX 66',role:'👨‍👩‍👧 Family',rel:'Father',status:'active',ico:'👴',bg:'var(--a2)',c:'var(--a)'},
+{id:'c3',name:'Ramu Singh',phone:'+91 98XXX 11',role:'🚗 Driver',rel:'Driver',status:'active',ico:'🚗',bg:'var(--g2)',c:'var(--g)'},
+{id:'c4',name:'Sunita Devi',phone:'+91 98XXX 22',role:'👩 Maid',rel:'Maid',status:'active',ico:'👩',bg:'var(--v2)',c:'var(--v)'},
+{id:'c5',name:'Rohan Sharma',phone:'+91 97XXX 77',role:'👥 Friend',rel:'Friend',status:'active',ico:'👤',bg:'var(--b2)',c:'var(--b)'},
+{id:'c6',name:'Amit Verma',phone:'+91 99XXX 88',role:'🏢 Colleague',rel:'Colleague',status:'active',ico:'💼',bg:'var(--t2)',c:'var(--t)'},
+{id:'c7',name:'Neeta Bai',phone:'+91 98XXX 99',role:'👩 Maid',rel:'Maid',status:'pending_out',ico:'👩',bg:'var(--a2)',c:'var(--a)'},
+{id:'c8',name:'Vikram Gupta',phone:'+91 97XXX 00',role:'👨‍👩‍👧 Family',rel:'Brother',status:'pending_in',ico:'👤',bg:'var(--b2)',c:'var(--b)'}
+];
+var discId=null;
+var vehicles=[{id:'v1',name:'Honda City',reg:'DL 4C AB 1234',type:'🚗 Car',fuel:'⛽ Petrol',ico:'🚗'},{id:'v2',name:'Activa 6G',reg:'DL 4C CD 5678',type:'🛵 Scooter',fuel:'⛽ Petrol',ico:'🛵'}];
+var receipts=[
+{id:"E001",amt:500,cat:"fuel",desc:"Full tank · HP Pump",dt:"2026-03-23",by:"Ramu",who:"driver",veh:"v1",odo:42890,ltr:22,st:"verified",sel:true,loc:"HP Pump, Sec 15",photos:2},
+{id:"E002",amt:300,cat:"fuel",desc:"Half tank · Indian Oil",dt:"2026-03-21",by:"Rahul",who:"self",veh:"v1",odo:42750,ltr:13,st:"verified",sel:true,loc:"Indian Oil, Sec 22",photos:1},
+{id:"E003",amt:2800,cat:"grocery",desc:"Monthly sabzi & fruits from Sharma Store",dt:"2026-03-20",by:"Sunita",who:"maid",st:"verified",sel:false,loc:"Sharma Store, Gate 1",photos:2},
+{id:"E004",amt:500,cat:"fuel",desc:"Full tank · HP Pump",dt:"2026-03-19",by:"Ramu",who:"driver",veh:"v1",odo:42600,ltr:22,st:"claimed",sel:true,loc:"HP Pump, Sec 15",photos:2},
+{id:"E005",amt:1200,cat:"grocery",desc:"Milk, paneer, curd · Fresh Dairy (monthly)",dt:"2026-03-18",by:"Sunita",who:"maid",st:"verified",sel:false,loc:"Fresh Dairy, Gate 2",photos:1},
+{id:"E006",amt:400,cat:"fuel",desc:"School run fuel · HP Pump",dt:"2026-03-17",by:"Ramu",who:"driver",veh:"v1",odo:42480,ltr:18,st:"pending",sel:true,loc:"HP Pump, Sec 15",photos:2},
+{id:"E007",amt:650,cat:"household",desc:"Cleaning supplies · Colin, Harpic, Lizol",dt:"2026-03-16",by:"Sunita",who:"maid",st:"verified",sel:false,loc:"D-Mart",photos:1},
+{id:"E008",amt:350,cat:"fuel",desc:"Personal errand · Indian Oil",dt:"2026-03-15",by:"Rahul",who:"self",veh:"v1",odo:42350,ltr:15,st:"verified",sel:true,loc:"Indian Oil, Sec 22",photos:1},
+{id:"E009",amt:180,cat:"fuel",desc:"Activa refuel",dt:"2026-03-22",by:"Rahul",who:"self",veh:"v2",odo:8450,ltr:3,st:"verified",sel:false,loc:"HP Pump, Sec 15",photos:1},
+{id:"E010",amt:3500,cat:"repair",desc:"AC gas refill · CoolTech",dt:"2026-03-14",by:"Rahul",who:"self",st:"verified",sel:false,loc:"Home, B-402",photos:2},
+{id:"E011",amt:800,cat:"medical",desc:"Arjun cold medicine · Medico Plus",dt:"2026-03-13",by:"Priya",who:"family",st:"verified",sel:false,loc:"Medico Plus, Gate",photos:1},
+{id:"E012",amt:450,cat:"grocery",desc:"Eggs, bread, butter · weekly",dt:"2026-03-12",by:"Brijesh",who:"cook",st:"verified",sel:false,loc:"Sharma Store",photos:1},
+{id:"E013",amt:1500,cat:"education",desc:"Arjun drawing class fee · March",dt:"2026-03-10",by:"Rahul",who:"self",st:"verified",sel:false,photos:0},
+{id:"E014",amt:250,cat:"household",desc:"Light bulbs & switchboard cover",dt:"2026-03-09",by:"Rahul",who:"self",st:"verified",sel:false,photos:1},
+{id:"E015",amt:4500,cat:"maintenance",desc:"Building maintenance · March quarter",dt:"2026-03-01",by:"Rahul",who:"self",st:"verified",sel:false,loc:"Estate office",photos:1},
+{id:"E016",amt:2800,cat:"utility",desc:"Electricity bill · UPPCL · Feb month",dt:"2026-03-05",by:"Rahul",who:"self",st:"verified",sel:false,photos:1},
+{id:"E017",amt:450,cat:"utility",desc:"Water bill · Noida Authority · quarterly",dt:"2026-03-03",by:"Rahul",who:"self",st:"verified",sel:false,photos:1},
+{id:"E018",amt:1200,cat:"utility",desc:"Tata Play DTH · 6 month recharge",dt:"2026-03-08",by:"Priya",who:"family",st:"verified",sel:false,photos:1},
+{id:"E019",amt:899,cat:"utility",desc:"WiFi · Airtel broadband · monthly",dt:"2026-03-02",by:"Rahul",who:"self",st:"verified",sel:false,photos:0},
+{id:"E020",amt:800,cat:"maintenance",desc:"Parking charges · Q1 2026",dt:"2026-03-01",by:"Rahul",who:"self",st:"verified",sel:false,photos:1},
+{id:"E021",amt:350,cat:"utility",desc:"Piped gas · IGL · monthly",dt:"2026-03-06",by:"Rahul",who:"self",st:"verified",sel:false,photos:1}
+];
+var SCATS=[["🩺","Doctors","11 Specialities","docs"],["🛒","Shops","Local Stores","shops"],["🏠","Home","Repair & Build","home"],["🐦","Pest & Net","Pigeon, Glass","pest"],["🚗","Vehicle","Wash, Fuel","vehicle"],["📚","Kids","Tuition, Sport","kids"],["💼","Pro","CA, Lawyer","prof"],["👟","Nearby","Mochi, Tailor","road"],["🎨","Painters","Interior, POP","home"],["🏗️","Contractor","Civil, Reno","home"],["❄️","AC Repair","All Brands","home"],["🪟","Glass Fix","Windows","pest"],["🧵","Tailor","Stitch, Alter","road"],["⛽","Fuel","Petrol Pumps","vehicle"],["🎹","Music","Piano, Guitar","kids"],["📊","CA/Tax","ITR, GST","prof"]];
+var SUB_MENUS={
+docs:[{k:'all',l:'All'},{k:'gp',l:'👨‍⚕️ General'},{k:'dental',l:'🦷 Dental'},{k:'ent',l:'👂 ENT'},{k:'eye',l:'👁️ Eye'},{k:'cardio',l:'❤️ Cardio'},{k:'ortho',l:'🦴 Ortho'},{k:'pedia',l:'🧒 Child'},{k:'gastro',l:'🫁 Gastro'},{k:'derma',l:'🧴 Derma'},{k:'gynae',l:'🤰 Gynae'}],
+home:[{k:'all',l:'All'},{k:'elec',l:'💡 Electrician'},{k:'plumb',l:'🔧 Plumber'},{k:'carp',l:'🪚 Carpenter'},{k:'paint',l:'🎨 Painter'},{k:'ac',l:'❄️ AC'},{k:'app',l:'📺 Appliance'},{k:'contr',l:'🏗️ Contractor'}],
+pest:[{k:'all',l:'All'},{k:'net',l:'🐦 Nets'},{k:'pest',l:'🪲 Pest Control'},{k:'glass',l:'🪟 Glass'},{k:'wp',l:'🏗️ Waterproof'}],
+kids:[{k:'all',l:'All'},{k:'tuition',l:'📐 Tuition'},{k:'arts',l:'🎨 Arts & Music'},{k:'sports',l:'🏏 Sports'}],
+prof:[{k:'all',l:'All'},{k:'ca',l:'📊 CA & Finance'},{k:'legal',l:'⚖️ Legal'},{k:'ins',l:'🛡️ Insurance'},{k:'tech',l:'💻 Tech Repair'},{k:'design',l:'🏠 Design'},{k:'move',l:'📦 Movers'},{k:'other',l:'📷 Other'}],
+shops:[{k:'all',l:'All'},{k:'grocery',l:'🏪 Grocery'},{k:'mandi',l:'🥬 Mandi'},{k:'dairy',l:'🥛 Dairy'},{k:'flowers',l:'💐 Flowers'},{k:'food',l:'🍕 Food'},{k:'pharma',l:'💊 Pharma'},{k:'bakery',l:'🍰 Bakery'},{k:'meat',l:'🥩 Meat'},{k:'salon',l:'💇 Salon'}]
+};
+
+function go(s){document.querySelectorAll('.SC').forEach(function(x){x.classList.remove('on');});document.getElementById(s).classList.add('on');document.querySelectorAll('.BN button').forEach(function(b){b.classList.remove('on');});var nb=document.querySelector('.BN button[data-s="'+s+'"]');if(nb)nb.classList.add('on');document.getElementById('scr').scrollTop=0;if(s!=='s-store'){var cb=document.getElementById('cartBar');if(cb)cb.classList.remove('on');}if(s==='s-svc')rSv();if(s==='s-staff')sSt('people');if(s==='s-fuel')rFuel();if(s==='s-order')rOrd();if(s==='s-store')rStore();if(s==='s-tasks')rTasks();}
+function T(m){var t=document.getElementById('tst');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2000);}
+function openM(id){document.getElementById(id).classList.add('on');if(id==='bcast-m')document.getElementById('bR').innerHTML=stf.map(function(s){return '<span class="sel" onclick="this.classList.toggle(\'sel\')">'+s.i+' '+s.n.split(' ')[0]+'</span>';}).join('');if(id==='task-m'){document.getElementById('tTo').innerHTML=stf.map(function(s){return '<option>'+s.n+'</option>';}).join('');document.getElementById('tDt').value='2026-03-25';document.getElementById('tTm').value='09:00';}if(id==='claim-m')uClaim();if(id==='exprpt-m')rExpRpt();if(id==='conn-m')rConnList();if(id==='famtask-m'){var ft=document.getElementById('ftTo');ft.innerHTML=connections.filter(function(c){return c.status==='active';}).map(function(c){return '<option>'+c.name+'</option>';}).join('');}if(id==='fuel-m'){setTimeout(function(){['fPhoto1','fPhoto2','fPhoto3'].forEach(function(pid){var pe=document.getElementById(pid);if(pe){pe.style.background='var(--bg2)';pe.style.borderColor='';pe.style.borderStyle='dashed';}});var ed=document.getElementById('exDesc');if(ed)ed.value='';togFuelFields();var lt=document.getElementById('fLocTxt');if(lt){lt.textContent='Tap to capture location';lt.style.color='var(--k3)';}var lc=document.getElementById('fLocCoord');if(lc)lc.textContent='GPS · timestamp';var ls=document.getElementById('fLocStatus');if(ls)ls.textContent='🔘';var fl=document.getElementById('fLoc');if(fl)fl.style.borderColor='';},50);}}
+function clD(id){document.getElementById(id).classList.remove('on');}
+function toggleDaily(){var card=document.getElementById('dailyCard');if(!card)return;card.classList.toggle('min');var btn=card.querySelector('.dsm');if(btn)btn.textContent=card.classList.contains('min')?'+':'−';}
+function selO(el){el.parentNode.querySelectorAll('span').forEach(function(s){s.classList.remove('sel');});el.classList.add('sel');}
+function aQ(el){var ta=document.getElementById('mTx');ta.value+=(ta.value?', ':'')+el.textContent.trim();el.classList.add('sel');}
+function tR(btn){if(btn.classList.contains('idle')){btn.classList.remove('idle');btn.classList.add('rec');btn.textContent='⏹';btn.nextElementSibling.textContent='Recording...';}else{btn.classList.remove('rec');btn.classList.add('idle');btn.textContent='🎙️';btn.nextElementSibling.textContent='✅ Recorded';}}
+function quickOrder(name,text){document.getElementById('msgTi').textContent='💬 '+name;document.getElementById('mTx').value=text||'';clD('ai-m');openM('msg-m');}
+var aiMsgs=[];
+function openAi(seed){openM('ai-m');if(!aiMsgs.length){aiMsgs=[{who:'ai',text:'Ask me to find a local seller, compare prices, create a task, or pull up the right household screen.'}];}var tx=document.getElementById('aiTx');if(tx&&seed)tx.value=seed;rAi();}
+function aiQuick(text){var tx=document.getElementById('aiTx');if(tx)tx.value=text;runAi();}
+function runAi(){var tx=document.getElementById('aiTx');var q=tx?tx.value.trim():'';if(!q)return;aiMsgs.push({who:'user',text:q});var resp=aiReply(q);aiMsgs.push(resp);if(tx)tx.value='';rAi();}
+function aiOrder(cat,query,msg){clD('ai-m');go('s-order');ordCat=cat||'all';var os=document.getElementById('ordSearch');if(os)os.value=query||'';rOrd(query||'');if(msg)T(msg);}
+function aiOpen(section,msg){clD('ai-m');go(section);if(msg)T(msg);}
+function aiCreateTask(to,desc){tasks.push({id:Date.now(),to:to,desc:desc,pri:'imp',when:'Today',dt:'2026-03-25',status:'due',type:to==='Me'?'me':'staff'});clD('ai-m');rTasks();rSt();uC();T('✅ Task created');}
+function aiReply(q){
+  var lower=q.toLowerCase();
+  if(/sabzi|vegetable|fruit|mandi|veg/.test(lower))return {who:'ai',text:'Rafiq Fresh Mandi looks like the strongest match today. It gives you better produce quality and more flexible substitutions than quick-commerce baskets.',actions:[{label:'Open Rafiq Store',style:'background:var(--g2);color:var(--g)',on:'openStore("Rafiq Fresh Mandi")'},{label:'Draft sabzi order',style:'background:var(--au3);color:var(--au)',on:'quickOrder("Rafiq Fresh Mandi","Tomatoes, bhindi, dhania, bananas")'}]};
+  if(/milk|paneer|curd|dairy/.test(lower))return {who:'ai',text:'Fresh Dairy is the best fit for regular milk runs. It is reliable on the early route, and paneer quality is stronger than the bundled grocery option.',actions:[{label:'Open Fresh Dairy',style:'background:var(--b2);color:var(--b)',on:'openStore("Fresh Dairy")'},{label:'Draft dairy order',style:'background:var(--g2);color:var(--g)',on:'quickOrder("Fresh Dairy","2 milk, paneer 500g, curd 1kg")'}]};
+  if(/flower|puja|bouquet/.test(lower))return {who:'ai',text:'Seema Flower Corner is the best local choice for puja and next-morning flower drops.',actions:[{label:'Open flower store',style:'background:var(--r2);color:var(--r)',on:'openStore("Seema Flower Corner")'},{label:'Draft flower order',style:'background:var(--au3);color:var(--au)',on:'quickOrder("Seema Flower Corner","Temple flowers for tomorrow morning")'}]};
+  if(/cheap|budget|price|cheaper/.test(lower))return {who:'ai',text:'For best value, split the basket: use Sharma Store for staples and Rafiq Fresh Mandi for produce. That should beat a single app basket on both cost and quality.',actions:[{label:'Open Sharma Store',style:'background:var(--g2);color:var(--g)',on:'openStore("Sharma Store")'},{label:'Open mandi store',style:'background:var(--a2);color:var(--a)',on:'openStore("Rafiq Fresh Mandi")'}]};
+  if(/ramu|task|remind|pickup|pick up/.test(lower))return {who:'ai',text:'I can turn that into a staff task right away.',actions:[{label:'Create task for Ramu',style:'background:var(--g2);color:var(--g)',on:'aiCreateTask("Ramu Singh","Pick up dry cleaning from QuickPress")'},{label:'Open task manager',style:'background:var(--b2);color:var(--b)',on:'aiOpen("s-tasks","📋 Opening task manager")'}]};
+  if(/spend|expense|bill|money|grocery/.test(lower))return {who:'ai',text:'Grocery is one of the biggest tracked categories this month. I can take you to Expense Manager if you want to review the receipts.',actions:[{label:'Open expenses',style:'background:var(--au3);color:var(--au)',on:'aiOpen("s-fuel","💰 Opening expense manager")'},{label:'Back to orders',style:'background:var(--g2);color:var(--g)',on:'aiOrder("grocery","","🛒 Back to grocery ordering")'}]};
+  if(/who has not checked in|attendance|checked in|staff status/.test(lower))return {who:'ai',text:'Ramu Singh is the current exception. He has not checked in yet, and his schedule still shows a school pickup later today.',actions:[{label:'Open staff',style:'background:var(--b2);color:var(--b)',on:'aiOpen("s-staff","👤 Opening staff")'},{label:'Follow up task',style:'background:var(--v2);color:var(--v)',on:'aiCreateTask("Ramu Singh","Confirm arrival and today pickup schedule")'}]};
+  return {who:'ai',text:'I can help with local ordering, staff follow-ups, household spending, or routing you to the right screen. Try asking for a seller, a price comparison, or a task.'};
+}
+function rAi(){
+  var el=document.getElementById('aiMsgs');if(!el)return;
+  el.innerHTML=aiMsgs.map(function(m){
+    return '<div class="chatMsg '+m.who+'"><div class="who">'+(m.who==='ai'?'Assistant':'You')+'</div><div>'+m.text+'</div>'+(m.actions&&m.actions.length?'<div class="chatActs">'+m.actions.map(function(a){return '<button style="'+a.style+'" onclick="'+a.on+'">'+a.label+'</button>';}).join('')+'</div>':'')+'</div>';
+  }).join('');
+  el.scrollTop=el.scrollHeight;
+}
+
+// ═══ SERVICES ═══
+var svC='docs',dC='all',subC='all';
+function initScg(){var el=document.getElementById('scgEl');var r1='',r2='';SCATS.forEach(function(c,i){var h='<div class="sci'+(c[3]===svC&&i===0?' on':'')+'" onclick="sSv(\''+c[3]+'\')"><div class="sii">'+c[0]+'</div><div class="sitxt"><div class="sil">'+c[1]+'</div><div class="sid">'+c[2]+'</div></div></div>';if(i<8)r1+=h;else r2+=h;});el.innerHTML='<div class="scrow">'+r1+'</div><div class="scrow">'+r2+'</div>';}
+function sSv(c){svC=c;subC='all';dC='all';document.querySelectorAll('.sci').forEach(function(el){el.classList.remove('on');});document.querySelectorAll('.sci').forEach(function(el){var lbl=el.querySelector('.sil').textContent;var matches=false;SCATS.forEach(function(sc){if(sc[1]===lbl&&sc[3]===c)matches=true;});if(matches)el.classList.add('on');});buildSubMenu();rSv();}
+function buildSubMenu(){var dp=document.getElementById('docP');var menu=SUB_MENUS[svC];if(menu){dp.style.display='flex';dp.innerHTML=menu.map(function(m){return '<button class="dtb'+(m.k===(svC==='docs'?dC:subC)?' on':'')+'" data-dc="'+m.k+'" onclick="setSub(\''+m.k+'\')">'+m.l+'</button>';}).join('');}else{dp.style.display='none';}}
+function setSub(k){if(svC==='docs'){dC=k;}else{subC=k;}document.querySelectorAll('#docP .dtb').forEach(function(b){b.classList.toggle('on',b.dataset.dc===k);});rSv();}
+function sDc(c){dC=c;document.querySelectorAll('#docP .dtb').forEach(function(b){b.classList.toggle('on',b.dataset.dc===c);});rSv();}
+function rSv(q){q=q||'';var el=document.getElementById('svL');if(svC==='docs'){el.innerHTML=DOCS.filter(function(d){return(dC==='all'||d.c===dC)&&(!q||d.n.toLowerCase().indexOf(q)>-1||d.s.toLowerCase().indexOf(q)>-1);}).map(function(d){return '<div class="dce"><div class="dtop"><div class="da" style="background:'+d.b+'">'+d.i+'</div><div class="dinfo"><div class="dn">'+d.n+'</div><div class="ds">'+d.s+' · '+d.q+'</div></div></div><div class="dbot"><div class="dtags"><div class="dtag loc">📍 '+d.l+'</div><div class="dtag km">📏 '+dist(d.lt,d.ln)+' km</div><div class="dtag fee">💰 '+d.f+'</div></div><div class="dacts"><button class="cbtn wa" onclick="event.stopPropagation();T(\'💬 WhatsApp '+d.n+'\')">💬</button><button class="cbtn call" onclick="event.stopPropagation();T(\'📞 Calling '+d.n+'...\')">📞</button></div></div></div>';}).join('')||'<div style="text-align:center;padding:20px;color:var(--k4)">No results</div>';}else if(svC==='shops'){var shopCat=subC;el.innerHTML=SHOPS.filter(function(s){return shopCat==='all'||s.sc===shopCat;}).map(function(s){return '<div class="shc"><div class="sht" style="background:'+s.bg+'"><div class="shi" style="background:rgba(255,255,255,.6)">'+s.i+'</div><div style="flex:1"><div class="shn">'+s.n+'</div><div class="shd">'+s.d+' · '+s.l+' · ★'+s.r+'</div></div></div><div class="sha"><button class="shb" style="background:var(--au3);color:var(--au);flex:1;text-align:center" onclick="document.getElementById(\'msgTi\').textContent=\'💬 '+s.n+'\';openM(\'msg-m\')">💬 Order</button><button class="shb" style="background:var(--g2);color:var(--g)" onclick="T(\'📞\')">📞</button><button class="shb" style="background:var(--b2);color:var(--b)" onclick="T(\'WA\')">WA</button></div></div>';}).join('');}else{var items=SVCS[svC]||[];var filtered=items.filter(function(i){var mq=!q||i.n.toLowerCase().indexOf(q)>-1||i.t.toLowerCase().indexOf(q)>-1||i.d.toLowerCase().indexOf(q)>-1;var ms=subC==='all'||!i.sc||i.sc===subC;return mq&&ms;});el.innerHTML=filtered.map(function(i){return '<div class="stl" onclick="T(\'📞 '+i.n+'\')"><div class="si">'+i.i+'</div><div style="flex:1"><div class="sn">'+i.n+'</div><div class="sd">'+i.t+' · '+i.d+'</div></div><div class="sr"><div class="cb" onclick="event.stopPropagation();T(\'📞 '+i.n+'\')">📞</div></div></div>';}).join('')||'<div style="text-align:center;padding:20px;color:var(--k4)">No services in this filter</div>';}}
+function fSv(v){rSv(v.toLowerCase());}
+
+// ═══ TASK MANAGER ═══
+var tType='me',tFilt='all',tTime='all',editId=null;
+function rTasks(){
+  var me=document.getElementById('tgMe'),oth=document.getElementById('tgOth');
+  me.style.background=tType==='me'?'var(--k)':'var(--w)';me.style.color=tType==='me'?'#fff':'var(--k3)';
+  oth.style.background=tType==='staff'?'var(--k)':'var(--w)';oth.style.color=tType==='staff'?'#fff':'var(--k3)';
+  var fam=document.getElementById('tgFam');
+  fam.style.background=tType==='family'?'var(--k)':'var(--w)';fam.style.color=tType==='family'?'#fff':'var(--k3)';
+  // Update badge counts
+  var mDue=tasks.filter(function(t){return t.type==='me'&&t.status==='due';}).length;
+  var sDue=tasks.filter(function(t){return t.type==='staff'&&t.status==='due';}).length;
+  var fDue=tasks.filter(function(t){return t.type==='family'&&t.status==='due';}).length;
+  document.getElementById('tgMeB').textContent=mDue;
+  document.getElementById('tgOthB').textContent=sDue;
+  document.getElementById('tgFamB').textContent=fDue;
+  var fEl=document.getElementById('tkF');
+  fEl.innerHTML=['all','due','done','dropped','cancelled'].map(function(s){var icons={all:'📋',due:'🔴',done:'✅',dropped:'❌',cancelled:'🚫'};return '<button class="ptb'+(tFilt===s?' on':'')+'" onclick="tFilt=\''+s+'\';rTasks()">'+icons[s]+' '+(s==='all'?'All':s.charAt(0).toUpperCase()+s.slice(1))+'</button>';}).join('');
+  var tEl=document.getElementById('tkT');
+  tEl.innerHTML=['all','today','tomorrow','week','month'].map(function(s){var labels={all:'All Time',today:'Today',tomorrow:'Tomorrow',week:'This Week',month:'This Month'};return '<button class="ptb'+(tTime===s?' on':'')+'" onclick="tTime=\''+s+'\';rTasks()">'+labels[s]+'</button>';}).join('');
+  var ft=tasks.filter(function(t){return t.type===tType;});
+  if(tFilt!=='all')ft=ft.filter(function(t){return t.status===tFilt;});
+  var now=new Date('2026-03-25');
+  if(tTime==='today')ft=ft.filter(function(t){return t.dt==='2026-03-25';});
+  else if(tTime==='tomorrow')ft=ft.filter(function(t){return t.dt==='2026-03-26';});
+  else if(tTime==='week'){ft=ft.filter(function(t){var d=new Date(t.dt);return d>=now&&d<=new Date('2026-03-31');});}
+  else if(tTime==='month'){ft=ft.filter(function(t){return t.dt.startsWith('2026-03');});}
+  var all=tasks.filter(function(t){return t.type===tType;});
+  var sumEl=document.getElementById('tkSum');
+  sumEl.innerHTML='<div class="sumc"><div class="sv" style="color:var(--a)">'+all.filter(function(t){return t.status==='due';}).length+'</div><div class="sl">Due</div></div><div class="sumc"><div class="sv" style="color:var(--g)">'+all.filter(function(t){return t.status==='done';}).length+'</div><div class="sl">Done</div></div><div class="sumc"><div class="sv" style="color:var(--r)">'+all.filter(function(t){return t.status==='dropped'||t.status==='cancelled';}).length+'</div><div class="sl">Closed</div></div><div class="sumc"><div class="sv" style="color:var(--b)">'+all.length+'</div><div class="sl">Total</div></div>';
+  var lEl=document.getElementById('tkL');
+  lEl.innerHTML=ft.map(function(t){return tkCard(t);}).join('')||'<div style="text-align:center;padding:30px;color:var(--k4);font-size:12px">No tasks match filters</div>';
+  uC();
+}
+function tkCard(t){
+  var c=t.status==='done'?'done':t.status==='dropped'||t.status==='cancelled'?'dropped':'';
+  var priTxt=t.pri==='urg'?'🔴 Urgent':t.pri==='imp'?'🟡 Important':'🟢 Normal';
+  var acts='';
+  if(t.status==='due')acts='<div class="tacts"><button style="background:var(--g3);color:var(--g)" onclick="event.stopPropagation();chS('+t.id+',\'done\')">✅</button><button style="background:var(--r3);color:var(--r)" onclick="event.stopPropagation();chS('+t.id+',\'dropped\')">❌</button><button style="background:var(--bg3);color:var(--k3)" onclick="event.stopPropagation();chS('+t.id+',\'cancelled\')">🚫</button><button style="background:var(--b2);color:var(--b)" onclick="event.stopPropagation();openEdit('+t.id+')">✏️</button><button style="background:var(--r2);color:var(--r)" onclick="event.stopPropagation();delDirectly('+t.id+')">🗑️</button></div>';
+  else acts='<div class="tacts"><button style="background:var(--a2);color:var(--a)" onclick="event.stopPropagation();chS('+t.id+',\'due\')">↩️</button><button style="background:var(--b2);color:var(--b)" onclick="event.stopPropagation();openEdit('+t.id+')">✏️</button><button style="background:var(--r2);color:var(--r)" onclick="event.stopPropagation();delDirectly('+t.id+')">🗑️</button></div>';
+  return '<div class="ti2"><div class="tc '+c+'" onclick="event.stopPropagation();chS('+t.id+',\''+(t.status==='due'?'done':'due')+'\')" style="cursor:pointer">'+(c==='done'?'✓':c==='dropped'?'✗':'')+'</div><div style="flex:1"><div class="tt'+(c?' x':'')+'">'+t.desc+'</div><div class="tm">'+(t.type==='staff'?t.to+' · ':'')+t.dt+'</div>'+acts+'</div><div class="tp '+t.pri+'">'+priTxt+'</div></div>';
+}
+function openEdit(id){
+  editId=id;var t=tasks.filter(function(x){return x.id===id;})[0];if(!t)return;
+  document.getElementById('edDe').value=t.desc;
+  document.getElementById('edDt').value=t.dt;
+  document.getElementById('edPri').value=t.pri;
+  document.getElementById('edSt').value=t.status;
+  var sel=document.getElementById('edTo');
+  if(t.type==='me'){sel.innerHTML='<option>Me</option>';}
+  else{sel.innerHTML=stf.map(function(s){return '<option'+(s.n===t.to?' selected':'')+'>'+s.n+'</option>';}).join('');}
+  openM('edit-m');
+}
+function saveEdit(){
+  if(!editId)return;var t=tasks.filter(function(x){return x.id===editId;})[0];if(!t)return;
+  t.desc=document.getElementById('edDe').value;
+  t.dt=document.getElementById('edDt').value;
+  t.pri=document.getElementById('edPri').value;
+  t.status=document.getElementById('edSt').value;
+  t.to=document.getElementById('edTo').value;
+  clD('edit-m');rTasks();rSt();T('✅ Task updated');
+}
+function delTask(){
+  if(!editId)return;
+  tasks=tasks.filter(function(t){return t.id!==editId;});
+  clD('edit-m');rTasks();rSt();T('🗑️ Task deleted');
+}
+function delDirectly(id){
+  tasks=tasks.filter(function(t){return t.id!==id;});
+  rTasks();rSt();T('🗑️ Deleted');
+}
+function addMyTk(){
+  var d=document.getElementById('mtDe').value;if(!d){T('⚠️ Add description');return;}
+  tasks.push({id:Date.now(),to:'Me',desc:d,pri:'nor',when:'Today',dt:document.getElementById('mtDt').value||'2026-03-25',status:'due',type:'me'});
+  document.getElementById('mtDe').value='';clD('mytask-m');rTasks();T('✅ My task created');
+}
+function addFamTk(){
+  var d=document.getElementById('ftDe').value;if(!d){T('⚠️ Add description');return;}
+  tasks.push({id:Date.now(),to:document.getElementById('ftTo').value,desc:d,pri:'nor',when:'Today',dt:document.getElementById('ftDt').value||'2026-03-25',status:'due',type:'family'});
+  document.getElementById('ftDe').value='';clD('famtask-m');rTasks();T('✅ Circle task created');
+}
+
+// ═══ CONNECTIONS ═══
+function rCircle(){
+  var bar=document.getElementById('circleBar');
+  if(!bar)return;
+  var active=connections.filter(function(c){return c.status==='active';});
+  var pending=connections.filter(function(c){return c.status==='pending_in';});
+  bar.innerHTML=active.map(function(c){
+    return '<div style="flex-shrink:0;text-align:center;cursor:pointer;width:52px" onclick="T(\'📞 '+c.name+'\')"><div style="width:42px;height:42px;border-radius:50%;background:'+c.bg+';display:flex;align-items:center;justify-content:center;font-size:16px;margin:0 auto 3px;border:2px solid '+c.c+'">'+c.ico+'</div><div style="font-size:8px;font-weight:600;color:var(--k3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+c.name.split(' ')[0]+'</div><div style="font-size:7px;color:var(--k4)">'+c.rel+'</div></div>';
+  }).join('')+(pending.length?'<div style="flex-shrink:0;text-align:center;cursor:pointer;width:52px" onclick="openM(\'conn-m\')"><div style="width:42px;height:42px;border-radius:50%;background:var(--r2);display:flex;align-items:center;justify-content:center;font-size:14px;margin:0 auto 3px;border:2px dashed var(--r);animation:pu 2s infinite">'+pending.length+'</div><div style="font-size:8px;font-weight:700;color:var(--r)">Pending</div></div>':'')+'<div style="flex-shrink:0;text-align:center;cursor:pointer;width:52px" onclick="openM(\'addconn-m\')"><div style="width:42px;height:42px;border-radius:50%;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:16px;margin:0 auto 3px;border:2px dashed var(--bd2)">+</div><div style="font-size:8px;font-weight:600;color:var(--k4)">Add</div></div>';
+}
+function rConnList(){
+  var el=document.getElementById('connList');
+  var active=connections.filter(function(c){return c.status==='active';});
+  el.innerHTML=active.map(function(c){
+    return '<div style="background:var(--w);border:1.5px solid var(--bd);border-radius:10px;padding:10px 12px;margin-bottom:6px;display:flex;align-items:center;gap:10px;box-shadow:var(--sh)"><div style="width:40px;height:40px;border-radius:11px;background:'+c.bg+';display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">'+c.ico+'</div><div style="flex:1;min-width:0"><div style="font-size:12px;font-weight:800">'+c.name+'</div><div style="font-size:9.5px;color:var(--k3)">'+c.role+' · '+c.rel+' · '+c.phone+'</div></div><div style="display:flex;gap:4px;flex-shrink:0"><button style="width:28px;height:28px;border-radius:7px;background:var(--g2);border:none;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center" onclick="T(\'📞 '+c.name+'\')">📞</button><button style="width:28px;height:28px;border-radius:7px;background:var(--r2);border:none;font-size:11px;cursor:pointer;display:flex;align-items:center;justify-content:center" onclick="startDisc(\''+c.id+'\')">🔗</button></div></div>';
+  }).join('');
+  // Pending
+  var pend=document.getElementById('pendingConn');
+  var pin=connections.filter(function(c){return c.status==='pending_in';});
+  var pout=connections.filter(function(c){return c.status==='pending_out';});
+  var ph='';
+  if(pin.length){ph+='<div style="font-size:9px;color:var(--k4);text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin-bottom:6px">📩 Incoming Requests</div>';pin.forEach(function(c){ph+='<div style="background:var(--au3);border:1.5px solid var(--au4);border-radius:10px;padding:10px 12px;margin-bottom:6px;display:flex;align-items:center;gap:10px"><div style="width:36px;height:36px;border-radius:10px;background:'+c.bg+';display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">'+c.ico+'</div><div style="flex:1"><div style="font-size:12px;font-weight:700">'+c.name+'</div><div style="font-size:9px;color:var(--k3)">Wants to connect as '+c.rel+'</div></div><div style="display:flex;gap:4px"><button style="padding:6px 10px;border-radius:6px;background:var(--g);color:#fff;border:none;font-size:9px;font-weight:700;cursor:pointer;font-family:Manrope" onclick="approveConn(\''+c.id+'\')">✅ Accept</button><button style="padding:6px 8px;border-radius:6px;background:var(--r2);color:var(--r);border:none;font-size:9px;font-weight:700;cursor:pointer;font-family:Manrope" onclick="rejectConn(\''+c.id+'\')">✗</button></div></div>';});}
+  if(pout.length){ph+='<div style="font-size:9px;color:var(--k4);text-transform:uppercase;letter-spacing:1.5px;font-weight:700;margin:8px 0 6px">📤 Sent Requests · Awaiting Approval</div>';pout.forEach(function(c){ph+='<div style="background:var(--bg2);border:1.5px solid var(--bd);border-radius:10px;padding:10px 12px;margin-bottom:6px;display:flex;align-items:center;gap:10px;opacity:.7"><div style="width:36px;height:36px;border-radius:10px;background:'+c.bg+';display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">'+c.ico+'</div><div style="flex:1"><div style="font-size:12px;font-weight:700">'+c.name+'</div><div style="font-size:9px;color:var(--k4)">'+c.role+' · ⏳ Waiting for approval</div></div></div>';});}
+  pend.innerHTML=ph;
+}
+function sendConn(){
+  var ph=document.getElementById('cnPh').value;var nm=document.getElementById('cnNm').value;
+  if(!ph||!nm){T('⚠️ Fill phone & name');return;}
+  var rel='Family';document.querySelectorAll('#cnRel span').forEach(function(s){if(s.classList.contains('sel'))rel=s.textContent.split(' ').slice(1).join(' ')||s.textContent;});
+  connections.push({id:'c'+Date.now(),name:nm,phone:ph,role:rel,rel:rel,status:'pending_out',ico:'👤',bg:'var(--bg2)',c:'var(--k4)'});
+  document.getElementById('cnPh').value='';document.getElementById('cnNm').value='';
+  clD('addconn-m');T('📩 Request sent to '+nm+'! Awaiting approval.');rCircle();
+}
+function approveConn(id){
+  connections.forEach(function(c){if(c.id===id)c.status='active';});
+  rConnList();rCircle();T('✅ Connection approved!');
+}
+function rejectConn(id){
+  connections=connections.filter(function(c){return c.id!==id;});
+  rConnList();rCircle();T('❌ Request declined');
+}
+function startDisc(id){
+  discId=id;var c=connections.filter(function(x){return x.id===id;})[0];
+  if(c)document.getElementById('discName').textContent=c.name;
+  openM('disc-m');
+}
+function confirmDisc(){
+  if(discId){connections.forEach(function(c){if(c.id===discId)c.status='dormant';});discId=null;}
+  clD('disc-m');clD('conn-m');rConnList();rCircle();T('🔗 Connection removed');
+}
+
+// ═══ STAFF ═══
+var stC='people',stFilt='7d',stCatF='all';
+function sSt(c){stC=c;document.querySelectorAll('#stP .ptb').forEach(function(b){b.classList.toggle('on',b.dataset.st===c);});rSt();}
+function rSt(){var el=document.getElementById('stL');if(stC==='people'){
+var stCatHtml='<div style="display:flex;gap:0;padding:0 16px;margin-bottom:8px"><button style="flex:1;padding:8px;border:1.5px solid var(--bd2);border-radius:8px 0 0 8px;font-size:10.5px;font-weight:800;cursor:pointer;font-family:\'Manrope\';background:'+(stCatF==='all'?'var(--k)':'var(--w)')+';color:'+(stCatF==='all'?'#fff':'var(--k3)')+';border-right:none" onclick="stCatF=\'all\';rSt()">👥 All Staff</button><button style="flex:1;padding:8px;border:1.5px solid var(--bd2);font-size:10.5px;font-weight:800;cursor:pointer;font-family:\'Manrope\';background:'+(stCatF==='personal'?'var(--k)':'var(--w)')+';color:'+(stCatF==='personal'?'#fff':'var(--k3)')+'" onclick="stCatF=\'personal\';rSt()">🏠 Personal</button><button style="flex:1;padding:8px;border:1.5px solid var(--bd2);border-radius:0 8px 8px 0;font-size:10.5px;font-weight:800;cursor:pointer;font-family:\'Manrope\';background:'+(stCatF==='official'?'var(--k)':'var(--w)')+';color:'+(stCatF==='official'?'#fff':'var(--k3)')+';border-left:none" onclick="stCatF=\'official\';rSt()">🏢 Official</button></div>';
+var filtStf=stCatF==='all'?stf:stf.filter(function(s){return s.cat===stCatF;});
+el.innerHTML=stCatHtml+filtStf.map(function(s){var att=s.att.map(function(a){return '<div class="d '+(a===1?'p':a===0?'a':'l')+'">'+(a===1?'✓':a===0?'✗':'L')+'</div>';}).join('');var due=tasks.filter(function(t){return t.to===s.n&&t.status==='due';}).length;var done=tasks.filter(function(t){return t.to===s.n&&t.status==='done';}).length;var cancelled=tasks.filter(function(t){return t.to===s.n&&t.status==='cancelled';}).length;return '<div class="stce"><div class="stt"><div class="sav" style="background:'+s.b+'">'+s.i+'</div><div style="flex:1"><div class="snm">'+s.n+'</div><div class="srl">'+s.r+' · '+s.sch+' · '+s.sal+'/mo</div></div></div><div class="stags"><div class="stag" style="background:var(--a2);color:var(--a)">'+due+' due</div><div class="stag" style="background:var(--g2);color:var(--g)">'+done+' done</div>'+(cancelled?'<div class="stag" style="background:var(--r2);color:var(--r)">'+cancelled+' cancel</div>':'')+'</div><div style="font-size:7.5px;color:var(--k4);font-weight:700;margin-bottom:2px">ATTENDANCE</div><div class="att">'+att+'</div><div class="sacts"><button class="sb" style="background:var(--v2);color:var(--v)" onclick="document.getElementById(\'vTi\').textContent=\'🎙️ → '+s.n+'\';openM(\'voice-m\')">🎙️</button><button class="sb" style="background:var(--b2);color:var(--b)" onclick="openM(\'task-m\')">📋</button><button class="sb" style="background:var(--g2);color:var(--g)" onclick="T(\'📞 '+s.n+'\')">📞</button><button class="sb" style="background:var(--a2);color:var(--a)" onclick="T(\'💰\')">💰</button><button class="sb" style="background:var(--r2);color:var(--r)" onclick="T(\'🚫\')">🚫</button></div></div>';}).join('');}else if(stC==='tasks'){var html='<div style="padding:0 16px;margin-bottom:6px;display:flex;gap:4px"><button class="btn pri" onclick="openM(\'task-m\')" style="margin:0;flex:1;font-size:11px">+ New Task</button></div>';html+='<div class="PT" style="margin-bottom:6px"><button class="ptb'+(stFilt==='all'?' on':'')+'" onclick="stFilt=\'all\';rSt()">All</button><button class="ptb'+(stFilt==='due'?' on':'')+'" onclick="stFilt=\'due\';rSt()">🔴 Due</button><button class="ptb'+(stFilt==='done'?' on':'')+'" onclick="stFilt=\'done\';rSt()">✅ Done</button><button class="ptb'+(stFilt==='dropped'?' on':'')+'" onclick="stFilt=\'dropped\';rSt()">❌ Dropped</button><button class="ptb'+(stFilt==='cancelled'?' on':'')+'" onclick="stFilt=\'cancelled\';rSt()">🚫 Cancelled</button><button class="ptb'+(stFilt==='7d'?' on':'')+'" onclick="stFilt=\'7d\';rSt()">7 Days</button><button class="ptb'+(stFilt==='30d'?' on':'')+'" onclick="stFilt=\'30d\';rSt()">30 Days</button></div>';var ft=tasks;if(stFilt==='due'||stFilt==='done'||stFilt==='dropped'||stFilt==='cancelled')ft=tasks.filter(function(t){return t.status===stFilt;});else if(stFilt==='7d'){var d7=new Date();d7.setDate(d7.getDate()-7);ft=tasks.filter(function(t){return new Date(t.dt)>=d7;});}else if(stFilt==='30d'){var d30=new Date();d30.setDate(d30.getDate()-30);ft=tasks.filter(function(t){return new Date(t.dt)>=d30;});}html+=ft.map(function(t){return tH(t);}).join('');el.innerHTML=html;}else{var totalSal=0;stf.forEach(function(s){totalSal+=parseInt(s.sal.replace(/[₹,]/g,''));});var rhtml='<div style="padding:0 16px;margin-bottom:8px"><div style="font-family:\'Crimson Pro\',serif;font-size:17px;font-weight:700;margin-bottom:10px">📊 Staff Report</div>';
+rhtml+='<div style="background:var(--w);border:1.5px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:10px;box-shadow:var(--sh)"><div style="font-size:10px;color:var(--k4);text-transform:uppercase;font-weight:700;letter-spacing:1px;margin-bottom:8px">Attendance Overview</div>';
+stf.forEach(function(s){var p=s.att.filter(function(a){return a===1;}).length;var ab=s.att.filter(function(a){return a===0;}).length;var lv=s.att.filter(function(a){return a===2;}).length;var pct=Math.round(p/s.att.length*100);rhtml+='<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px"><div style="font-size:11px;font-weight:700">'+s.i+' '+s.n+'</div><div style="font-size:10px;font-weight:800;color:'+(pct>80?'var(--g)':pct>60?'var(--a)':'var(--r)')+'">'+pct+'%</div></div><div style="display:flex;height:14px;border-radius:4px;overflow:hidden;background:var(--bg2)"><div style="width:'+Math.round(p/s.att.length*100)+'%;background:var(--g);border-radius:4px 0 0 4px"></div><div style="width:'+Math.round(lv/s.att.length*100)+'%;background:var(--a)"></div><div style="width:'+Math.round(ab/s.att.length*100)+'%;background:var(--r);border-radius:0 4px 4px 0"></div></div><div style="display:flex;gap:8px;margin-top:2px;font-size:8px;color:var(--k4)"><span>✅ '+p+' present</span><span>🟡 '+lv+' leave</span><span>❌ '+ab+' absent</span></div></div>';});
+rhtml+='</div>';
+rhtml+='<div style="background:var(--w);border:1.5px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:10px;box-shadow:var(--sh)"><div style="font-size:10px;color:var(--k4);text-transform:uppercase;font-weight:700;letter-spacing:1px;margin-bottom:8px">Task Completion</div>';
+stf.forEach(function(s){var td=tasks.filter(function(t){return t.to===s.n&&t.status==='done';}).length;var tt=tasks.filter(function(t){return t.to===s.n&&t.type==='staff';}).length;var pct=tt>0?Math.round(td/tt*100):0;rhtml+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div style="width:60px;font-size:10px;font-weight:600;text-align:right">'+s.n.split(' ')[0]+'</div><div style="flex:1;height:18px;background:var(--bg2);border-radius:5px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,var(--b),var(--g));border-radius:5px;display:flex;align-items:center;padding-left:6px;font-size:8px;font-weight:800;color:#fff">'+td+'/'+tt+'</div></div><div style="width:30px;font-size:10px;font-weight:800;color:'+(pct>70?'var(--g)':'var(--a)')+'">'+pct+'%</div></div>';});
+rhtml+='</div>';
+rhtml+='<div style="background:var(--w);border:1.5px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:10px;box-shadow:var(--sh)"><div style="font-size:10px;color:var(--k4);text-transform:uppercase;font-weight:700;letter-spacing:1px;margin-bottom:8px">Monthly Salary</div><div style="font-family:\'Crimson Pro\',serif;font-size:22px;font-weight:700;color:var(--au);margin-bottom:8px">₹'+totalSal.toLocaleString()+'<span style="font-size:12px;color:var(--k4)"> /month</span></div>';
+stf.forEach(function(s){var sal=parseInt(s.sal.replace(/[₹,]/g,''));var pct=Math.round(sal/totalSal*100);rhtml+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><div style="width:60px;font-size:10px;font-weight:600;text-align:right">'+s.n.split(' ')[0]+'</div><div style="flex:1;height:16px;background:var(--bg2);border-radius:4px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:var(--au);border-radius:4px;display:flex;align-items:center;padding-left:6px;font-size:8px;font-weight:800;color:#fff">'+s.sal+'</div></div></div>';});
+rhtml+='</div></div><div style="padding:0 16px"><button class="btn pri" onclick="T(\'📥 Downloading...\')">📥 Download Report</button></div>';el.innerHTML=rhtml;}uC();}
+function tH(t){var c=t.status==='done'?'done':t.status==='dropped'||t.status==='cancelled'?'dropped':'';var acts='';if(t.status==='due')acts='<div class="tacts"><button style="background:var(--g3);color:var(--g)" onclick="event.stopPropagation();chS('+t.id+',\'done\')">✅</button><button style="background:var(--r3);color:var(--r)" onclick="event.stopPropagation();chS('+t.id+',\'dropped\')">❌</button><button style="background:var(--bg3);color:var(--k3)" onclick="event.stopPropagation();chS('+t.id+',\'cancelled\')">🚫</button></div>';else acts='<div class="tacts"><button style="background:var(--a2);color:var(--a)" onclick="event.stopPropagation();chS('+t.id+',\'due\')">↩️</button></div>';return '<div class="ti2"><div class="tc '+c+'" onclick="event.stopPropagation();chS('+t.id+',\''+(t.status==='due'?'done':'due')+'\')" style="cursor:pointer">'+(c==='done'?'✓':c==='dropped'?'✗':'')+'</div><div style="flex:1"><div class="tt'+(c?' x':'')+'">'+t.desc+'</div><div class="tm">'+t.to+' · '+t.when+' · '+t.dt+'</div>'+acts+'</div><div class="tp '+t.pri+'">'+(t.pri==='urg'?'🔴':t.pri==='imp'?'🟡':'🟢')+'</div></div>';}
+function chS(id,s){tasks.forEach(function(t){if(t.id===id)t.status=s;});rSt();if(document.getElementById('s-tasks').classList.contains('on'))rTasks();T(s==='done'?'✅ Done':s==='dropped'?'❌ Dropped':s==='cancelled'?'🚫 Cancelled':'↩️ Reopened');}
+function addTk(){var d=document.getElementById('tDe').value;if(!d){T('⚠️ Add description');return;}tasks.push({id:Date.now(),to:document.getElementById('tTo').value,desc:d,pri:'nor',when:'Today',dt:document.getElementById('tDt').value||'2026-03-25',status:'due',type:'staff'});document.getElementById('tDe').value='';clD('task-m');rSt();rTasks();T('✅ Created');}
+function addSf(){var nm=document.getElementById('an').value,rl=document.getElementById('ar').value,ph=document.getElementById('ap').value;if(!nm||!rl||!ph){T('⚠️ Fill fields');return;}var ic={Driver:'🚗',Maid:'👩',Cook:'👨‍🍳',Cleaner:'🧹',Nanny:'👶',Tutor:'📚',Other:'👤'};stf.push({n:nm,r:rl,p:ph,sal:'₹'+(document.getElementById('asal').value||'0'),hrs:'TBD',sch:'Full-time',i:ic[rl]||'👤',b:'var(--g2)',att:Array(25).fill(1)});document.getElementById('an').value='';clD('addst-m');rSt();T('✅ Added');}
+
+// ═══ FUEL ═══
+// === FUEL ===
+// === EXPENSE MANAGER ===
+var expCatF='all',expWhoF='all';
+function togFuelFields(){var ff=document.getElementById('fuelFields');var sel='';document.querySelectorAll('#exCatSel span').forEach(function(s){if(s.classList.contains('sel'))sel=s.textContent;});ff.style.display=sel.indexOf('Fuel')>-1?'block':'none';
+var photoMap={
+'Fuel':['📸','Receipt/Bill','⛽','Pump Display','🔢','Odometer'],
+'Grocery':['🧾','Shopping Bill','🛒','Items Bought','🏪','Shop Front'],
+'Household':['🧾','Purchase Bill','🏠','Item Photo','📦','Packaging'],
+'Medical':['💊','Prescription','🧾','Medical Bill','🏥','Medicine'],
+'Education':['🧾','Fee Receipt','📚','ID/Card','🏫','Institute'],
+'Repair':['🧾','Service Bill','🔧','Before/After','👷','Technician'],
+'Maintenance':['🧾','Building Bill','🏢','Receipt Photo','📱','Payment Proof'],
+'Utility':['⚡','Utility Bill','📱','Payment Screenshot','🔌','Meter Reading'],
+'Other':['🧾','Receipt','📷','Photo Proof','📎','Supporting']
+};
+var cat=sel.replace(/^[^\s]+ /,'');var pm=photoMap[cat]||photoMap['Other'];
+var p1=document.getElementById('fPhoto1');var p2=document.getElementById('fPhoto2');var p3=document.getElementById('fPhoto3');
+if(p1&&p1.style.borderStyle!=='solid'){p1.innerHTML='<div style="font-size:20px">'+pm[0]+'</div><div style="font-size:8.5px;color:var(--k3);font-weight:700">'+pm[1]+'</div>';p1.onclick=function(){simPhoto("fPhoto1",pm[0],pm[1]);};}
+if(p2&&p2.style.borderStyle!=='solid'){p2.innerHTML='<div style="font-size:20px">'+pm[2]+'</div><div style="font-size:8.5px;color:var(--k3);font-weight:700">'+pm[3]+'</div>';p2.onclick=function(){simPhoto("fPhoto2",pm[2],pm[3]);};}
+if(p3&&p3.style.borderStyle!=='solid'){p3.innerHTML='<div style="font-size:20px">'+pm[4]+'</div><div style="font-size:8.5px;color:var(--k3);font-weight:700">'+pm[5]+'</div>';p3.onclick=function(){simPhoto("fPhoto3",pm[4],pm[5]);};}
+}
+function rFuel(){
+  var catIcons={fuel:'⛽',grocery:'🛒',household:'🏠',medical:'🏥',education:'📚',repair:'🔧',maintenance:'🏢',utility:'⚡',other:'📦'};
+  var catNames={fuel:'Fuel',grocery:'Grocery',household:'Household',medical:'Medical',education:'Education',repair:'Repair',maintenance:'Maint.',utility:'Utility',other:'Other'};
+  var whoNames={self:'👤 Self',driver:'🚗 Driver',maid:'👩 Maid',cook:'👨‍🍳 Cook',family:'👨‍👩‍👧 Family'};
+  // Category filter pills
+  var cEl=document.getElementById('expCat');
+  cEl.innerHTML='<button class="ptb'+(expCatF==='all'?' on':'')+'" onclick="expCatF=\'all\';rFuel()">📊 All</button>'+Object.keys(catIcons).map(function(k){return '<button class="ptb'+(expCatF===k?' on':'')+'" onclick="expCatF=\''+k+'\';rFuel()">'+catIcons[k]+' '+catNames[k]+'</button>';}).join('');
+  // Who filter pills
+  var wEl=document.getElementById('expWho');
+  wEl.innerHTML='<button class="ptb'+(expWhoF==='all'?' on':'')+'" onclick="expWhoF=\'all\';rFuel()">All</button><button class="ptb'+(expWhoF==='self'?' on':'')+'" onclick="expWhoF=\'self\';rFuel()">👤 Self</button><button class="ptb'+(expWhoF==='staff'?' on':'')+'" onclick="expWhoF=\'staff\';rFuel()">👥 Staff</button><button class="ptb'+(expWhoF==='family'?' on':'')+'" onclick="expWhoF=\'family\';rFuel()">👨‍👩‍👧 Family</button>';
+  // Filter
+  var fr=receipts.slice();
+  if(expCatF!=='all')fr=fr.filter(function(r){return r.cat===expCatF;});
+  if(expWhoF==='self')fr=fr.filter(function(r){return r.who==='self';});
+  else if(expWhoF==='staff')fr=fr.filter(function(r){return r.who==='driver'||r.who==='maid'||r.who==='cook';});
+  else if(expWhoF==='family')fr=fr.filter(function(r){return r.who==='family';});
+  var total=fr.reduce(function(a,r){return a+r.amt;},0);
+  // Hero stats
+  var hEl=document.getElementById('fHero');
+  var selfT=fr.filter(function(r){return r.who==='self';}).reduce(function(a,r){return a+r.amt;},0);
+  var staffT=fr.filter(function(r){return r.who!=='self'&&r.who!=='family';}).reduce(function(a,r){return a+r.amt;},0);
+  var catBreak='';
+  var cats={};fr.forEach(function(r){if(!cats[r.cat])cats[r.cat]=0;cats[r.cat]+=r.amt;});
+  Object.keys(cats).forEach(function(c){catBreak+='<div style="display:flex;justify-content:space-between;font-size:10px;padding:2px 0"><span style="color:var(--k3)">'+(catIcons[c]||'📦')+' '+(catNames[c]||c)+'</span><span style="font-weight:700">₹'+cats[c].toLocaleString()+'</span></div>';});
+  hEl.innerHTML='<div class="fhero"><div class="ft">💰 March 2026 Expenses</div><div class="fa">₹'+total.toLocaleString()+' <small>· '+fr.length+' entries</small></div><div style="display:flex;gap:6px;margin-top:8px"><div style="flex:1;text-align:center;padding:6px;border-radius:6px;background:rgba(255,255,255,.5)"><div style="font-size:13px;font-weight:800;color:var(--b)">₹'+selfT.toLocaleString()+'</div><div style="font-size:7px;color:var(--k4);text-transform:uppercase;font-weight:600">Self</div></div><div style="flex:1;text-align:center;padding:6px;border-radius:6px;background:rgba(255,255,255,.5)"><div style="font-size:13px;font-weight:800;color:var(--v)">₹'+staffT.toLocaleString()+'</div><div style="font-size:7px;color:var(--k4);text-transform:uppercase;font-weight:600">Staff</div></div></div><div style="margin-top:8px;padding:8px;background:rgba(255,255,255,.4);border-radius:6px">'+catBreak+'</div></div>';
+  // List
+  var el=document.getElementById('fuelL');
+  el.innerHTML=fr.sort(function(a,b){return b.dt.localeCompare(a.dt);}).map(function(r){
+    var stCol=r.st==='verified'?'var(--g2);color:var(--g)':r.st==='claimed'?'var(--b2);color:var(--b)':'var(--a2);color:var(--a)';
+    var stTxt=r.st==='verified'?'✓ OK':r.st==='claimed'?'📧 Claim':'⏳ Pend';
+    var whoLbl=whoNames[r.who]||r.who;
+    var catLbl=(catIcons[r.cat]||'📦')+' '+(catNames[r.cat]||r.cat);
+    var vn=r.veh?vehicles.filter(function(x){return x.id===r.veh;})[0]:null;
+    var line2=r.dt+' · '+r.by+(r.odo?' · '+r.odo+'km':'')+(vn?' · '+vn.ico:'');
+    return '<div class="frc"><div class="fsel'+(r.sel?' on':'')+'" onclick="togSel(\''+r.id+'\')">'+(r.sel?'✓':'')+'</div><div class="fri" onclick="T(\'📸 '+r.id+' · '+(r.photos||0)+' photos\')">📸</div><div style="flex:1;min-width:0"><div class="frn">'+(r.desc||'Expense')+'</div><div class="frd">'+line2+'</div><div style="display:flex;gap:3px;margin-top:3px;flex-wrap:wrap"><span style="font-size:7.5px;padding:2px 5px;background:var(--au3);color:var(--au);border-radius:4px;font-weight:700">'+catLbl+'</span><span style="font-size:7.5px;padding:2px 5px;background:var(--b2);color:var(--b);border-radius:4px;font-weight:700">'+whoLbl+'</span>'+(r.photos?'<span style="font-size:7.5px;padding:2px 5px;background:var(--bg2);color:var(--k3);border-radius:4px;font-weight:600">📸'+r.photos+'</span>':'')+(r.loc?'<span style="font-size:7.5px;padding:2px 5px;background:var(--bg2);color:var(--k3);border-radius:4px;font-weight:600">📍</span>':'')+'<div class="frs" style="background:'+stCol+'">'+stTxt+'</div></div></div><div class="fra">₹'+r.amt.toLocaleString()+'</div></div>';
+  }).join('')||'<div style="text-align:center;padding:20px;color:var(--k4);font-size:11px">No expenses match filters</div>';
+  uClaim();
+  var fve=document.getElementById('fVe');
+  if(fve)fve.innerHTML=vehicles.map(function(v){return '<option value="'+v.id+'">'+v.ico+' '+v.name+' ('+v.reg+')</option>';}).join('');
+}
+function togSel(id){receipts.forEach(function(r){if(r.id===id)r.sel=!r.sel;});rFuel();}
+function simPhoto(id,ico,label){
+  var el=document.getElementById(id);
+  el.style.background='var(--g2)';el.style.borderColor='var(--g)';el.style.borderStyle='solid';
+  el.innerHTML='<div style="font-size:20px">✅</div><div style="font-size:8.5px;color:var(--g);font-weight:700">'+label+'</div>';
+  T('📸 '+label+' captured!');
+}
+function captureLoc(){
+  var txt=document.getElementById('fLocTxt');var coord=document.getElementById('fLocCoord');var st=document.getElementById('fLocStatus');
+  txt.textContent='Fetching...';txt.style.color='var(--b)';st.textContent='⏳';
+  if(navigator.geolocation){
+    navigator.geolocation.getCurrentPosition(function(pos){
+      txt.textContent='📍 Location captured';txt.style.color='var(--g)';
+      coord.textContent=pos.coords.latitude.toFixed(6)+', '+pos.coords.longitude.toFixed(6)+' · '+new Date().toLocaleTimeString();
+      st.textContent='✅';document.getElementById('fLoc').style.borderColor='var(--g)';
+    },function(){
+      txt.textContent='📍 Sec 15, Noida';txt.style.color='var(--g)';
+      coord.textContent='28.5355, 77.3910 · '+new Date().toLocaleTimeString();
+      st.textContent='✅';document.getElementById('fLoc').style.borderColor='var(--g)';
+    });
+  }else{txt.textContent='📍 Sec 15, Noida';txt.style.color='var(--g)';coord.textContent='28.5355, 77.3910';st.textContent='✅';}
+}
+function addFuelEntry(){
+  var amt=parseInt(document.getElementById('fA').value)||0;
+  if(!amt){T('⚠️ Enter amount');return;}
+  var cat='fuel';document.querySelectorAll('#exCatSel span').forEach(function(s){if(s.classList.contains('sel')){var t=s.textContent.toLowerCase();if(t.indexOf('grocery')>-1)cat='grocery';else if(t.indexOf('household')>-1)cat='household';else if(t.indexOf('medical')>-1)cat='medical';else if(t.indexOf('education')>-1)cat='education';else if(t.indexOf('repair')>-1)cat='repair';else if(t.indexOf('maintenance')>-1)cat='maintenance';else if(t.indexOf('utility')>-1)cat='utility';else if(t.indexOf('other')>-1)cat='other';else cat='fuel';}});
+  var whoVal=document.getElementById('exBy').value;
+  var byName={self:'Rahul',driver:'Ramu',maid:'Sunita',cook:'Brijesh',family:'Priya'}[whoVal]||'Rahul';
+  var desc=document.getElementById('exDesc').value||'Expense';
+  var p1=document.getElementById('fPhoto1').style.borderStyle==='solid'?1:0;
+  var p2=document.getElementById('fPhoto2').style.borderStyle==='solid'?1:0;
+  var p3=document.getElementById('fPhoto3').style.borderStyle==='solid'?1:0;
+  var locTxt=document.getElementById('fLocTxt').textContent;
+  var hasLoc=locTxt.indexOf('captured')>-1||locTxt.indexOf('Sec')>-1;
+  var entry={id:'E'+String(100+receipts.length),amt:amt,cat:cat,desc:desc,dt:'2026-03-25',by:byName,who:whoVal,st:'pending',sel:false,photos:p1+p2+p3,loc:hasLoc?document.getElementById('fLocCoord').textContent.split('·')[0].trim():''};
+  if(cat==='fuel'){entry.veh=document.getElementById('fVe').value||'v1';entry.odo=parseInt(document.getElementById('fOdo').value)||0;entry.ltr=parseInt(document.getElementById('fLtr').value)||0;}
+  receipts.push(entry);
+  document.getElementById('exDesc').value='';clD('fuel-m');rFuel();T('✅ ₹'+amt+' expense saved');
+}
+
+function rExpRpt(){
+  var ci={fuel:'⛽',grocery:'🛒',household:'🏠',medical:'🏥',education:'📚',repair:'🔧',maintenance:'🏢',utility:'⚡',other:'📦'};
+  var cn={fuel:'Fuel',grocery:'Grocery',household:'Household',medical:'Medical',education:'Education',repair:'Repair',maintenance:'Maintenance',utility:'Utility',other:'Other'};
+  var cc={fuel:'var(--g)',grocery:'var(--a)',household:'var(--b)',medical:'var(--r)',education:'var(--v)',repair:'var(--t)',maintenance:'var(--au)',utility:'#E67E22',other:'var(--k3)'};
+  var total=receipts.reduce(function(a,r){return a+r.amt;},0);
+  // By category
+  var cats={};receipts.forEach(function(r){if(!cats[r.cat])cats[r.cat]=0;cats[r.cat]+=r.amt;});
+  var maxCat=Math.max.apply(null,Object.values(cats));
+  var catBars='';Object.keys(cats).sort(function(a,b){return cats[b]-cats[a];}).forEach(function(c){
+    var pct=Math.round(cats[c]/maxCat*100);
+    catBars+='<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;margin-bottom:3px"><div style="font-size:11px;font-weight:700">'+(ci[c]||'📦')+' '+(cn[c]||c)+'</div><div style="font-size:11px;font-weight:800">₹'+cats[c].toLocaleString()+'</div></div><div style="height:14px;background:var(--bg2);border-radius:4px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:'+(cc[c]||'var(--k3)')+';border-radius:4px"></div></div></div>';
+  });
+  // By who
+  var whos={};receipts.forEach(function(r){var w=r.who==='self'?'👤 Self':r.who==='driver'?'🚗 Driver':r.who==='maid'?'👩 Maid':r.who==='cook'?'👨‍🍳 Cook':'👨‍👩‍👧 Family';if(!whos[w])whos[w]=0;whos[w]+=r.amt;});
+  var maxWho=Math.max.apply(null,Object.values(whos));
+  var whoBars='';Object.keys(whos).sort(function(a,b){return whos[b]-whos[a];}).forEach(function(w){
+    var pct=Math.round(whos[w]/maxWho*100);
+    whoBars+='<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><div style="width:70px;font-size:10px;font-weight:600;text-align:right">'+w+'</div><div style="flex:1;height:16px;background:var(--bg2);border-radius:4px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:var(--b);border-radius:4px;display:flex;align-items:center;padding-left:6px;font-size:8px;font-weight:800;color:#fff">₹'+whos[w].toLocaleString()+'</div></div></div>';
+  });
+  // Top 5 biggest expenses
+  var top5=receipts.slice().sort(function(a,b){return b.amt-a.amt;}).slice(0,5);
+  var topH=top5.map(function(r,i){return '<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--bd)"><div style="font-size:11px;font-weight:800;color:var(--k4);width:18px">'+(i+1)+'</div><div style="font-size:14px;width:22px">'+(ci[r.cat]||'📦')+'</div><div style="flex:1"><div style="font-size:11px;font-weight:700">'+(r.desc||r.id)+'</div><div style="font-size:9px;color:var(--k4)">'+r.dt+' · '+r.by+'</div></div><div style="font-size:12px;font-weight:800">₹'+r.amt.toLocaleString()+'</div></div>';}).join('');
+  var el=document.getElementById('expRptBody');
+  el.innerHTML='<div style="text-align:center;margin-bottom:12px"><div style="font-family:\'Crimson Pro\',serif;font-size:28px;font-weight:700;color:var(--au)">₹'+total.toLocaleString()+'</div><div style="font-size:10px;color:var(--k4)">Total · March 2026 · '+receipts.length+' entries</div></div><div style="background:var(--w);border:1.5px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:10px;box-shadow:var(--sh)"><div style="font-size:9px;color:var(--k4);text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:8px">Spending by Category</div>'+catBars+'</div><div style="background:var(--w);border:1.5px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:10px;box-shadow:var(--sh)"><div style="font-size:9px;color:var(--k4);text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:8px">Spending by Person</div>'+whoBars+'</div><div style="background:var(--w);border:1.5px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:10px;box-shadow:var(--sh)"><div style="font-size:9px;color:var(--k4);text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:8px">Top 5 Biggest Expenses</div>'+topH+'</div><button class="btn pri" onclick="T(\'📥 Report PDF downloading...\')">📥 Download Report</button>';
+}
+function uClaim(){var catIco={fuel:'⛽',grocery:'🛒',household:'🏠',medical:'🏥',education:'📚',repair:'🔧',maintenance:'🏢',utility:'⚡',other:'📦'};var sel=receipts.filter(function(r){return r.sel;});var total=sel.reduce(function(a,r){return a+r.amt;},0);var ce=document.getElementById('claimCount');var te=document.getElementById('claimTotal');if(ce)ce.textContent=sel.length;if(te)te.textContent=total.toLocaleString();var cr=document.getElementById('claimRows');if(cr)cr.innerHTML=sel.map(function(r,i){return '<div style="display:flex;align-items:center;padding:6px 8px;border-bottom:1px solid var(--bd);font-size:10.5px;background:'+(i%2===0?'transparent':'var(--bg)')+'"><div style="width:28px;color:var(--k4);font-weight:600">'+(i+1)+'</div><div style="width:22px;font-size:12px">'+(catIco[r.cat]||'📦')+'</div><div style="flex:1"><div style="font-weight:600">'+(r.desc||r.id)+'</div><div style="font-size:8.5px;color:var(--k4)">'+r.by+(r.odo?' · '+r.odo+'km':'')+'</div></div><div style="width:62px;font-size:9px;color:var(--k3)">'+r.dt+'</div><div style="width:50px;text-align:right;font-weight:800">₹'+r.amt+'</div><div style="width:24px;text-align:center;cursor:pointer;font-size:9px" onclick="T(\'📸 '+r.id+'\')">📸'+(r.photos?'<div style=\"font-size:6px;color:var(--g)\">'+r.photos+'</div>':'')+'</div></div>';}).join('')||'<div style="padding:16px;text-align:center;color:var(--k4);font-size:10.5px">No expenses selected.<br>Tap checkboxes on expense entries first.</div>';}
+
+// ═══ ORDER ═══
+var ordCat='all',currentStore='Sharma Store',storeCat='all',cart=[];
+function getStore(name){return SHOPS.filter(function(s){return s.n===name;})[0]||SHOPS[0];}
+function openStore(name){clD('ai-m');currentStore=name;storeCat='all';var ss=document.getElementById('storeSearch');if(ss)ss.value='';go('s-store');}
+function sOrd(c){ordCat=c||'all';rOrd((document.getElementById('ordSearch')||{}).value||'');}
+function ordMatches(s,q){return !q||s.n.toLowerCase().indexOf(q)>-1||s.d.toLowerCase().indexOf(q)>-1||s.l.toLowerCase().indexOf(q)>-1||(s.who||'').toLowerCase().indexOf(q)>-1||(s.note||'').toLowerCase().indexOf(q)>-1;}
+function ordItemMatches(i,q){return !q||i.n.toLowerCase().indexOf(q)>-1||i.store.toLowerCase().indexOf(q)>-1||(i.meta||'').toLowerCase().indexOf(q)>-1;}
+function ordCard(s){
+  var tags=[s.eta,s.min,s.price,'★'+s.r].filter(Boolean).map(function(t){return '<span>'+t+'</span>';}).join('');
+  var orderText=s.reorder||('Order from '+s.n);
+  return '<div class="shc" onclick="openStore(\''+s.n.replace(/'/g,"\\'")+'\')"><div class="sht" style="background:'+s.bg+'"><div class="shi" style="background:rgba(255,255,255,.68)">'+s.i+'</div><div style="flex:1"><div class="shn">'+s.n+'</div><div class="shd">'+s.d+' · '+s.l+(s.who?' · '+s.who:'')+'</div></div></div><div class="shmeta">'+tags+'</div><div class="shnote">'+(s.trust?'<b>'+s.trust+'.</b> ':'')+(s.note||'')+'</div><div class="sha"><button class="shb" style="background:var(--au3);color:var(--au);flex:1;text-align:center" onclick="event.stopPropagation();quickOrder(\''+s.n.replace(/'/g,"\\'")+'\',\''+orderText.replace(/'/g,"\\'")+'\')">💬 Order</button><button class="shb" style="background:var(--g2);color:var(--g)" onclick="event.stopPropagation();T(\'📞 Calling '+s.n+'...\')">📞</button><button class="shb" style="background:var(--b2);color:var(--b)" onclick="event.stopPropagation();openStore(\''+s.n.replace(/'/g,"\\'")+'\')">🛒 Browse</button></div></div>';
+}
+function ordMiniCard(s){
+  var orderText=s.reorder||('Order from '+s.n);
+  return '<div class="ordMini" onclick="openStore(\''+s.n.replace(/'/g,"\\'")+'\')"><div class="ordMiniTop"><div class="ordMiniIcon" style="background:'+s.bg+'">'+s.i+'</div><div style="flex:1"><div class="ordMiniName">'+s.n+'</div><div class="ordMiniSub">'+s.d+'</div></div></div><div class="ordTags"><span>'+s.eta+'</span><span>'+s.price+'</span><span>★'+s.r+'</span></div><div class="ordMiniSub" style="margin-top:8px">'+(s.trust||s.note||'')+'</div><div class="ordMiniActions"><button style="background:var(--au3);color:var(--au)" onclick="event.stopPropagation();quickOrder(\''+s.n.replace(/'/g,"\\'")+'\',\''+orderText.replace(/'/g,"\\'")+'\')">Order</button><button style="background:var(--g2);color:var(--g)" onclick="event.stopPropagation();openStore(\''+s.n.replace(/'/g,"\\'")+'\')">Browse</button></div></div>';
+}
+function ordItemCard(i){
+  return '<div class="ordItem" onclick="openStore(\''+i.store.replace(/'/g,"\\'")+'\')"><div class="ordItemTop"><div class="ordItemIco">'+i.i+'</div><div class="ordItemBadge">'+i.badge.toUpperCase()+'</div></div><div class="ordItemName">'+i.n+'</div><div class="ordItemStore">'+i.store+'</div><div class="ordItemPrice">'+i.p+'</div><div class="ordItemMeta">'+i.meta+'</div></div>';
+}
+function rOrd(q){q=(q||'').toLowerCase();var el=document.getElementById('ordL');var p=document.getElementById('ordP');var need=document.getElementById('ordNeed');var hi=document.getElementById('ordHi');var mandi=document.getElementById('ordMandi');if(!el||!p||!need||!hi||!mandi)return;
+var cats=[['all','📦 All'],['grocery','🏪 Grocery'],['mandi','🥬 Mandi'],['dairy','🥛 Dairy'],['flowers','💐 Flowers'],['food','🍕 Food'],['pharma','💊 Pharma'],['bakery','🍰 Bakery'],['meat','🥩 Meat']];
+p.innerHTML=cats.map(function(c){return '<button class="ptb'+(ordCat===c[0]?' on':'')+'" onclick="sOrd(\''+c[0]+'\')">'+c[1]+'</button>';}).join('');
+need.innerHTML=[
+{i:'🧺',n:'Staples',d:'Monthly किराना',c:'grocery'},
+{i:'🥬',n:'Mandi',d:'Fresh produce',c:'mandi'},
+{i:'💐',n:'Flowers',d:'Puja & gifting',c:'flowers'},
+{i:'🔁',n:'Repeat',d:'Your usuals',c:'all'}
+].map(function(n){return '<div class="ordN" onclick="'+(n.c==='all'?"rOrd((document.getElementById('ordSearch')||{}).value||'')":"sOrd('"+n.c+"')")+'"><div class="ni">'+n.i+'</div><div class="nn">'+n.n+'</div><div class="nd">'+n.d+'</div></div>';}).join('');
+var filtered=SHOPS.filter(function(s){var mc=ordCat==='all'||s.sc===ordCat;return mc&&ordMatches(s,q);});
+var featured=filtered.filter(function(s){return s.fav;}).slice(0,3);
+if(!featured.length)featured=filtered.slice(0,3);
+var picks=ORDER_ITEMS.filter(function(i){var mc=ordCat==='all'||i.sc===ordCat||(ordCat==='grocery'&&i.sc==='mandi');return mc&&ordItemMatches(i,q);}).slice(0,6);
+hi.innerHTML='<div class="ordSec"><h3>Your trusted locals</h3><button onclick="openAi(\'Compare my best local order options\')">Ask AI ›</button></div><div class="ordRail">'+(featured.map(function(s){return ordMiniCard(s);}).join('')||'<div style="padding:0 16px 10px;color:var(--k4);font-size:10px">No trusted vendors in this filter.</div>')+'</div>';
+mandi.innerHTML='<div class="ordSec"><h3>Fresh picks right now</h3><button onclick="sOrd(\'mandi\')">See more ›</button></div><div class="ordItems">'+(picks.map(function(i){return ordItemCard(i);}).join('')||'<div style="padding:0 16px 10px;color:var(--k4);font-size:10px">No matching picks right now.</div>')+'</div>';
+el.innerHTML='<div class="ordSec"><h3>All matching vendors</h3><button onclick="openAi(\'Find the best match from these local vendors\')">Use assistant ›</button></div>'+(filtered.map(function(s){return ordCard(s);}).join('')||'<div style="text-align:center;padding:20px;color:var(--k4)">No stores match this filter</div>');
+}
+function sStoreCat(c){storeCat=c||'all';rStore((document.getElementById('storeSearch')||{}).value||'');}
+function addCartItem(store,name,price){
+  var key=store+'::'+name;var found=null;
+  cart.forEach(function(c){if(c.key===key)found=c;});
+  if(found)found.qty+=1;else cart.push({key:key,store:store,name:name,price:parseInt(String(price).replace(/[^\d]/g,''))||0,qty:1});
+  uCart();T('➕ Added to basket');
+}
+function uCart(){
+  var bar=document.getElementById('cartBar');if(!bar)return;
+  var items=cart.filter(function(c){return c.store===currentStore;});
+  if(!items.length){bar.classList.remove('on');bar.innerHTML='';return;}
+  var qty=items.reduce(function(a,c){return a+c.qty;},0);
+  var amt=items.reduce(function(a,c){return a+(c.price*c.qty);},0);
+  bar.classList.add('on');
+  bar.innerHTML='<div><div class="cap">'+qty+' items in basket</div><div class="amt">'+currentStore+' · ₹'+amt.toLocaleString()+'</div></div><button onclick="quickOrder(currentStore,cartSummary())">Send order draft</button>';
+}
+function cartSummary(){
+  var items=cart.filter(function(c){return c.store===currentStore;});
+  return items.map(function(c){return c.name+' x'+c.qty;}).join(', ');
+}
+function rStore(q){
+  q=(q||'').toLowerCase();
+  var store=getStore(currentStore);
+  var top=document.getElementById('storeTop');var cats=document.getElementById('storeCats');var grid=document.getElementById('storeGrid');
+  if(!top||!cats||!grid)return;
+  var items=STORE_ITEMS.filter(function(i){return i.store===currentStore;});
+  var storeCatsArr=['all'].concat(items.map(function(i){return i.cat;})).filter(function(v,i,a){return a.indexOf(v)===i;});
+  top.innerHTML='<div class="storeCard"><div class="storeBack"><button onclick="go(\'s-order\')">←</button><div style="font-size:9px;color:var(--k4);font-weight:800;letter-spacing:1.2px;text-transform:uppercase">Browse store</div></div><div class="storeMeta"><div class="storeIco" style="background:'+store.bg+'">'+store.i+'</div><div style="flex:1"><div class="storeName">'+store.n+'</div><div class="storeDesc">'+store.d+' · '+store.l+(store.who?' · '+store.who:'')+'</div><div class="storeTags"><span>'+store.eta+'</span><span>'+store.price+'</span><span>★'+store.r+'</span><span>'+store.min+'</span></div></div></div></div>';
+  cats.innerHTML=storeCatsArr.map(function(c){return '<button class="ptb'+(storeCat===c?' on':'')+'" onclick="sStoreCat(\''+c+'\')">'+(c==='all'?'All':c)+'</button>';}).join('');
+  var filtered=items.filter(function(i){var mc=storeCat==='all'||i.cat===storeCat;var mq=!q||i.n.toLowerCase().indexOf(q)>-1||i.meta.toLowerCase().indexOf(q)>-1;return mc&&mq;});
+  grid.innerHTML=filtered.map(function(i){return '<div class="prod"><div class="prodTop"><div class="prodIco">'+i.i+'</div><div class="prodUnit">'+i.unit+'</div></div><div class="prodName">'+i.n+'</div><div class="prodMeta">'+i.meta+'</div><div class="prodPrice">'+i.p+'</div><div class="prodAction"><div style="font-size:8px;color:var(--k4);font-weight:700">'+i.cat+'</div><button onclick="addCartItem(\''+i.store.replace(/'/g,"\\'")+'\',\''+i.n.replace(/'/g,"\\'")+'\',\''+i.p.replace(/'/g,"\\'")+'\')">Add</button></div></div>';}).join('')||'<div style="grid-column:1/-1;text-align:center;padding:28px 12px;color:var(--k4);font-size:11px">No items match this search in this store.</div>';
+  uCart();
+}
+
+function uC(){var d=document.getElementById('cD');var dn=document.getElementById('cDn');if(d)d.textContent=tasks.filter(function(t){return t.status==='due';}).length;if(dn)dn.textContent=tasks.filter(function(t){return t.status==='done';}).length;}
+initScg();buildSubMenu();rSv();uC();rTasks();rCircle();rOrd();
+function uClk(){var n=new Date();document.getElementById('clk').textContent=n.getHours()+':'+String(n.getMinutes()).padStart(2,'0');}uClk();setInterval(uClk,60000);
+</script>
+</body>
+</html>

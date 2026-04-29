@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>India Household OS Comparison</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3ecdf;
+      --panel: rgba(255, 255, 255, 0.72);
+      --panel-strong: rgba(255, 255, 255, 0.88);
+      --border: rgba(22, 24, 28, 0.08);
+      --ink: #17181b;
+      --muted: #666869;
+      --gold: #9b6b2b;
+      --green: #1d6c50;
+      --blue: #315f93;
+      --shadow: 0 24px 55px rgba(22, 24, 28, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      color: var(--ink);
+      font-family: "Manrope", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(155, 107, 43, 0.14), transparent 26%),
+        radial-gradient(circle at bottom right, rgba(29, 108, 80, 0.12), transparent 24%),
+        linear-gradient(180deg, #f6f1e7 0%, #efe6d7 100%);
+    }
+
+    body {
+      padding: 28px;
+    }
+
+    .page {
+      max-width: 1480px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 22px;
+      align-items: end;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1,
+    h2 {
+      font-family: "Fraunces", serif;
+      letter-spacing: -0.045em;
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 6vw, 72px);
+      line-height: 0.94;
+      max-width: 780px;
+    }
+
+    .hero p {
+      margin-top: 14px;
+      max-width: 760px;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .summary {
+      padding: 18px;
+      border-radius: 28px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+    }
+
+    .summary h2 {
+      font-size: 28px;
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .key-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .key {
+      padding: 8px 11px;
+      border-radius: 999px;
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .summary-list {
+      display: grid;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .column {
+      min-width: 0;
+      border-radius: 30px;
+      padding: 18px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+    }
+
+    .column-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .column-header h2 {
+      font-size: 28px;
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .column-header p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+      max-width: 430px;
+    }
+
+    .label {
+      padding: 8px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      color: #fff;
+      background: linear-gradient(135deg, #232528, #43464d);
+    }
+
+    .label.gold {
+      background: linear-gradient(135deg, #b1813d, #8e6327);
+    }
+
+    .notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .note {
+      padding: 8px 10px;
+      border-radius: 14px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+    }
+
+    .phone-shell {
+      border-radius: 34px;
+      padding: 14px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.3));
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 18px 40px rgba(22, 24, 28, 0.08);
+    }
+
+    iframe {
+      display: block;
+      width: 100%;
+      height: 860px;
+      border: none;
+      border-radius: 28px;
+      background: #fff;
+    }
+
+    .architecture {
+      border-radius: 30px;
+      padding: 20px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+    }
+
+    .architecture h2 {
+      font-size: 32px;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .arch-card {
+      padding: 16px;
+      border-radius: 22px;
+      background: var(--panel-strong);
+      border: 1px solid var(--border);
+      min-height: 178px;
+    }
+
+    .arch-card h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .arch-card p {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .arch-card strong {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: rgba(24, 24, 26, 0.05);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    @media (max-width: 1180px) {
+      .hero,
+      .compare-grid,
+      .arch-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 14px;
+      }
+
+      .column,
+      .summary,
+      .architecture {
+        padding: 14px;
+        border-radius: 22px;
+      }
+
+      iframe {
+        height: 740px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">India Household OS</div>
+        <h1>Original community-heavy mock, compared against the new household-first prototype.</h1>
+        <p>The right side shifts the app from society tooling and service listings toward the real wedge: staff management, household coordination, money, documents, vendors, and household memory in one calm private operating system.</p>
+      </div>
+      <aside class="summary">
+        <h2>Direction</h2>
+        <div class="key-row">
+          <span class="key">Keep: staff, tasks, expenses, density</span>
+          <span class="key">Remove: PVS / RWA from core nav</span>
+          <span class="key">Add: payroll + services + records</span>
+        </div>
+        <div class="summary-list">
+          <div>The redesign is household-first rather than society-first.</div>
+          <div>The home screen keeps the original app's denser utility feel, but points it toward staff, spend, services, orders, and records.</div>
+          <div>The revised core architecture is Home, Staff, Money, Services, and Records, with tasks folded into the working surfaces.</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="compare-grid">
+      <article class="column">
+        <div class="column-header">
+          <div>
+            <h2>Original Mock</h2>
+            <p>Strong visual polish, but the product story is split between household management and community or society utility.</p>
+          </div>
+          <div class="label">Original</div>
+        </div>
+        <div class="notes">
+          <span class="note">RWA / guards / PVS are prominent</span>
+          <span class="note">Fuel is oversized in the information hierarchy</span>
+          <span class="note">Feels like a society super-app + personal tools</span>
+        </div>
+        <div class="phone-shell">
+          <iframe src="app%20test.html" title="Original app test"></iframe>
+        </div>
+      </article>
+
+      <article class="column">
+        <div class="column-header">
+          <div>
+            <h2>New Prototype</h2>
+            <p>Reframed as a private operating system for the household itself, with staff workflows as the wedge and household memory as the moat.</p>
+          </div>
+          <div class="label gold">Household OS</div>
+        </div>
+        <div class="notes">
+          <span class="note">Home regains density: summary tiles, services, search, expandable modules</span>
+          <span class="note">Staff includes payroll and trust records</span>
+          <span class="note">Services and Records replace community-heavy navigation</span>
+        </div>
+        <div class="phone-shell">
+          <iframe src="india-household-os-prototype.html" title="India Household OS prototype"></iframe>
+        </div>
+      </article>
+    </section>
+
+    <section class="architecture">
+      <h2>New Core Product Map</h2>
+      <div class="arch-grid">
+        <div class="arch-card">
+          <strong>Home</strong>
+          <h3>What needs attention today</h3>
+          <p>Summary tiles, quick services, search, and expandable modules make this the operational dashboard for the household.</p>
+        </div>
+        <div class="arch-card">
+          <strong>Staff</strong>
+          <h3>Profiles, attendance, payroll</h3>
+          <p>Each staff member should have salary, advances, notes, routines, documents, emergency contacts, and trust history.</p>
+        </div>
+        <div class="arch-card">
+          <strong>Money</strong>
+          <h3>Home spend and payouts</h3>
+          <p>Household payroll, grocery and utility tracking, petty cash, and payment history sit in one view.</p>
+        </div>
+        <div class="arch-card">
+          <strong>Services</strong>
+          <h3>Vendors, doctors, ordering</h3>
+          <p>Trusted services, local ordering, and future hiring flows belong here, not in a society or building directory.</p>
+        </div>
+        <div class="arch-card">
+          <strong>Records</strong>
+          <h3>Documents, vendors, appliances</h3>
+          <p>The searchable memory layer for the household, replacing scattered bills, receipts, contact lists, and WhatsApp threads.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,20 @@
+CREATE TABLE vendors (
+  id              UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  household_id    UUID NOT NULL REFERENCES households(id),
+  name            TEXT NOT NULL,
+  category        TEXT NOT NULL,
+  description     TEXT,
+  address         TEXT,
+  phone           TEXT,
+  whatsapp_phone  TEXT,
+  lat             DOUBLE PRECISION,
+  lng             DOUBLE PRECISION,
+  rating          NUMERIC(2,1),
+  eta             TEXT,
+  minimum_order   TEXT,
+  icon            TEXT,
+  is_favorite     BOOLEAN DEFAULT false,
+  is_active       BOOLEAN DEFAULT true,
+  notes           TEXT,
+  created_at      TIMESTAMPTZ DEFAULT now()
+);

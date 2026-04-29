@@ -1,0 +1,22 @@
+CREATE TABLE expenses (
+  id                    UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  household_id          UUID NOT NULL REFERENCES households(id),
+  created_by            UUID NOT NULL REFERENCES profiles(id),
+  category              TEXT NOT NULL,
+  amount                NUMERIC(10,2) NOT NULL,
+  description           TEXT,
+  spent_by_label        TEXT NOT NULL,
+  spent_by_profile_id   UUID REFERENCES profiles(id),
+  vehicle_id            UUID REFERENCES vehicles(id),
+  odometer              INT,
+  litres                NUMERIC(6,2),
+  pump_name             TEXT,
+  location_text         TEXT,
+  lat                   DOUBLE PRECISION,
+  lng                   DOUBLE PRECISION,
+  verification_status   TEXT DEFAULT 'pending',
+  is_selected_for_claim BOOLEAN DEFAULT false,
+  expense_date          DATE NOT NULL DEFAULT CURRENT_DATE,
+  created_at            TIMESTAMPTZ DEFAULT now(),
+  updated_at            TIMESTAMPTZ DEFAULT now()
+);

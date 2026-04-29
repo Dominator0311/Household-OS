@@ -1,0 +1,1 @@
+export { useVendorProducts } from './useVendors';
