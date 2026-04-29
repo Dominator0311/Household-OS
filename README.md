@@ -1,8 +1,8 @@
 # Household OS
 
-Household OS is an ongoing mobile app project for managing the everyday operations of an Indian household: home services, staff, vehicles, grocery-style ordering, expenses, and task routines.
+Household OS is a mobile command center for running a modern Indian household.
 
-This repository is public for visibility and review. It is an active work in progress, not a fully production-hardened release.
+The idea is simple: most homes already depend on a small operating system of people, services, errands, reminders, payments, and repeat purchases, but that system usually lives across WhatsApp chats, memory, notes apps, and scattered spreadsheets. Household OS brings those everyday workflows into one place so a household can track what needs attention, who handles what, what was ordered, what was spent, and what is coming up next.
 
 ## Current Status
 
@@ -12,8 +12,6 @@ This repository is public for visibility and review. It is an active work in pro
 - Task, expense, order, staff, vehicle, household, and service-provider flows
 - Jest coverage for core utility and store behavior
 - Design and prototype notes in `docs/`
-
-Known caveat: dependency cleanup and release hardening are still in progress. The app is suitable as a project showcase and development snapshot, not as a drop-in production template.
 
 ## Tech Stack
 
@@ -89,6 +87,7 @@ This project uses Row Level Security and database RPCs for sensitive writes. Cli
 - No real `.env.*` files are committed.
 - Local planning files are intentionally excluded.
 - This repository is shared as an active project snapshot. Some implementation details, dependency versions, and release workflows may change.
+- This is not presented as a fully production-hardened release.
 
 ## License
 
